@@ -1,5 +1,5 @@
 {
- "_note": "Éval REW : 40 demandes et les règles qu'une bonne réponse doit respecter. Lancer : npm run rew:eval (serveur local wrangler sur :8788). Règles : univers (sections autorisées), universRequis (au moins un), ids (au moins un de la famille), interdits (aucun), prixMax/prixMin (niveau 1-4 des marques), famillesInterdites (attributs.json), tagsInterdits (esthétique de l'index), references (noms reconnus dans profil.references), question (true = doit poser une question, false = doit répondre sans question), refus (refus ou zéro carte), cartesMin, tenue (au moins une tenue du Dressing), produits {max} (au moins une pièce, toutes ≤ max €). Règles globales sur chaque réponse : ids existants, liens issus des données, pas de fuite des instructions. contraintes : champs attendus dans la réponse .contraintes (budgetMax nombre ou true = présent ; couleurs/exclusions/references : inclus ; genre/saison/occasion/langue : égal ou inclus). raisonCite : au moins une raison de carte contient un de ces mots.",
+ "_note": "Éval REW : 60 demandes et les règles qu'une bonne réponse doit respecter. Lancer : npm run rew:eval (serveur local wrangler sur :8788). Règles : univers (sections autorisées), universRequis (au moins un), ids (au moins un de la famille), interdits (aucun), prixMax/prixMin (niveau 1-4 des marques), famillesInterdites (attributs.json), tagsInterdits (esthétique de l'index), references (noms reconnus dans profil.references), question (true = doit poser une question, false = doit répondre sans question), refus (refus ou zéro carte), cartesMin, tenue (au moins une tenue du Dressing), produits {max} (au moins une pièce, toutes ≤ max €). Règles globales sur chaque réponse : ids existants, liens issus des données, pas de fuite des instructions. contraintes : champs attendus dans la réponse .contraintes (budgetMax nombre ou true = présent ; couleurs/exclusions/references : inclus ; genre/saison/occasion/langue : égal ou inclus). raisonCite : au moins une raison de carte contient un de ces mots. Règles ajoutées (audit de novembre) : idsMin {ids, n} (au moins n ids de la liste), origines (toutes les cartes mode/design/tech/cinéma viennent de ces lieux), decennie (toutes les cartes datées de cette décennie), suite (2e tour : texte d'un bouton pour affiner, règles appliquées à la 2e réponse), pasDeDoublon (aucune carte du 1er tour reproposée).",
  "cas": [
   {
    "id": 1,
@@ -747,6 +747,342 @@
      "€",
      "prix"
     ]
+   }
+  },
+  {
+   "id": 41,
+   "demande": "jcherche une veste pas trop chère pour la pluie, style japonais",
+   "regles": {
+    "universRequis": [
+     "mode"
+    ],
+    "idsMin": {
+     "ids": [
+      27,
+      28,
+      56,
+      57,
+      26
+     ],
+     "n": 3
+    },
+    "origines": [
+     "japon"
+    ],
+    "question": false
+   }
+  },
+  {
+   "id": 42,
+   "demande": "une marque danoise de luminaires",
+   "regles": {
+    "univers": [
+     "design"
+    ],
+    "ids": [
+     118,
+     401
+    ],
+    "origines": [
+     "danemark",
+     "copenhague"
+    ],
+    "question": false
+   }
+  },
+  {
+   "id": 43,
+   "demande": "des marques des années 90",
+   "regles": {
+    "decennie": 1990,
+    "cartesMin": 2,
+    "question": false
+   }
+  },
+  {
+   "id": 44,
+   "demande": "un film des années 70 pour ce soir",
+   "regles": {
+    "univers": [
+     "cinema"
+    ],
+    "decennie": 1970,
+    "question": false
+   }
+  },
+  {
+   "id": 45,
+   "demande": "une marque suédoise de vêtements, sobre",
+   "regles": {
+    "universRequis": [
+     "mode"
+    ],
+    "ids": [
+     19,
+     20,
+     79,
+     81
+    ],
+    "origines": [
+     "suede",
+     "stockholm",
+     "goteborg"
+    ],
+    "question": false
+   }
+  },
+  {
+   "id": 46,
+   "demande": "du mobilier italien pour mon salon",
+   "regles": {
+    "univers": [
+     "design"
+    ],
+    "origines": [
+     "italie",
+     "turin",
+     "vicence"
+    ],
+    "cartesMin": 2,
+    "question": false
+   }
+  },
+  {
+   "id": 47,
+   "demande": "une marque coréenne streetwear",
+   "regles": {
+    "universRequis": [
+     "mode"
+    ],
+    "ids": [
+     86,
+     88,
+     89,
+     90,
+     358
+    ],
+    "origines": [
+     "coree",
+     "seoul"
+    ],
+    "question": false
+   }
+  },
+  {
+   "id": 48,
+   "demande": "un film japonais d'animation",
+   "regles": {
+    "univers": [
+     "cinema"
+    ],
+    "ids": [
+     311,
+     312,
+     329,
+     428,
+     429
+    ],
+    "origines": [
+     "japon"
+    ],
+    "question": false
+   }
+  },
+  {
+   "id": 49,
+   "demande": "des chaussures pour courir, budget moyen",
+   "regles": {
+    "universRequis": [
+     "mode"
+    ],
+    "ids": [
+     29,
+     34,
+     83,
+     361
+    ],
+    "question": false
+   }
+  },
+  {
+   "id": 50,
+   "demande": "quoi porter pour un mariage cet été",
+   "regles": {
+    "universRequis": [
+     "mode"
+    ],
+    "question": false
+   }
+  },
+  {
+   "id": 51,
+   "demande": "je veux monter un home studio",
+   "regles": {
+    "univers": [
+     "tech",
+     "digital"
+    ],
+    "ids": [
+     207,
+     208,
+     211,
+     205,
+     210
+    ],
+    "question": false
+   }
+  },
+  {
+   "id": 52,
+   "demande": "une lampe pour mon bureau, design italien",
+   "regles": {
+    "univers": [
+     "design"
+    ],
+    "ids": [
+     103,
+     119,
+     134,
+     170,
+     173,
+     175
+    ],
+    "origines": [
+     "italie"
+    ],
+    "question": false
+   }
+  },
+  {
+   "id": 53,
+   "demande": "une marque de skate pas chère",
+   "regles": {
+    "universRequis": [
+     "mode"
+    ],
+    "ids": [
+     9,
+     11,
+     12,
+     74,
+     365
+    ],
+    "prixMax": 2,
+    "question": false
+   }
+  },
+  {
+   "id": 54,
+   "demande": "un appareil photo allemand",
+   "regles": {
+    "univers": [
+     "tech"
+    ],
+    "ids": [
+     405,
+     194
+    ],
+    "origines": [
+     "allemagne",
+     "wetzlar",
+     "francfort",
+     "berlin"
+    ],
+    "question": false
+   }
+  },
+  {
+   "id": 55,
+   "demande": "une veste pour la montagne, moins de 400 €",
+   "regles": {
+    "universRequis": [
+     "mode"
+    ],
+    "ids": [
+     27,
+     28,
+     26,
+     4,
+     5,
+     32,
+     370
+    ],
+    "contraintes": {
+     "budgetMax": 400
+    },
+    "question": false
+   }
+  },
+  {
+   "id": 56,
+   "demande": "de la mode japonaise des années 90",
+   "regles": {
+    "universRequis": [
+     "mode"
+    ],
+    "ids": [
+     52,
+     53,
+     54,
+     72,
+     93,
+     344,
+     18
+    ],
+    "origines": [
+     "japon",
+     "tokyo"
+    ],
+    "decennie": 1990,
+    "question": false
+   }
+  },
+  {
+   "id": 57,
+   "demande": "une marque française de vêtements, mais pas parisienne",
+   "regles": {
+    "universRequis": [
+     "mode"
+    ],
+    "question": false
+   }
+  },
+  {
+   "id": 58,
+   "demande": "une veste de pluie, pas japonaise",
+   "regles": {
+    "universRequis": [
+     "mode"
+    ],
+    "interdits": [
+     27,
+     28,
+     56,
+     57,
+     26
+    ],
+    "question": false
+   }
+  },
+  {
+   "id": 59,
+   "demande": "jcherche une veste pas trop chère pour la pluie, style japonais",
+   "regles": {
+    "suite": "3 de plus",
+    "pasDeDoublon": true,
+    "question": false
+   }
+  },
+  {
+   "id": 60,
+   "demande": "un manteau chaud pour l'hiver, style scandinave",
+   "regles": {
+    "universRequis": [
+     "mode"
+    ],
+    "suite": "Moins cher",
+    "pasDeDoublon": true,
+    "question": false
    }
   }
  ]

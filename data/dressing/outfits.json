@@ -153,7 +153,7 @@
     "description": "Sneakers skate noires et blanches",
     "piste": "Vans · Converse",
     "options": {
-     "eco": null,
+     "eco": "vans-old-skool-noir",
      "mid": null,
      "premium": null
     }
@@ -178,7 +178,7 @@
     "piste": "Polar Skate Co · Dime · Palace",
     "options": {
      "eco": null,
-     "mid": null,
+     "mid": "polar-tee-lovely-day-black",
      "premium": null
     }
    },
@@ -188,7 +188,7 @@
     "piste": "Stüssy · Vans",
     "options": {
      "eco": null,
-     "mid": null,
+     "mid": "stussy-basic-ls-tee-white",
      "premium": null
     }
    },
@@ -198,7 +198,7 @@
     "piste": "Polar Skate Co · Levi's",
     "options": {
      "eco": null,
-     "mid": null,
+     "mid": "polar-93-pants-light-blue",
      "premium": null
     }
    },
@@ -207,7 +207,7 @@
     "description": "Casquette",
     "piste": "Dime · Palace · Stüssy",
     "options": {
-     "eco": null,
+     "eco": "polar-sai-cap-contrast-grey-blue",
      "mid": null,
      "premium": null
     }
@@ -217,7 +217,7 @@
     "description": "Sneakers Old Skool",
     "piste": "Vans",
     "options": {
-     "eco": null,
+     "eco": "vans-old-skool-noir",
      "mid": null,
      "premium": null
     }
@@ -253,7 +253,7 @@
     "options": {
      "eco": null,
      "mid": null,
-     "premium": null
+     "premium": "apc-chino-tupelo-beige"
     }
    },
    {
@@ -262,7 +262,7 @@
     "piste": "Aimé Leon Dore · Noah",
     "options": {
      "eco": null,
-     "mid": null,
+     "mid": "apc-casquette-charlie-blanc",
      "premium": null
     }
    },
@@ -272,7 +272,7 @@
     "piste": "Clarks Originals · New Balance",
     "options": {
      "eco": null,
-     "mid": null,
+     "mid": "apc-clarks-weaver-daim-camel",
      "premium": null
     }
    }
@@ -404,7 +404,7 @@
     "piste": "Stüssy · Brain Dead · Online Ceramics",
     "options": {
      "eco": null,
-     "mid": null,
+     "mid": "stussy-8-ball-tee-natural",
      "premium": null
     }
    },
@@ -413,8 +413,8 @@
     "description": "Pantalon baggy noir",
     "piste": "Corteiz · Patta · Carhartt WIP",
     "options": {
-     "eco": null,
-     "mid": null,
+     "eco": "polar-93-pants-pitch-black",
+     "mid": "stussy-cargo-pant-black",
      "premium": null
     }
    },
@@ -423,7 +423,7 @@
     "description": "Bonnet noir",
     "piste": "Stüssy · Daily Paper",
     "options": {
-     "eco": null,
+     "eco": "carhartt-acrylic-watch-hat-black",
      "mid": null,
      "premium": null
     }
@@ -433,8 +433,8 @@
     "description": "Sneakers",
     "piste": "New Balance · Vans",
     "options": {
-     "eco": null,
-     "mid": null,
+     "eco": "vans-old-skool-noir",
+     "mid": "nb-1906r-silver-metallic",
      "premium": null
     }
    }
@@ -468,7 +468,7 @@
     "piste": "A.P.C. · Our Legacy · Lemaire",
     "options": {
      "eco": null,
-     "mid": null,
+     "mid": "apc-tshirt-blanc-coton-bio",
      "premium": null
     }
    },
@@ -478,7 +478,7 @@
     "piste": "Levi's · A.P.C. · Our Legacy",
     "options": {
      "eco": null,
-     "mid": null,
+     "mid": "apc-jean-martin-brut",
      "premium": null
     }
    },
@@ -488,7 +488,7 @@
     "piste": "Clarks Originals · Hender Scheme",
     "options": {
      "eco": null,
-     "mid": null,
+     "mid": "apc-clarks-weaver-cuir-marron",
      "premium": null
     }
    },
@@ -498,7 +498,7 @@
     "piste": "Aimé Leon Dore · Drôle de Monsieur",
     "options": {
      "eco": null,
-     "mid": null,
+     "mid": "stussy-9twenty-cursive-cap-maroon",
      "premium": null
     }
    }
@@ -542,7 +542,7 @@
     "piste": "New Balance · Asics · Hoka",
     "options": {
      "eco": null,
-     "mid": null,
+     "mid": "nb-1906r-silver-metallic",
      "premium": null
     }
    },

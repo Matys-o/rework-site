@@ -435,3 +435,15 @@ export function routesPrerendues(date = new Date()): RoutePrerendue[] {
     ...MARQUES.map((m) => ({ chemin: lienMarque(m.slug), meta: metaFiche(m) })),
   ];
 }
+
+/** Page 404 (dist/404.html) : jamais indexée, absente du sitemap */
+export function metaIntrouvable(): Meta {
+  return base({
+    titre: `Page introuvable | ${NOM_SITE}`,
+    description: ajuster(
+      "Cette page n'est pas dans l'archive de Rework : l'adresse n'existe pas ou a changé. Cherchez une marque, un film ou un artiste, ou repartez de l'accueil.",
+    ),
+    chemin: "/404",
+    resume: "Cette page n'est pas dans l'archive. Retour à l'accueil : /",
+  });
+}

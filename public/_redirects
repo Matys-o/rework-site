@@ -5,5 +5,5 @@
 /contact.html  /#contact   301
 
 # /index est servi par la Pages Function functions/index.ts (page prérendue + filtre ?domaine=).
-# Les autres routes sont des fichiers HTML prérendus (scripts/prerendu.mjs) ; tout chemin inconnu
-# retombe sur index.html (mode SPA par défaut de Cloudflare Pages, en l'absence de 404.html).
+# Les autres routes sont des fichiers HTML prérendus (scripts/prerendu.mjs). Tout chemin inconnu reçoit dist/404.html
+# avec un vrai statut 404 (Cloudflare Pages abandonne le repli SPA dès que 404.html existe).

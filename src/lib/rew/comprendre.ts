@@ -116,6 +116,10 @@ type Terme = {
   categorie?: string;
   references?: string[];
   tenue?: boolean;
+  /** Origines visées (« japonais » → japon, tokyo, osaka…) : filtre dur sur l'origine des entrées */
+  origines?: string[];
+  /** Catégories de l'archive liées à un usage (« pluie » → Ski Tech, Hiking…) : bonus de score */
+  cats?: string[];
 };
 type Exclusion = {
   mots: string[];
@@ -141,7 +145,33 @@ export type Lecture = {
   categorie?: Categorie;
   references: string[];
   tenue: boolean;
+  origines: string[];
+  cats: string[];
+  /** Décennies demandées (« années 90 », « 90s », « 1970s ») → 1990, 1970 */
+  decennies: number[];
+  /** Nationalités niées (« pas japonaise ») : renvoyées comme exclusions */
+  originesNiees: string[];
 };
+
+/** « années 90 », « annees 1990 », « 90s », « 1990s », « 90's » → décennies (1900-2020) */
+export function decennies(texte: string): number[] {
+  const t = normaliser(texte);
+  const d = new Set<number>();
+  for (const m of t.matchAll(
+    /\b(?:annees|annee|decennie)\s+(\d{2,4})\b|\b(\d{2,4})\s?s\b/g,
+  )) {
+    let n = Number(m[1] ?? m[2]);
+    if (n < 100) n += n >= 30 ? 1900 : 2000;
+    if (n >= 1900 && n <= 2029 && n % 10 === 0) d.add(n);
+  }
+  return [...d];
+}
+
+/** Le mot suit directement une négation (« pas japonais », « sans du italien », « rien de suédois ») */
+const NIEE = (mot: string) =>
+  new RegExp(
+    `(?:^| )(?:pas|sans|hors|non|aucun|aucune|evite|eviter|ni|rien)(?: (?:de|du|des|d|la|le|les|un|une|en|trop))? ${mot}(?: |$)`,
+  );
 
 /** Applique le dictionnaire de synonymes au message (« sape » → vêtements, « doudoune » → manteau…) */
 export function synonymes(message: string): Lecture {
@@ -151,17 +181,30 @@ export function synonymes(message: string): Lecture {
     univers: [],
     references: [],
     tenue: false,
+    origines: [],
+    cats: [],
+    decennies: decennies(message),
+    originesNiees: [],
   };
   for (const s of TERMES) {
     if (!s.mots.some((m) => contient(t, m))) continue;
+    // Nationalité niée (« pas japonaise », « sans italien ») : c'est une exclusion, pas une origine visée
+    if (s.origines && s.mots.every((m) => !contient(t, m) || NIEE(m).test(t))) {
+      l.originesNiees.push(s.mots.find((m) => contient(t, m))!);
+      continue;
+    }
     l.recherche.push(...s.ajoute);
     for (const u of s.univers ?? [])
       if (!l.univers.includes(u as UniversRew)) l.univers.push(u as UniversRew);
     if (s.categorie && !l.categorie) l.categorie = s.categorie as Categorie;
     l.references.push(...(s.references ?? []));
     if (s.tenue) l.tenue = true;
+    l.origines.push(...(s.origines ?? []).map(normaliser));
+    l.cats.push(...(s.cats ?? []).map(normaliser));
   }
   l.recherche = [...new Set(l.recherche)];
+  l.origines = [...new Set(l.origines)];
+  l.cats = [...new Set(l.cats)];
   return l;
 }
 
@@ -187,7 +230,12 @@ export function filtresExclusion(exclusions: string[]): Filtre {
     if (!x) continue;
     const regle = EXCLUSIONS.find((r) => r.mots.some((m) => contient(x, m)));
     if (!regle) {
-      f.libres.push(x);
+      // Nationalité exclue sans règle dédiée (« pas parisienne », « pas italien ») : ses lieux sont écartés
+      const lieux = TERMES.filter(
+        (t) => t.origines && t.mots.some((m) => contient(x, m)),
+      ).flatMap((t) => t.origines!);
+      if (lieux.length) f.origines.push(...lieux.map(normaliser));
+      else f.libres.push(x);
       continue;
     }
     f.tags.push(...(regle.tags ?? []).map(normaliser));

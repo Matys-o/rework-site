@@ -192,3 +192,34 @@ Elles ne sont pas publiées (une tenue n'apparaît qu'avec au moins une pièce v
 
 - **Uniqlo** (uniqlo.com/fr) — le seul vrai niveau € pour les basiques (henley gaufré 24,90 €, pantalon large plissé) ; site injoignable pendant la recherche, rien n'a été ajouté.
 - **COS** (cos.com/fr-fr) — niveau € / €€ pour le minimal (H-01, F-07). Non vérifié.
+
+## Audit de novembre — ajouts du 18/11/2026
+
+Même méthode : image d'origine regardée, page produit officielle (prix en euros, boutique FR/UE), relecture par `scripts/dressing-fiche.mjs` (JSON-LD / Shopify) ; Vans et New Balance bloquent la lecture automatique, prix relevés dans la page officielle ouverte dans Chrome (JSON-LD Vans ; bloc prix New Balance). Contrôle visuel de chaque image produit face à l'image de la tenue. **Aucune marque hors archive ajoutée.**
+
+Écartés : Oakley (prix différents selon les blocs de la page : 182 / 222 / 232 €), District Vision (boutique en USD), Dime (CAD), Story mfg. (GBP), Norse Projects (panier en DKK), Noah et Aimé Leon Dore (USD). Pistes refusées à l'œil : Satisfy Rippy Windbreaker « Aluminum » (kaki, pas color block), Officine Générale Arthus « coffee beige » (brun, pas tweed beige), Lemaire Relaxed Twisted Cardigan « Shitake » (trop foncé), Stüssy Striped Rugby (bleu ciel), Lacoste Polo Piqué rayé (vert), Carhartt WIP shirt jacs (denim, pas bleu vif).
+
+| Tenue | Pièce | Niveau | Marque | Produit | Couleur | Prix | URL |
+|---|---|---|---|---|---|---|---|
+| H-03 | Chaussures | € | Vans | Chaussures Old Skool | Noir | 85 € | https://www.vans.com/fr-fr/p/chaussures-old-skool-VN000D3HY28 |
+| H-04 | T-shirt graphique noir | €€ | Polar Skate Co | Tee \| Lovely Day - Black | Black | 50 € | https://polarskateco.com/products/tee-lovely-day-black |
+| H-04 | T-shirt manches longues blanc | €€ | Stüssy | BASIC STÜSSY LS TEE | White | 60 € | https://eu.stussy.com/products/1995000-basic-stussy-ls-tee-white |
+| H-04 | Jean baggy bleu clair | €€ | Polar Skate Co | 93 Pants - Light Blue | Light Blue | 130 € | https://polarskateco.com/products/93-pants-light-blue-new-co |
+| H-04 | Casquette | € | Polar Skate Co | Sai Cap \| Contrast - Grey Blue | Grey Blue (marine) | 50 € | https://polarskateco.com/products/sai-cap-contrast-grey-blue |
+| H-04 | Old Skool | € | Vans | Chaussures Old Skool | Noir | 85 € | https://www.vans.com/fr-fr/p/chaussures-old-skool-VN000D3HY28 |
+| H-08 | T-shirt graphique blanc | €€ | Stüssy | 8 BALL TEE | Natural | 50 € | https://eu.stussy.com/products/1905022-8-ball-tee-natural |
+| H-08 | Pantalon baggy noir | € | Polar Skate Co | 93 Pants - Pitch Black | Pitch Black | 90 € | https://polarskateco.com/products/93-denim-pitch-black |
+| H-08 | Pantalon baggy noir | €€ | Stüssy | CARGO PANT | Black | 175 € | https://eu.stussy.com/products/116715-cargo-pant-black |
+| H-08 | Bonnet noir | € | Carhartt WIP | Acrylic Watch Hat (déjà au Dressing) | Black | 25 € | — |
+| H-08 | Sneakers | € | Vans | Chaussures Old Skool | Noir | 85 € | (ci-dessus) |
+| H-08 | Sneakers | €€ | New Balance | 1906R | Silver metallic avec sea salt et new spruce | 160 € | https://www.newbalance.fr/fr/pd/1906r/M1906RV1-46062-PMG-EMEA.html |
+| H-10 | Sneakers running argent | €€ | New Balance | 1906R | (ci-dessus) | 160 € | (ci-dessus) |
+| H-05 | Chino crème | €€€ | A.P.C. | A.P.C. FRGMT. Chino Tupelo | Beige | 330 € | https://www.apc.fr/products/apc-frgmt-chino-tupelo-baa-cohsu-h08053 |
+| H-05 | Casquette en coton | €€ | A.P.C. | casquette charlie | Blanc | 95 € | https://www.apc.fr/products/casquette-charlie-aab-cogyx-m24069 |
+| H-05 | Chaussures en daim marron | €€ | A.P.C. | Weaver A.P.C. x Clarks | Daim camel | 210 € | https://www.apc.fr/products/weaver-apc-x-clarks-caf-pxcem-m53004 |
+| H-09 | T-shirt blanc épais | €€ | A.P.C. | T-shirt blanc en coton bio | Blanc | 110 € | https://www.apc.fr/products/t-shirt-blanc-en-coton-bio-aab-cohpi-h26655 |
+| H-09 | Jean large brut | €€ | A.P.C. | Jean Martin | Denim brut | 230 € | https://www.apc.fr/products/jean-martin-iai-cozzi-h09121 |
+| H-09 | Mocassins marron | €€ | A.P.C. | Weaver A.P.C. x Clarks | Cuir marron | 210 € | https://www.apc.fr/products/weaver-apc-x-clarks-cae-pxcel-m53004 |
+| H-09 | Casquette | €€ | Stüssy | 9TWENTY CURSIVE CAP | Maroon | 60 € | https://eu.stussy.com/products/1311246-9twenty-cursive-cap-maroon |
+
+Toujours en recherche : H-05 polo rugby marine et blanc ; H-09 blazer en tweed beige ; H-10 coupe-vent color block, short, casquette blanche ; F-04 lunettes de sport ; F-07 pull cache-cœur beige ; F-10 surchemise bleu vif (+ jean, baskets en toile : Converse Chuck 70 Vintage Canvas trouvée à 95 €, à ajouter avec la tenue).

@@ -135,6 +135,31 @@ function TourRew({ tour, dernier }: { tour: Tour; dernier: boolean }) {
       {(r.conclusion || r.question) && (
         <Bulle>{[r.conclusion, r.question].filter(Boolean).join(" ")}</Bulle>
       )}
+      {(r.sections.length > 0 || !!r.tenues?.length || !!r.produits?.length) && <Affiner />}
+    </div>
+  );
+}
+
+/** Boutons pour affiner : un clic relance la conversation avec la consigne, sans rien taper */
+const AFFINER = ["Moins cher", "Plus sobre", "Plus technique", "Que du Dressing", "3 de plus"];
+function Affiner() {
+  const { enCours } = useRew();
+  return (
+    <div className="flex flex-col gap-2">
+      <p className="t-cote-s text-graphite">Affiner</p>
+      <div className="flex flex-wrap gap-2">
+        {AFFINER.map((a) => (
+          <button
+            key={a}
+            type="button"
+            disabled={enCours}
+            onClick={() => void rew.envoyer(a)}
+            className="min-h-11 cursor-pointer rounded-pill border border-encre bg-blanc px-3.5 py-2 text-[13px] font-medium text-encre transition-colors duration-240 ease-rw hover:bg-encre hover:text-papier disabled:cursor-not-allowed disabled:opacity-40 md:min-h-0"
+          >
+            {a}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }

@@ -39,6 +39,25 @@ try {
     if (m.description.length < 140 || m.description.length > 160) horsLongueur.push(`${chemin} (${m.description.length})`);
   }
   console.log(`prérendu : ${routes.length} pages`);
+
+  // ── Pages hors sitemap, jamais indexées. 404.html : Cloudflare Pages la sert avec un vrai statut 404 pour toute
+  // adresse inconnue (et abandonne alors le repli SPA sur index.html) ; les routes client non prérendues
+  // (/hasard, /inscription-confirmee) doivent donc avoir leur propre fichier.
+  const horsSitemap = [
+    ["404.html", meta.metaIntrouvable()],
+    ["hasard.html", { ...meta.metaAccueil(), chemin: "/hasard" }],
+    ["inscription-confirmee.html", meta.metaInscriptionConfirmee()],
+  ];
+  for (const [fichier, m] of horsSitemap) {
+    const html = modele
+      .replace(
+        /<!--meta:debut-->[\s\S]*?<!--meta:fin-->/,
+        `<!--meta:debut-->\n    ${meta.balisesHtml(m)}\n    <meta name="robots" content="noindex" />\n    <!--meta:fin-->`,
+      )
+      .replace("<!--noscript-->", meta.noscriptHtml(m));
+    await writeFile(path.join(dist, fichier), html);
+  }
+  console.log(`hors sitemap (noindex) : ${horsSitemap.map(([f]) => f).join(", ")}`);
   if (horsLongueur.length) console.log(`  descriptions hors 140-160 caractères : ${horsLongueur.join(", ")}`);
 
   // ── Images de partage des fiches : photo locale recadrée en 1200 × 630 (JPEG, lu partout, contrairement au WebP) ──
