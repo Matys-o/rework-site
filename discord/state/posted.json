@@ -1,6 +1,6 @@
 {
   "marque": {
-    "total": 27,
+    "total": 28,
     "cycle": 1,
     "publiees": [
       {
@@ -191,6 +191,13 @@
         "nom": "Notion",
         "date": "2026-11-28",
         "message": "1576264729532301504"
+      },
+      {
+        "id": 412,
+        "slug": "framer",
+        "nom": "Framer",
+        "date": "2026-11-29",
+        "message": "1576627748372222094"
       }
     ],
     "ignorees": [
@@ -216,7 +223,7 @@
     "cycleDebut": "2026-11-02"
   },
   "film": {
-    "total": 27,
+    "total": 28,
     "cycle": 1,
     "publiees": [
       {
@@ -407,6 +414,13 @@
         "nom": "Psychose",
         "date": "2026-11-28",
         "message": "1576264755318886442"
+      },
+      {
+        "id": 423,
+        "slug": "taxi-driver",
+        "nom": "Taxi Driver",
+        "date": "2026-11-29",
+        "message": "1576627769792659538"
       }
     ],
     "ignorees": [],
