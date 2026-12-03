@@ -1,6 +1,6 @@
 {
   "marque": {
-    "total": 29,
+    "total": 30,
     "cycle": 1,
     "publiees": [
       {
@@ -205,6 +205,13 @@
         "nom": "Figma",
         "date": "2026-11-30",
         "message": "1577049095653036064"
+      },
+      {
+        "id": 410,
+        "slug": "roland",
+        "nom": "Roland",
+        "date": "2026-12-03",
+        "message": "1577964437321814067"
       }
     ],
     "ignorees": [
@@ -230,7 +237,7 @@
     "cycleDebut": "2026-11-02"
   },
   "film": {
-    "total": 29,
+    "total": 30,
     "cycle": 1,
     "publiees": [
       {
@@ -435,6 +442,13 @@
         "nom": "Pulp Fiction",
         "date": "2026-11-30",
         "message": "1577049116205256718"
+      },
+      {
+        "id": 421,
+        "slug": "2001-l-odyssee-de-l-espace",
+        "nom": "2001 : l'Odyssée de l'espace",
+        "date": "2026-12-03",
+        "message": "1577964454858194995"
       }
     ],
     "ignorees": [],
