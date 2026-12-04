@@ -1,6 +1,6 @@
 {
   "marque": {
-    "total": 30,
+    "total": 31,
     "cycle": 1,
     "publiees": [
       {
@@ -212,6 +212,13 @@
         "nom": "Roland",
         "date": "2026-12-03",
         "message": "1577964437321814067"
+      },
+      {
+        "id": 409,
+        "slug": "hasselblad",
+        "nom": "Hasselblad",
+        "date": "2026-12-04",
+        "message": "1578433338744774879"
       }
     ],
     "ignorees": [
@@ -237,7 +244,7 @@
     "cycleDebut": "2026-11-02"
   },
   "film": {
-    "total": 30,
+    "total": 31,
     "cycle": 1,
     "publiees": [
       {
@@ -449,6 +456,13 @@
         "nom": "2001 : l'Odyssée de l'espace",
         "date": "2026-12-03",
         "message": "1577964454858194995"
+      },
+      {
+        "id": 420,
+        "slug": "in-the-mood-for-love",
+        "nom": "In the Mood for Love",
+        "date": "2026-12-04",
+        "message": "1578433360882180178"
       }
     ],
     "ignorees": [],
