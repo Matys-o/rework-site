@@ -1,6 +1,6 @@
 {
   "marque": {
-    "total": 31,
+    "total": 32,
     "cycle": 1,
     "publiees": [
       {
@@ -219,6 +219,13 @@
         "nom": "Hasselblad",
         "date": "2026-12-04",
         "message": "1578433338744774879"
+      },
+      {
+        "id": 408,
+        "slug": "fujifilm",
+        "nom": "Fujifilm",
+        "date": "2026-12-05",
+        "message": "1578803000170909706"
       }
     ],
     "ignorees": [
@@ -244,7 +251,7 @@
     "cycleDebut": "2026-11-02"
   },
   "film": {
-    "total": 31,
+    "total": 32,
     "cycle": 1,
     "publiees": [
       {
@@ -463,6 +470,13 @@
         "nom": "In the Mood for Love",
         "date": "2026-12-04",
         "message": "1578433360882180178"
+      },
+      {
+        "id": 419,
+        "slug": "stalker",
+        "nom": "Stalker",
+        "date": "2026-12-05",
+        "message": "1578803016851787883"
       }
     ],
     "ignorees": [],
