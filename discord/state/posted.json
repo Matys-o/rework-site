@@ -1,6 +1,6 @@
 {
   "marque": {
-    "total": 33,
+    "total": 34,
     "cycle": 1,
     "publiees": [
       {
@@ -233,6 +233,13 @@
         "nom": "Nothing",
         "date": "2026-12-06",
         "message": "1579165995308810271"
+      },
+      {
+        "id": 406,
+        "slug": "bang-olufsen",
+        "nom": "Bang & Olufsen",
+        "date": "2026-12-07",
+        "message": "1579593835863089255"
       }
     ],
     "ignorees": [
@@ -258,7 +265,7 @@
     "cycleDebut": "2026-11-02"
   },
   "film": {
-    "total": 33,
+    "total": 34,
     "cycle": 1,
     "publiees": [
       {
@@ -491,6 +498,13 @@
         "nom": "Interstellar",
         "date": "2026-12-06",
         "message": "1579166017416863895"
+      },
+      {
+        "id": 334,
+        "slug": "whiplash",
+        "nom": "Whiplash",
+        "date": "2026-12-07",
+        "message": "1579593856192749670"
       }
     ],
     "ignorees": [],
