@@ -1,6 +1,6 @@
 {
   "marque": {
-    "total": 34,
+    "total": 35,
     "cycle": 1,
     "publiees": [
       {
@@ -240,6 +240,13 @@
         "nom": "Bang & Olufsen",
         "date": "2026-12-07",
         "message": "1579593835863089255"
+      },
+      {
+        "id": 405,
+        "slug": "leica",
+        "nom": "Leica",
+        "date": "2026-12-08",
+        "message": "1579938586478907586"
       }
     ],
     "ignorees": [
@@ -265,7 +272,7 @@
     "cycleDebut": "2026-11-02"
   },
   "film": {
-    "total": 34,
+    "total": 35,
     "cycle": 1,
     "publiees": [
       {
@@ -505,6 +512,13 @@
         "nom": "Whiplash",
         "date": "2026-12-07",
         "message": "1579593856192749670"
+      },
+      {
+        "id": 317,
+        "slug": "there-will-be-blood",
+        "nom": "There Will Be Blood",
+        "date": "2026-12-08",
+        "message": "1579938603222564936"
       }
     ],
     "ignorees": [],
