@@ -13,6 +13,7 @@ import { Navigation } from "./components/Navigation";
 import { RouteRew } from "./components/Rew/RouteRew";
 import { BoutonRew } from "./components/Rew/BoutonRew";
 import Dressing, { SelectionsPage, TenuePage } from "./pages/Dressing";
+import Catalogue from "./pages/Catalogue";
 import { PanneauRew } from "./components/Rew/PanneauRew";
 import Accueil from "./pages/Accueil";
 import Introuvable from "./pages/Introuvable";
@@ -46,6 +47,7 @@ function Pages() {
       <Route path="/musique/artiste/:slug" element={<ArtistePage />} />
       <Route path="/musique/album/:slug" element={<SortiePage />} />
       <Route path="/musique/genre/:slug" element={<GenrePage />} />
+      <Route path="/catalogue" element={<Catalogue />} />
       <Route path="/dressing" element={<Dressing />} />
       <Route path="/dressing/selections" element={<SelectionsPage />} />
       <Route path="/dressing/:slug" element={<TenuePage />} />

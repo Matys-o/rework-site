@@ -16,7 +16,7 @@ const ENTREES = [
   { label: "Films", href: lienDomaine("film"), compteur: String(STATS.films) },
   { label: "Musique", href: LIENS.musique, compteur: String(STATS.musique) },
   { label: "Trios", href: LIENS.trios, compteur: "×3" },
-  { label: "À propos", href: LIENS.manifeste, compteur: "—" },
+  { label: "Catalogue", href: LIENS.catalogue, compteur: "—" },
   { label: "Dressing", href: LIENS.dressing, compteur: String(TENUES_PUBLIEES.length) },
 ];
 

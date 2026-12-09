@@ -1,0 +1,3612 @@
+{
+ "genereLe": "2026-12-09T11:21:24.774Z",
+ "userAgent": "reworkbot/1.0 (+https://rework-archive.pages.dev)",
+ "synthese": {
+  "total": 165,
+  "parStatut": {
+   "ok": 30,
+   "bloqué": 119,
+   "partiel": 12,
+   "pas d'e-shop": 4
+  },
+  "parMethode": {
+   "shopify": 37,
+   "—": 110,
+   "jsonld": 17,
+   "woocommerce": 1
+  },
+  "parPlateforme": {
+   "Shopify": 44,
+   "Next.js (sur mesure)": 9,
+   "—": 79,
+   "Centra": 4,
+   "Salesforce Commerce Cloud": 8,
+   "inconnue": 15,
+   "réseau social": 1,
+   "WordPress": 1,
+   "Magento / Adobe Commerce": 1,
+   "Salesforce": 2,
+   "WooCommerce": 1
+  },
+  "couvertes": 42,
+  "tauxCouverture": 25.5,
+  "produitsEstimes": 159860,
+  "exclusCGU": 13
+ },
+ "marques": [
+  {
+   "id": 1,
+   "nom": "Human With Attitude",
+   "url": "https://humanwithattitude.com",
+   "verifieLe": "2026-12-09",
+   "hote": "humanwithattitude.com",
+   "urlFinale": "https://humanwithattitude.com/",
+   "plateforme": "Shopify",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "EUR",
+   "pays": "FR",
+   "methode": "shopify",
+   "endpoint": "/products.json",
+   "echantillon": {
+    "nom": "Porte-cartes Monogram - Orange",
+    "vendeur": "Human With Attitude",
+    "type": "Accessoire",
+    "options": [
+     "Title"
+    ],
+    "prix": "39.00",
+    "dispoConnue": true,
+    "images": 4
+   },
+   "produitsEstimes": 126,
+   "estimation": "meta.json",
+   "statut": "ok",
+   "raison": "products.json public (échantillon sans option de taille)",
+   "cgu": {
+    "url": "https://humanwithattitude.com/policies/terms-of-service",
+    "mentionAutomatisation": false
+   }
+  },
+  {
+   "id": 2,
+   "nom": "Stüssy",
+   "url": "https://stussy.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.stussy.com",
+   "urlFinale": "https://www.stussy.com/",
+   "plateforme": "Shopify",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "USD",
+   "pays": "US",
+   "methode": "shopify",
+   "endpoint": "/products.json",
+   "echantillon": {
+    "nom": "STOCK WATER SHORT",
+    "vendeur": "Radial",
+    "type": "Swim",
+    "options": [
+     "Color",
+     "Size"
+    ],
+    "prix": "70.00",
+    "dispoConnue": true,
+    "images": 7
+   },
+   "produitsEstimes": 972,
+   "estimation": "meta.json",
+   "marcheFR": {
+    "chemin": "/",
+    "devise": "EUR"
+   },
+   "statut": "ok",
+   "raison": "products.json public",
+   "cgu": {
+    "url": "https://www.stussy.com/pages/legal",
+    "mentionAutomatisation": false
+   }
+  },
+  {
+   "id": 3,
+   "nom": "Corteiz",
+   "url": "https://crtz.xyz",
+   "verifieLe": "2026-12-09",
+   "hote": "crtz.xyz",
+   "urlFinale": "https://crtz.xyz/password",
+   "plateforme": "Shopify",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "EUR",
+   "pays": "FR",
+   "methode": null,
+   "produitsEstimes": null,
+   "statut": "bloqué",
+   "raison": "pages produit sans JSON-LD Product (2 testées)"
+  },
+  {
+   "id": 4,
+   "nom": "Arc'teryx",
+   "url": "https://arcteryx.com",
+   "verifieLe": "2026-12-09",
+   "hote": "arcteryx.com",
+   "urlFinale": "https://arcteryx.com/fr/fr",
+   "plateforme": "Next.js (sur mesure)",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": null,
+   "pays": null,
+   "methode": null,
+   "produitsEstimes": 648,
+   "statut": "bloqué",
+   "raison": "pages produit sans JSON-LD Product (2 testées)",
+   "partageAvec": [
+    50
+   ]
+  },
+  {
+   "id": 5,
+   "nom": "Salomon",
+   "url": "https://salomon.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.salomon.com",
+   "urlFinale": "https://www.salomon.com/fr-fr",
+   "plateforme": "Next.js (sur mesure)",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": [
+     "/products.json",
+     "/collections/all/products.json"
+    ]
+   },
+   "devise": "EUR",
+   "pays": null,
+   "methode": "jsonld",
+   "produitsEstimes": 1385,
+   "estimation": "sitemap",
+   "echantillon": {
+    "url": "https://www.salomon.com/fr-fr/product/r-20-lc0949",
+    "nom": "R 20",
+    "champs": {
+     "nom": true,
+     "prix": true,
+     "devise": "EUR",
+     "image": true,
+     "dispo": false,
+     "variantes": 1,
+     "taille": false,
+     "couleur": false,
+     "description": true
+    }
+   },
+   "statut": "partiel",
+   "raison": "JSON-LD Product sans tailles ni variantes",
+   "cgu": {
+    "url": null,
+    "mentionAutomatisation": null,
+    "note": "CGU non trouvées automatiquement — à vérifier à la main"
+   }
+  },
+  {
+   "id": 6,
+   "nom": "Jacquemus",
+   "url": "https://jacquemus.com",
+   "verifieLe": "2026-12-09",
+   "hote": "jacquemus.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot : 403 Forbidden (HTTP 403)"
+  },
+  {
+   "id": 7,
+   "nom": "Amoses",
+   "url": "https://amosesclothing.com/",
+   "verifieLe": "2026-12-09",
+   "hote": "amosesclothing.com",
+   "urlFinale": "https://amosesclothing.com/",
+   "plateforme": "Shopify",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "EUR",
+   "pays": "FR",
+   "methode": "shopify",
+   "endpoint": "/products.json",
+   "echantillon": {
+    "nom": "RED JAM KNIT",
+    "vendeur": "Amoses",
+    "type": "Knitwear",
+    "options": [
+     "Taille"
+    ],
+    "prix": "99.90",
+    "dispoConnue": true,
+    "images": 5
+   },
+   "produitsEstimes": 87,
+   "estimation": "meta.json",
+   "statut": "ok",
+   "raison": "products.json public",
+   "cgu": {
+    "url": "https://amosesclothing.com/policies/terms-of-service",
+    "mentionAutomatisation": false
+   }
+  },
+  {
+   "id": 8,
+   "nom": "Walk in Paris",
+   "url": "https://walkinparis.fr",
+   "verifieLe": "2026-12-09",
+   "hote": "walkinparis.com",
+   "urlFinale": "https://walkinparis.com/",
+   "plateforme": "Shopify",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "EUR",
+   "pays": "FR",
+   "methode": "shopify",
+   "endpoint": "/products.json",
+   "echantillon": {
+    "nom": "La planche de stickers FW26",
+    "vendeur": "Walk in Paris",
+    "type": "",
+    "options": [
+     "Title"
+    ],
+    "prix": "8.00",
+    "dispoConnue": true,
+    "images": 0
+   },
+   "produitsEstimes": 474,
+   "estimation": "meta.json",
+   "statut": "ok",
+   "raison": "products.json public (échantillon sans option de taille)",
+   "cgu": {
+    "url": "https://walkinparis.com/policies/terms-of-service",
+    "mentionAutomatisation": false
+   }
+  },
+  {
+   "id": 9,
+   "nom": "Rave Skateboards",
+   "url": "https://raveskateboards.com",
+   "verifieLe": "2026-12-09",
+   "hote": "raveskateboards.com",
+   "urlFinale": "https://raveskateboards.com/password",
+   "plateforme": "Shopify",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "EUR",
+   "pays": "FR",
+   "methode": null,
+   "produitsEstimes": null,
+   "statut": "bloqué",
+   "raison": "pages produit sans JSON-LD Product (2 testées)"
+  },
+  {
+   "id": 10,
+   "nom": "Drôle de Monsieur",
+   "url": "https://droledemonsieur.com",
+   "verifieLe": "2026-12-09",
+   "hote": "droledemonsieur.com",
+   "urlFinale": "https://droledemonsieur.com/",
+   "plateforme": "Shopify",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "EUR",
+   "pays": "FR",
+   "methode": "shopify",
+   "endpoint": "/products.json",
+   "echantillon": {
+    "nom": "Slogan Packable Jacket",
+    "vendeur": "Drôle de Monsieur",
+    "type": "Jackets",
+    "options": [
+     "size"
+    ],
+    "prix": "295.00",
+    "dispoConnue": true,
+    "images": 4
+   },
+   "produitsEstimes": 792,
+   "estimation": "meta.json",
+   "statut": "bloqué",
+   "raison": "exclue : les CGU interdisent le scraping / les robots (products.json public)",
+   "cgu": {
+    "url": "https://droledemonsieur.com/policies/terms-of-service",
+    "mentionAutomatisation": true,
+    "extrait": "…ice or of any related website, other websites, or the Internet; (h) to collect or track the personal information of others; (i) to spam, phish, pharm, pretext, spider, crawl, or scrape; (j) for any obscene or immoral purpose; or (k) to interfere with or circumvent the security fe…"
+   },
+   "exclu": "CGU",
+   "statutTechnique": "ok"
+  },
+  {
+   "id": 11,
+   "nom": "Palace",
+   "url": "https://palaceskateboards.com",
+   "verifieLe": "2026-12-09",
+   "hote": "eu.palaceskateboards.com",
+   "urlFinale": "https://eu.palaceskateboards.com/",
+   "plateforme": "Shopify",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": null,
+   "pays": null,
+   "methode": null,
+   "produitsEstimes": 6805,
+   "statut": "bloqué",
+   "raison": "pages produit sans JSON-LD Product (2 testées)"
+  },
+  {
+   "id": 12,
+   "nom": "Polar Skate Co",
+   "url": "https://polarskateco.com",
+   "verifieLe": "2026-12-09",
+   "hote": "polarskateco.com",
+   "urlFinale": "https://polarskateco.com/",
+   "plateforme": "Shopify",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "EUR",
+   "pays": "FR",
+   "methode": "shopify",
+   "endpoint": "/products.json",
+   "echantillon": {
+    "nom": "Football Scarf | Squares - Green/Brown",
+    "vendeur": "Polar Skate Co.",
+    "type": "PSC W25 Apparel",
+    "options": [
+     "Size"
+    ],
+    "prix": "12.00",
+    "dispoConnue": true,
+    "images": 3
+   },
+   "produitsEstimes": 494,
+   "estimation": "meta.json",
+   "statut": "bloqué",
+   "raison": "exclue : les CGU interdisent le scraping / les robots (products.json public)",
+   "cgu": {
+    "url": "https://polarskateco.com/policies/terms-of-service",
+    "mentionAutomatisation": true,
+    "extrait": "…ice or of any related website, other websites, or the Internet; (h) to collect or track the personal information of others; (i) to spam, phish, pharm, pretext, spider, crawl, or scrape; (j) for any obscene or immoral purpose; or (k) to interfere with or circumvent the security fe…"
+   },
+   "exclu": "CGU",
+   "statutTechnique": "ok"
+  },
+  {
+   "id": 13,
+   "nom": "Arte Antwerp",
+   "url": "https://arte-antwerp.com",
+   "verifieLe": "2026-12-09",
+   "hote": "arte-antwerp.com",
+   "urlFinale": "https://arte-antwerp.com/",
+   "plateforme": "Shopify",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "EUR",
+   "pays": "FR",
+   "methode": "shopify",
+   "endpoint": "/products.json",
+   "echantillon": {
+    "nom": "Alex Antwerp - black/white",
+    "vendeur": "Arte Antwerp",
+    "type": "Scarf",
+    "options": [
+     "Size"
+    ],
+    "prix": "70.00",
+    "dispoConnue": true,
+    "images": 2
+   },
+   "produitsEstimes": 1822,
+   "estimation": "meta.json",
+   "statut": "ok",
+   "raison": "products.json public",
+   "cgu": {
+    "url": "https://arte-antwerp.com/policies/terms-of-service",
+    "mentionAutomatisation": false
+   }
+  },
+  {
+   "id": 14,
+   "nom": "Represent",
+   "url": "https://representclo.com",
+   "verifieLe": "2026-12-09",
+   "hote": "representclo.com",
+   "urlFinale": "https://representclo.com/",
+   "plateforme": "Shopify",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "USD",
+   "pays": "US",
+   "methode": "shopify",
+   "endpoint": "/products.json",
+   "echantillon": {
+    "nom": "247 Oversized Tank - Flat White",
+    "vendeur": "247",
+    "type": "T-Shirts",
+    "options": [
+     "Size",
+     "Colour"
+    ],
+    "prix": "100.00",
+    "dispoConnue": true,
+    "images": 8
+   },
+   "produitsEstimes": 1335,
+   "estimation": "meta.json",
+   "marcheFR": {
+    "chemin": "/fr",
+    "devise": "EUR"
+   },
+   "statut": "ok",
+   "raison": "products.json public",
+   "cgu": {
+    "url": "https://representclo.com/policies/terms-of-service",
+    "mentionAutomatisation": false
+   }
+  },
+  {
+   "id": 15,
+   "nom": "Stone Island",
+   "url": "https://stoneisland.com",
+   "verifieLe": "2026-12-09",
+   "hote": "stoneisland.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot : 403 Forbidden (HTTP 403)"
+  },
+  {
+   "id": 16,
+   "nom": "Aimé Leon Dore",
+   "url": "https://aimeleondore.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.aimeleondore.com",
+   "urlFinale": "https://www.aimeleondore.com/",
+   "plateforme": "Shopify",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "USD",
+   "pays": "US",
+   "methode": "shopify",
+   "endpoint": "/products.json",
+   "echantillon": {
+    "nom": "ALD / New Balance Horween Leather 993",
+    "vendeur": "Aimé Leon Dore",
+    "type": "Footwear",
+    "options": [
+     "Color",
+     "Size"
+    ],
+    "prix": "400.00",
+    "dispoConnue": true,
+    "images": 12
+   },
+   "produitsEstimes": 1127,
+   "estimation": "meta.json",
+   "statut": "ok",
+   "raison": "products.json public",
+   "cgu": {
+    "url": "https://www.aimeleondore.com/policies/terms-of-service",
+    "mentionAutomatisation": false
+   }
+  },
+  {
+   "id": 17,
+   "nom": "Carhartt WIP",
+   "url": "https://carhartt-wip.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.carhartt-wip.com",
+   "urlFinale": "https://www.carhartt-wip.com/fr-fr",
+   "plateforme": "Centra",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "EUR",
+   "pays": null,
+   "methode": "jsonld",
+   "produitsEstimes": null,
+   "estimation": "sitemap",
+   "echantillon": {
+    "url": "https://www.carhartt-wip.com/fr-fr/p/star-eyelets-belt-tobacco-gun-metal-1150",
+    "nom": "Star Eyelets Belt",
+    "champs": {
+     "nom": true,
+     "prix": true,
+     "devise": "EUR",
+     "image": true,
+     "dispo": true,
+     "variantes": 1,
+     "taille": true,
+     "couleur": true,
+     "description": false
+    }
+   },
+   "statut": "ok",
+   "raison": "JSON-LD Product avec variantes",
+   "cgu": {
+    "url": "https://www.carhartt-wip.com/fr-fr/i/mentions-legales",
+    "mentionAutomatisation": false
+   }
+  },
+  {
+   "id": 18,
+   "nom": "Needles",
+   "url": "https://nepenthesny.com",
+   "verifieLe": "2026-12-09",
+   "hote": "nepenthesny.com",
+   "urlFinale": "https://nepenthesny.com/",
+   "plateforme": "Shopify",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "pays": null,
+   "methode": "shopify",
+   "endpoint": "/collections/all/products.json",
+   "echantillon": {
+    "nom": "\"R\" Ribbon Hair Clip - Silver",
+    "vendeur": "Rhodolirion",
+    "type": "Hair Accessories",
+    "options": [
+     "Size"
+    ],
+    "prix": "142.00",
+    "dispoConnue": true,
+    "images": 2
+   },
+   "produitsEstimes": null,
+   "estimation": null,
+   "statut": "ok",
+   "raison": "products.json public",
+   "cgu": {
+    "url": null,
+    "mentionAutomatisation": null,
+    "note": "CGU non trouvées automatiquement — à vérifier à la main"
+   },
+   "partageAvec": [
+    59
+   ]
+  },
+  {
+   "id": 19,
+   "nom": "Our Legacy",
+   "url": "https://ourlegacy.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.ourlegacy.com",
+   "urlFinale": "https://www.ourlegacy.com/",
+   "plateforme": "Centra",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "EUR",
+   "pays": null,
+   "methode": "jsonld",
+   "produitsEstimes": 2640,
+   "estimation": "sitemap (extrapolé)",
+   "echantillon": {
+    "url": "https://www.ourlegacy.com/drip-bag-cinder-wash-authentic-moleskin",
+    "nom": "Drip Bag - Cinder Wash Authentic Moleskin",
+    "champs": {
+     "nom": true,
+     "prix": true,
+     "devise": "EUR",
+     "image": true,
+     "dispo": false,
+     "variantes": 1,
+     "taille": false,
+     "couleur": false,
+     "description": true
+    }
+   },
+   "statut": "partiel",
+   "raison": "JSON-LD Product sans tailles ni variantes",
+   "cgu": {
+    "url": "https://www.ourlegacy.com/terms",
+    "mentionAutomatisation": false
+   }
+  },
+  {
+   "id": 20,
+   "nom": "Acne Studios",
+   "url": "https://acnestudios.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.acnestudios.com",
+   "urlFinale": "https://www.acnestudios.com/fr/fr/home",
+   "plateforme": "Salesforce Commerce Cloud",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "EUR",
+   "pays": null,
+   "methode": "jsonld",
+   "produitsEstimes": 571,
+   "estimation": "sitemap",
+   "echantillon": {
+    "url": "https://www.acnestudios.com/fr/fr/stockholm-1996-long-sleeve-t-shirt-light-pink/CL0197-AD4.html",
+    "nom": "T-shirt Stockholm 1996 à manches longues",
+    "champs": {
+     "nom": true,
+     "prix": true,
+     "devise": "EUR",
+     "image": true,
+     "dispo": true,
+     "variantes": 8,
+     "taille": true,
+     "couleur": true,
+     "description": true
+    }
+   },
+   "statut": "ok",
+   "raison": "JSON-LD Product avec variantes",
+   "cgu": {
+    "url": "https://www.acnestudios.com/fr/fr/companyfolder/company__terms-of-use.html",
+    "mentionAutomatisation": false
+   }
+  },
+  {
+   "id": 21,
+   "nom": "C.P. Company",
+   "url": "https://cpcompany.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.cpcompany.com",
+   "urlFinale": "https://www.cpcompany.com/fr-fr/",
+   "plateforme": "Salesforce Commerce Cloud",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": [
+     "/products.json",
+     "/collections/all/products.json"
+    ]
+   },
+   "devise": "EUR",
+   "pays": null,
+   "methode": "jsonld",
+   "produitsEstimes": 100000,
+   "estimation": "sitemap (extrapolé)",
+   "echantillon": {
+    "url": "https://www.cpcompany.com/fr-mc/asics-x-c.p.-company-gel-quantum%E2%84%A2-360-i-sneakers/19CSAC039A110766A.html",
+    "nom": "ASICS x C.P. Company GEL-QUANTUM™ 360 I Sneakers",
+    "champs": {
+     "nom": true,
+     "prix": true,
+     "devise": "EUR",
+     "image": true,
+     "dispo": true,
+     "variantes": 1,
+     "taille": false,
+     "couleur": false,
+     "description": true
+    }
+   },
+   "statut": "partiel",
+   "raison": "JSON-LD Product sans tailles ni variantes",
+   "cgu": {
+    "url": "https://www.cpcompany.com/fr-fr/conditions-of-sale.html",
+    "mentionAutomatisation": false
+   }
+  },
+  {
+   "id": 22,
+   "nom": "Maison Margiela",
+   "url": "https://maisonmargiela.com",
+   "verifieLe": "2026-12-09",
+   "hote": "maisonmargiela.com",
+   "statut": "bloqué",
+   "raison": "robots.txt interdit / (ENOTFOUND)"
+  },
+  {
+   "id": 23,
+   "nom": "Jil Sander",
+   "url": "https://jilsander.com",
+   "verifieLe": "2026-12-09",
+   "hote": "jilsander.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot : 403 Forbidden (HTTP 403)"
+  },
+  {
+   "id": 24,
+   "nom": "Rick Owens",
+   "url": "https://rickowens.eu",
+   "verifieLe": "2026-12-09",
+   "hote": "www.rickowens.eu",
+   "urlFinale": "https://www.rickowens.eu/",
+   "plateforme": "Shopify",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "EUR",
+   "pays": "IT",
+   "methode": "shopify",
+   "endpoint": "/products.json",
+   "echantillon": {
+    "nom": "LI02F2802_VST0_740 | CANTILEVER 8 BOOT",
+    "vendeur": "RICK OWENS",
+    "type": "SHOES",
+    "options": [
+     "Size"
+    ],
+    "prix": "1250.00",
+    "dispoConnue": true,
+    "images": 0
+   },
+   "produitsEstimes": 1907,
+   "estimation": "meta.json",
+   "statut": "ok",
+   "raison": "products.json public",
+   "cgu": {
+    "url": "https://www.rickowens.eu/policies/terms-of-service",
+    "mentionAutomatisation": false
+   }
+  },
+  {
+   "id": 25,
+   "nom": "A.P.C.",
+   "url": "https://apc.fr",
+   "verifieLe": "2026-12-09",
+   "hote": "www.apc.fr",
+   "urlFinale": "https://www.apc.fr/",
+   "plateforme": "Shopify",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "EUR",
+   "pays": "FR",
+   "methode": "shopify",
+   "endpoint": "/products.json",
+   "echantillon": {
+    "nom": "Montre A.P.C. Casio AQ 240",
+    "vendeur": "A.P.C. Paris",
+    "type": "Accessoire",
+    "options": [
+     "Taille"
+    ],
+    "prix": "100.00",
+    "dispoConnue": true,
+    "images": 4
+   },
+   "produitsEstimes": 1009,
+   "estimation": "meta.json",
+   "statut": "ok",
+   "raison": "products.json public",
+   "cgu": {
+    "url": "https://www.apc.fr/policies/terms-of-service",
+    "mentionAutomatisation": false
+   }
+  },
+  {
+   "id": 26,
+   "nom": "The North Face PL",
+   "url": "https://www.thenorthface.com/fr-fr",
+   "verifieLe": "2026-12-09",
+   "hote": "www.thenorthface.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot (Akamai) dès robots.txt"
+  },
+  {
+   "id": 27,
+   "nom": "Goldwin",
+   "url": "https://goldwin-global.com",
+   "verifieLe": "2026-12-09",
+   "hote": "goldwin-global.com",
+   "statut": "bloqué",
+   "raison": "robots.txt interdit / (robots.txt HTTP 200)"
+  },
+  {
+   "id": 28,
+   "nom": "And Wander",
+   "url": "https://andwander.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.andwander.com",
+   "urlFinale": "https://www.andwander.com/",
+   "plateforme": "Salesforce Commerce Cloud",
+   "robots": {
+    "agent": "*",
+    "absent": true,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": null,
+   "pays": null,
+   "methode": null,
+   "produitsEstimes": null,
+   "statut": "bloqué",
+   "raison": "pages produit sans JSON-LD Product (1 testées)"
+  },
+  {
+   "id": 29,
+   "nom": "Satisfy",
+   "url": "https://satisfyrunning.com",
+   "verifieLe": "2026-12-09",
+   "hote": "satisfyrunning.com",
+   "urlFinale": "https://satisfyrunning.com/",
+   "plateforme": "Shopify",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "EUR",
+   "pays": "FR",
+   "methode": "shopify",
+   "endpoint": "/products.json",
+   "echantillon": {
+    "nom": "TechSilk™ Drift CoffeeThermal™ Base Layer CL",
+    "vendeur": "SATISFY",
+    "type": "",
+    "options": [
+     "Color"
+    ],
+    "prix": "190.00",
+    "dispoConnue": true,
+    "images": 1
+   },
+   "produitsEstimes": 774,
+   "estimation": "meta.json",
+   "statut": "ok",
+   "raison": "products.json public (échantillon sans option de taille)",
+   "cgu": {
+    "url": "https://satisfyrunning.com/policies/terms-of-service",
+    "mentionAutomatisation": false
+   }
+  },
+  {
+   "id": 30,
+   "nom": "District Vision",
+   "url": "https://districtvision.com",
+   "verifieLe": "2026-12-09",
+   "hote": "districtvision.com",
+   "urlFinale": "https://districtvision.com/",
+   "plateforme": "Shopify",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "EUR",
+   "pays": "FR",
+   "methode": "shopify",
+   "endpoint": "/products.json",
+   "echantillon": {
+    "nom": "Momoka Pacer NB Clear, D+ Photochromic",
+    "vendeur": "Nakanishi Optical Products Corp.",
+    "type": "Eyewear",
+    "options": [
+     "Color"
+    ],
+    "prix": "289.54",
+    "dispoConnue": true,
+    "images": 11
+   },
+   "produitsEstimes": 616,
+   "estimation": "meta.json",
+   "statut": "ok",
+   "raison": "products.json public (échantillon sans option de taille)",
+   "cgu": {
+    "url": "https://districtvision.com/policies/terms-of-service",
+    "mentionAutomatisation": false
+   }
+  },
+  {
+   "id": 31,
+   "nom": "Oakley",
+   "url": "https://oakley.com",
+   "verifieLe": "2026-12-09",
+   "hote": "oakley.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot : 403 Forbidden (HTTP 403)"
+  },
+  {
+   "id": 32,
+   "nom": "Nike ACG",
+   "url": "https://nike.com/acg",
+   "verifieLe": "2026-12-09",
+   "hote": "www.nike.com",
+   "urlFinale": "https://www.nike.com/acg",
+   "plateforme": "Next.js (sur mesure)",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "EUR",
+   "pays": null,
+   "methode": "jsonld",
+   "produitsEstimes": 3493,
+   "estimation": "sitemap (extrapolé)",
+   "echantillon": {
+    "url": "https://www.nike.com/be/fr/t/boots-nike-24-7-pour-homme-Em66hLba",
+    "nom": "Boots Nike 24.7 pour homme",
+    "champs": {
+     "nom": true,
+     "prix": true,
+     "devise": "EUR",
+     "image": false,
+     "dispo": false,
+     "variantes": 2,
+     "taille": false,
+     "couleur": true,
+     "description": true
+    }
+   },
+   "statut": "partiel",
+   "raison": "JSON-LD incomplet (image, dispo, taille)",
+   "cgu": {
+    "url": "https://www.nike.com/w/acg-wet-weather-conditions-93bsdzjp1r",
+    "mentionAutomatisation": false
+   }
+  },
+  {
+   "id": 33,
+   "nom": "New Balance",
+   "url": "https://newbalance.com",
+   "verifieLe": "2026-12-09",
+   "hote": "newbalance.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot (Akamai) dès robots.txt"
+  },
+  {
+   "id": 34,
+   "nom": "Asics",
+   "url": "https://asics.com",
+   "verifieLe": "2026-12-09",
+   "hote": "asics.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot : Akamai (HTTP 403)"
+  },
+  {
+   "id": 35,
+   "nom": "Birkenstock 1774",
+   "url": "https://1774.com",
+   "verifieLe": "2026-12-09",
+   "hote": "1774.com",
+   "statut": "bloqué",
+   "raison": "robots.txt interdit / (robots.txt HTTP 200)"
+  },
+  {
+   "id": 36,
+   "nom": "JJJJound",
+   "url": "https://jjjjound.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.jjjjound.com",
+   "urlFinale": "https://www.jjjjound.com/",
+   "plateforme": "Shopify",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "EUR",
+   "pays": "FR",
+   "methode": "shopify",
+   "endpoint": "/products.json",
+   "echantillon": {
+    "nom": "Hanwag Lhasa II - Black",
+    "vendeur": "Hanwag",
+    "type": "Collaboration",
+    "options": [
+     "Size"
+    ],
+    "prix": "400.00",
+    "dispoConnue": true,
+    "images": 11
+   },
+   "produitsEstimes": 234,
+   "estimation": "meta.json",
+   "statut": "bloqué",
+   "raison": "exclue : les CGU interdisent le scraping / les robots (products.json public)",
+   "cgu": {
+    "url": "https://www.jjjjound.com/policies/terms-of-service",
+    "mentionAutomatisation": true,
+    "extrait": "…ice or of any related website, other websites, or the Internet; (h) to collect or track the personal information of others; (i) to spam, phish, pharm, pretext, spider, crawl, or scrape; (j) for any obscene or immoral purpose; or (k) to interfere with or circumvent the security fe…"
+   },
+   "exclu": "CGU",
+   "statutTechnique": "ok"
+  },
+  {
+   "id": 37,
+   "nom": "Kiko Kostadinov",
+   "url": "https://kikokostadinov.com",
+   "verifieLe": "2026-12-09",
+   "hote": "kikokostadinov.com",
+   "urlFinale": "https://kikokostadinov.com/",
+   "plateforme": "Shopify",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "EUR",
+   "pays": "FR",
+   "methode": "shopify",
+   "endpoint": "/products.json",
+   "echantillon": {
+    "nom": "Kiko Kostadinov x Crocs VAALS II — Espresso",
+    "vendeur": "Kiko Kostadinov",
+    "type": "",
+    "options": [
+     "SIZE",
+     "COLOR"
+    ],
+    "prix": "200.00",
+    "dispoConnue": true,
+    "images": 4
+   },
+   "produitsEstimes": 434,
+   "estimation": "meta.json",
+   "statut": "ok",
+   "raison": "products.json public",
+   "cgu": {
+    "url": "https://kikokostadinov.com/pages/terms-conditions",
+    "mentionAutomatisation": false
+   }
+  },
+  {
+   "id": 38,
+   "nom": "Wales Bonner",
+   "url": "https://walesbonner.net",
+   "verifieLe": "2026-12-09",
+   "hote": "walesbonner.com",
+   "urlFinale": "https://walesbonner.com/",
+   "plateforme": "Shopify",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "GBP",
+   "pays": "GB",
+   "methode": "shopify",
+   "endpoint": "/products.json",
+   "echantillon": {
+    "nom": "Beam Knit Polo",
+    "vendeur": "Wales Bonner",
+    "type": "",
+    "options": [
+     "Size"
+    ],
+    "prix": "495.00",
+    "dispoConnue": true,
+    "images": 5
+   },
+   "produitsEstimes": 203,
+   "estimation": "meta.json",
+   "statut": "ok",
+   "raison": "products.json public",
+   "cgu": {
+    "url": "https://walesbonner.com/policies/terms-of-service",
+    "mentionAutomatisation": false
+   }
+  },
+  {
+   "id": 39,
+   "nom": "Lemaire",
+   "url": "https://lemaire.fr",
+   "verifieLe": "2026-12-09",
+   "hote": "www.lemaire.fr",
+   "urlFinale": "https://www.lemaire.fr/",
+   "plateforme": "Shopify",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "EUR",
+   "pays": "FR",
+   "methode": "shopify",
+   "endpoint": "/products.json",
+   "echantillon": {
+    "nom": "GEAR TRIFOLD IN PAPER LUX LEATHER",
+    "vendeur": "LEMAIRE",
+    "type": "Small / Medium Leathergoods",
+    "options": [
+     "Size_Accessories"
+    ],
+    "prix": "420.00",
+    "dispoConnue": true,
+    "images": 3
+   },
+   "produitsEstimes": 1040,
+   "estimation": "meta.json",
+   "statut": "ok",
+   "raison": "products.json public",
+   "cgu": {
+    "url": "https://www.lemaire.fr/policies/terms-of-service",
+    "mentionAutomatisation": false
+   }
+  },
+  {
+   "id": 40,
+   "nom": "Auralee",
+   "url": "https://auralee.jp",
+   "verifieLe": "2026-12-09",
+   "hote": "auralee.jp",
+   "urlFinale": "https://auralee.jp/",
+   "plateforme": "inconnue",
+   "robots": {
+    "agent": "*",
+    "absent": true,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": null,
+   "pays": null,
+   "methode": null,
+   "produitsEstimes": null,
+   "statut": "pas d'e-shop",
+   "raison": "aucun signe de boutique en ligne (site vitrine)"
+  },
+  {
+   "id": 41,
+   "nom": "Comme des Garçons",
+   "url": "https://comme-des-garcons.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.comme-des-garcons.com",
+   "urlFinale": "https://www.comme-des-garcons.com/",
+   "plateforme": "inconnue",
+   "robots": {
+    "agent": "*",
+    "absent": true,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": null,
+   "pays": null,
+   "methode": null,
+   "produitsEstimes": null,
+   "statut": "bloqué",
+   "raison": "pages produit sans JSON-LD Product (2 testées)",
+   "partageAvec": [
+    344
+   ]
+  },
+  {
+   "id": 42,
+   "nom": "Yohji Yamamoto",
+   "url": "https://yohjiyamamoto.co.jp",
+   "verifieLe": "2026-12-09",
+   "hote": "yohjiyamamoto.co.jp",
+   "statut": "bloqué",
+   "raison": "robots.txt interdit / (ERR_TLS_CERT_ALTNAME_INVALID)"
+  },
+  {
+   "id": 43,
+   "nom": "Visvim",
+   "url": "https://visvim.tv",
+   "verifieLe": "2026-12-09",
+   "hote": "www.visvim.tv",
+   "urlFinale": "https://www.visvim.tv/",
+   "plateforme": "inconnue",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": null,
+   "pays": null,
+   "methode": null,
+   "produitsEstimes": null,
+   "statut": "bloqué",
+   "raison": "pages produit sans JSON-LD Product (2 testées)"
+  },
+  {
+   "id": 44,
+   "nom": "Patta",
+   "url": "https://patta.nl",
+   "verifieLe": "2026-12-09",
+   "hote": "patta.nl",
+   "urlFinale": "https://patta.nl/",
+   "plateforme": "Shopify",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "EUR",
+   "pays": "NL",
+   "methode": "shopify",
+   "endpoint": "/products.json",
+   "echantillon": {
+    "nom": "Patta x Crocs Classic EXP Clog (Black)",
+    "vendeur": "Patta x Crocs",
+    "type": "Footwear",
+    "options": [
+     "mens footwear"
+    ],
+    "prix": "85.00",
+    "dispoConnue": true,
+    "images": 11
+   },
+   "produitsEstimes": 545,
+   "estimation": "meta.json",
+   "statut": "bloqué",
+   "raison": "exclue : les CGU interdisent le scraping / les robots (products.json public (échantillon sans option de taille))",
+   "cgu": {
+    "url": "https://patta.nl/policies/terms-of-service",
+    "mentionAutomatisation": true,
+    "extrait": "…ice or of any related website, other websites, or the Internet; (h) to collect or track the personal information of others; (i) to spam, phish, pharm, pretext, spider, crawl, or scrape; (j) for any obscene or immoral purpose; or (k) to interfere with or circumvent the security fe…"
+   },
+   "exclu": "CGU",
+   "statutTechnique": "ok"
+  },
+  {
+   "id": 45,
+   "nom": "Kith",
+   "url": "https://kith.com",
+   "verifieLe": "2026-12-09",
+   "hote": "kith.com",
+   "urlFinale": "https://kith.com/",
+   "plateforme": "Shopify",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "EUR",
+   "pays": "FR",
+   "methode": "shopify",
+   "endpoint": "/products.json",
+   "echantillon": {
+    "nom": "Camper Kids Leather Ankle Boot - Rebound Silver / Duet Miel",
+    "vendeur": "Camper",
+    "type": "Boots",
+    "options": [
+     "Size"
+    ],
+    "prix": "145.00",
+    "dispoConnue": true,
+    "images": 5
+   },
+   "produitsEstimes": 25001,
+   "estimation": "meta.json",
+   "statut": "bloqué",
+   "raison": "exclue : les CGU interdisent le scraping / les robots (products.json public)",
+   "cgu": {
+    "url": "https://kith.com/policies/terms-of-service",
+    "mentionAutomatisation": true,
+    "extrait": "…ms and Conditions may jeopardize your continued use of the Services and may result in the cancellation of your orders, among other consequences. THE USE OF ANY ROBOT, SPIDER, OR OTHER AUTOMATIC DEVICE OR SOFTWARE IN CONNECTION WITH THE SERVICES IS STRICTLY PROHIBITED. IN THE EVEN…"
+   },
+   "exclu": "CGU",
+   "statutTechnique": "ok"
+  },
+  {
+   "id": 46,
+   "nom": "A-COLD-WALL*",
+   "url": "https://a-cold-wall.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.a-cold-wall.com",
+   "urlFinale": "https://www.a-cold-wall.com/",
+   "plateforme": "Shopify",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "EUR",
+   "pays": "FR",
+   "methode": "shopify",
+   "endpoint": "/products.json",
+   "echantillon": {
+    "nom": "Blue Monday Tshirt",
+    "vendeur": "A-COLD-WALL*",
+    "type": "T-Shirt",
+    "options": [
+     "Clothing Size",
+     "Color"
+    ],
+    "prix": "27.00",
+    "dispoConnue": true,
+    "images": 2
+   },
+   "produitsEstimes": 124,
+   "estimation": "meta.json",
+   "statut": "ok",
+   "raison": "products.json public",
+   "cgu": {
+    "url": "https://www.a-cold-wall.com/policies/terms-of-service",
+    "mentionAutomatisation": false
+   }
+  },
+  {
+   "id": 47,
+   "nom": "Raf Simons",
+   "url": "https://rafsimons.com/",
+   "verifieLe": "2026-12-09",
+   "hote": "rafsimons.com",
+   "urlFinale": "https://rafsimons.com/",
+   "plateforme": "inconnue",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": null,
+   "pays": null,
+   "methode": null,
+   "produitsEstimes": null,
+   "statut": "pas d'e-shop",
+   "raison": "aucun signe de boutique en ligne (site vitrine)"
+  },
+  {
+   "id": 48,
+   "nom": "Helmut Lang",
+   "url": "https://helmutlang.com",
+   "verifieLe": "2026-12-09",
+   "hote": "helmutlang.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot : Akamai (HTTP 403)"
+  },
+  {
+   "id": 49,
+   "nom": "Prada Linea Rossa",
+   "url": "https://prada.com",
+   "verifieLe": "2026-12-09",
+   "hote": "prada.com",
+   "statut": "bloqué",
+   "raison": "robots.txt interdit / (délai dépassé)"
+  },
+  {
+   "id": 50,
+   "nom": "Veilance",
+   "url": "https://arcteryx.com/fr/fr/veilance",
+   "verifieLe": "2026-12-09",
+   "hote": "arcteryx.com",
+   "urlFinale": "https://arcteryx.com/fr/fr/lp/veilance",
+   "plateforme": "Next.js (sur mesure)",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": null,
+   "pays": null,
+   "methode": null,
+   "produitsEstimes": 648,
+   "statut": "bloqué",
+   "raison": "pages produit sans JSON-LD Product (2 testées)",
+   "partageAvec": [
+    4
+   ]
+  },
+  {
+   "id": 51,
+   "nom": "Y-3",
+   "url": "https://adidas.com/y-3",
+   "verifieLe": "2026-12-09",
+   "hote": "adidas.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot : 403 Forbidden (HTTP 403)"
+  },
+  {
+   "id": 52,
+   "nom": "Undercover",
+   "url": "https://undercoverism.com",
+   "verifieLe": "2026-12-09",
+   "hote": "undercoverism.com",
+   "urlFinale": "https://undercoverism.com/",
+   "plateforme": "inconnue",
+   "robots": {
+    "agent": "*",
+    "absent": true,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "JPY",
+   "pays": null,
+   "methode": "jsonld",
+   "produitsEstimes": 763,
+   "estimation": "sitemap",
+   "echantillon": {
+    "url": "https://undercoverism.com/gender/item/detail/1_10_UC1E9C01_1/Q17",
+    "nom": "ｵｲﾙﾚｻﾞｰﾐﾆL字ZIPﾎﾟｰﾁ財布",
+    "champs": {
+     "nom": true,
+     "prix": true,
+     "devise": "JPY",
+     "image": true,
+     "dispo": true,
+     "variantes": 1,
+     "taille": false,
+     "couleur": true,
+     "description": false
+    }
+   },
+   "statut": "partiel",
+   "raison": "JSON-LD Product sans tailles ni variantes",
+   "cgu": {
+    "url": "https://undercoverism.com/legal",
+    "mentionAutomatisation": false
+   }
+  },
+  {
+   "id": 53,
+   "nom": "WTAPS",
+   "url": "https://wtaps.com",
+   "verifieLe": "2026-12-09",
+   "hote": "wtaps.com",
+   "urlFinale": "https://wtaps.com/",
+   "plateforme": "Shopify",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "JPY",
+   "pays": "JP",
+   "methode": "shopify",
+   "endpoint": "/products.json",
+   "echantillon": {
+    "nom": "IAN / SWEATER / NYCO",
+    "vendeur": "WTAPS",
+    "type": "Knit",
+    "options": [
+     "COLOR",
+     "SIZE"
+    ],
+    "prix": "26400",
+    "dispoConnue": true,
+    "images": 11
+   },
+   "produitsEstimes": 166,
+   "estimation": "meta.json",
+   "statut": "ok",
+   "raison": "products.json public",
+   "cgu": {
+    "url": "https://wtaps.com/policies/legal-notice",
+    "mentionAutomatisation": false
+   }
+  },
+  {
+   "id": 54,
+   "nom": "Neighborhood",
+   "url": "https://neighborhood.jp",
+   "verifieLe": "2026-12-09",
+   "hote": "www.neighborhood.jp",
+   "urlFinale": "https://www.neighborhood.jp/en",
+   "plateforme": "Shopify",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "EUR",
+   "pays": "FR",
+   "methode": "shopify",
+   "endpoint": "/products.json",
+   "echantillon": {
+    "nom": "WASHED DENIM DP WIDE PANTS",
+    "vendeur": "NEIGHBORHOOD",
+    "type": "BOTTOMS",
+    "options": [
+     "Color",
+     "Size"
+    ],
+    "prix": "277.00",
+    "dispoConnue": true,
+    "images": 11
+   },
+   "produitsEstimes": 294,
+   "estimation": "meta.json",
+   "statut": "ok",
+   "raison": "products.json public",
+   "cgu": {
+    "url": "https://www.neighborhood.jp/policies/terms-of-service",
+    "mentionAutomatisation": false
+   }
+  },
+  {
+   "id": 55,
+   "nom": "Maharishi",
+   "url": "https://maharishistore.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.maharishistore.com",
+   "urlFinale": "https://www.maharishistore.com/",
+   "plateforme": "Shopify",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "EUR",
+   "pays": "FR",
+   "methode": "shopify",
+   "endpoint": "/products.json",
+   "echantillon": {
+    "nom": "Online Gift Card",
+    "vendeur": "Maharishi",
+    "type": "Gift Card",
+    "options": [
+     "Denominations"
+    ],
+    "prix": "61.39",
+    "dispoConnue": true,
+    "images": 1
+   },
+   "produitsEstimes": 497,
+   "estimation": "meta.json",
+   "statut": "ok",
+   "raison": "products.json public (échantillon sans option de taille)",
+   "cgu": {
+    "url": "https://www.maharishistore.com/policies/terms-of-service",
+    "mentionAutomatisation": false
+   }
+  },
+  {
+   "id": 56,
+   "nom": "Nanamica",
+   "url": "https://nanamica.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.nanamica.com",
+   "urlFinale": "https://www.nanamica.com/?fantasid=24a65141128f1234cbe0c7d1e6fd04a0ee2093e4",
+   "plateforme": "inconnue",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": null,
+   "pays": null,
+   "methode": null,
+   "produitsEstimes": 326,
+   "statut": "bloqué",
+   "raison": "pages produit sans JSON-LD Product (2 testées)"
+  },
+  {
+   "id": 57,
+   "nom": "Snow Peak",
+   "url": "https://snowpeak.com",
+   "verifieLe": "2026-12-09",
+   "hote": "snowpeak.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot (Cloudflare (challenge)) dès robots.txt"
+  },
+  {
+   "id": 58,
+   "nom": "South2 West8",
+   "url": "https://south2west8.com",
+   "verifieLe": "2026-12-09",
+   "hote": "south2west8.com",
+   "urlFinale": "https://south2west8.com/",
+   "plateforme": "inconnue",
+   "robots": {
+    "agent": "*",
+    "absent": true,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": null,
+   "pays": null,
+   "methode": null,
+   "produitsEstimes": null,
+   "statut": "bloqué",
+   "raison": "pages produit sans JSON-LD Product (2 testées)"
+  },
+  {
+   "id": 59,
+   "nom": "Engineered Garments",
+   "url": "https://nepenthesny.com",
+   "verifieLe": "2026-12-09",
+   "hote": "nepenthesny.com",
+   "urlFinale": "https://nepenthesny.com/",
+   "plateforme": "Shopify",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "pays": null,
+   "methode": "shopify",
+   "endpoint": "/collections/all/products.json",
+   "echantillon": {
+    "nom": "\"R\" Ribbon Hair Clip - Silver",
+    "vendeur": "Rhodolirion",
+    "type": "Hair Accessories",
+    "options": [
+     "Size"
+    ],
+    "prix": "142.00",
+    "dispoConnue": true,
+    "images": 2
+   },
+   "produitsEstimes": null,
+   "estimation": null,
+   "statut": "ok",
+   "raison": "products.json public",
+   "cgu": {
+    "url": null,
+    "mentionAutomatisation": null,
+    "note": "CGU non trouvées automatiquement — à vérifier à la main"
+   },
+   "partageAvec": [
+    18
+   ]
+  },
+  {
+   "id": 60,
+   "nom": "Bode",
+   "url": "https://bodenewyork.com",
+   "verifieLe": "2026-12-09",
+   "hote": "bode.com",
+   "urlFinale": "https://bode.com/",
+   "plateforme": "Shopify",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "EUR",
+   "pays": "FR",
+   "methode": "shopify",
+   "endpoint": "/products.json",
+   "echantillon": {
+    "nom": "Velvet Maize Jacket",
+    "vendeur": "BODE New York",
+    "type": "WOMENS JACKETS",
+    "options": [
+     "Size",
+     "Color"
+    ],
+    "prix": "3130.00",
+    "dispoConnue": true,
+    "images": 2
+   },
+   "produitsEstimes": 2366,
+   "estimation": "meta.json",
+   "statut": "bloqué",
+   "raison": "exclue : les CGU interdisent le scraping / les robots (products.json public)",
+   "cgu": {
+    "url": "https://bode.com/policies/terms-of-service",
+    "mentionAutomatisation": true,
+    "extrait": "…ice or of any related website, other websites, or the Internet; (h) to collect or track the personal information of others; (i) to spam, phish, pharm, pretext, spider, crawl, or scrape; (j) for any obscene or immoral purpose; or (k) to interfere with or circumvent the security fe…"
+   },
+   "exclu": "CGU",
+   "statutTechnique": "ok"
+  },
+  {
+   "id": 61,
+   "nom": "Craig Green",
+   "url": "https://craig-green.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.craig-green.com",
+   "urlFinale": "https://www.craig-green.com/",
+   "plateforme": "Shopify",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "GBP",
+   "pays": "FR",
+   "methode": "shopify",
+   "endpoint": "/products.json",
+   "echantillon": {
+    "nom": "Flatlock Lace T-Shirt",
+    "vendeur": "CRAIG GREEN",
+    "type": "Short-Sleeve T-Shirts",
+    "options": [
+     "Size",
+     "Color"
+    ],
+    "prix": "170.00",
+    "dispoConnue": true,
+    "images": 2
+   },
+   "produitsEstimes": 42,
+   "estimation": "meta.json",
+   "statut": "bloqué",
+   "raison": "exclue : les CGU interdisent le scraping / les robots (products.json public)",
+   "cgu": {
+    "url": "https://www.craig-green.com/policies/terms-of-service",
+    "mentionAutomatisation": true,
+    "extrait": "…agree not to: - misuse the website; - interfere with website security; - attempt unauthorised access to systems or data; - introduce malicious software; - use automated systems to access the website without permission. We reserve the right to suspend access where misuse is suspe…"
+   },
+   "exclu": "CGU",
+   "statutTechnique": "ok"
+  },
+  {
+   "id": 62,
+   "nom": "1017 ALYX 9SM",
+   "url": "https://www.instagram.com/alyxstudio/?hl=fr",
+   "verifieLe": "2026-12-09",
+   "hote": "www.instagram.com",
+   "plateforme": "réseau social",
+   "methode": null,
+   "statut": "pas d'e-shop",
+   "raison": "l'URL de la fiche pointe vers un réseau social, pas un site marchand"
+  },
+  {
+   "id": 63,
+   "nom": "Fear of God",
+   "url": "https://fearofgod.com",
+   "verifieLe": "2026-12-09",
+   "hote": "fearofgod.com",
+   "urlFinale": "https://fearofgod.com/en-fr",
+   "plateforme": "Shopify",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "EUR",
+   "pays": "FR",
+   "methode": "shopify",
+   "endpoint": "/products.json",
+   "echantillon": {
+    "nom": "Blue Jays Raglan Sport Hoodie",
+    "vendeur": "ESSENTIALS",
+    "type": "Tops",
+    "options": [
+     "Color",
+     "Size"
+    ],
+    "prix": "200.00",
+    "dispoConnue": true,
+    "images": 5
+   },
+   "produitsEstimes": 1107,
+   "estimation": "meta.json",
+   "statut": "bloqué",
+   "raison": "exclue : les CGU interdisent le scraping / les robots (products.json public)",
+   "cgu": {
+    "url": "https://fearofgod.com/policies/terms-of-service",
+    "mentionAutomatisation": true,
+    "extrait": "…anything that might discover or reveal source code, or bypass or circumvent measures employed to prevent or limit access to any part of our Services; ▪ Use any data mining, robots, or similar data gathering or extraction methods to scrape or extract content or data from our Servi…"
+   },
+   "exclu": "CGU",
+   "statutTechnique": "ok"
+  },
+  {
+   "id": 64,
+   "nom": "Off-White",
+   "url": "https://off---white.com",
+   "verifieLe": "2026-12-09",
+   "hote": "off---white.com",
+   "statut": "bloqué",
+   "raison": "robots.txt interdit / (robots.txt HTTP 200)"
+  },
+  {
+   "id": 65,
+   "nom": "Heron Preston",
+   "url": "https://heronpreston.com",
+   "verifieLe": "2026-12-09",
+   "hote": "heronpreston.com",
+   "urlFinale": "https://heronpreston.com/password",
+   "plateforme": "Shopify",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "USD",
+   "pays": "FR",
+   "methode": null,
+   "produitsEstimes": null,
+   "statut": "bloqué",
+   "raison": "pages produit sans JSON-LD Product (2 testées)"
+  },
+  {
+   "id": 66,
+   "nom": "Palm Angels",
+   "url": "https://palmangels.com",
+   "verifieLe": "2026-12-09",
+   "hote": "palmangels.com",
+   "statut": "bloqué",
+   "raison": "robots.txt interdit / (robots.txt HTTP 200)"
+  },
+  {
+   "id": 67,
+   "nom": "Amiri",
+   "url": "https://amiri.com",
+   "verifieLe": "2026-12-09",
+   "hote": "amiri.com",
+   "urlFinale": "https://amiri.com/en-fr",
+   "plateforme": "Shopify",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "EUR",
+   "pays": "FR",
+   "methode": "shopify",
+   "endpoint": "/products.json",
+   "echantillon": {
+    "nom": "SUNSET INTERNAL EXPOSED WIRE - Tortoise Brown Gold",
+    "vendeur": "Amiri",
+    "type": "Hard Accessories",
+    "options": [
+     "MATERIAL",
+     "COLOR",
+     "Size"
+    ],
+    "prix": "820.00",
+    "dispoConnue": true,
+    "images": 6
+   },
+   "produitsEstimes": 1214,
+   "estimation": "meta.json",
+   "statut": "bloqué",
+   "raison": "exclue : les CGU interdisent le scraping / les robots (products.json public)",
+   "cgu": {
+    "url": "https://amiri.com/policies/terms-of-service",
+    "mentionAutomatisation": true,
+    "extrait": "…ice or of any related website, other websites, or the Internet; (h) to collect or track the personal information of others; (i) to spam, phish, pharm, pretext, spider, crawl, or scrape; (j) for any obscene or immoral purpose; or (k) to interfere with or circumvent the security fe…"
+   },
+   "exclu": "CGU",
+   "statutTechnique": "ok"
+  },
+  {
+   "id": 68,
+   "nom": "Rhude",
+   "url": "https://rh-ude.com",
+   "verifieLe": "2026-12-09",
+   "hote": "rh-ude.com",
+   "urlFinale": "https://rh-ude.com/",
+   "plateforme": "Shopify",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "EUR",
+   "pays": "FR",
+   "methode": "shopify",
+   "endpoint": "/products.json",
+   "echantillon": {
+    "nom": "90S LAMBSKIN LEATHER PANT — BLACK",
+    "vendeur": "RHUDE",
+    "type": "PANTS",
+    "options": [
+     "SIZE",
+     "COLOR"
+    ],
+    "prix": "2217.95",
+    "dispoConnue": true,
+    "images": 2
+   },
+   "produitsEstimes": 379,
+   "estimation": "meta.json",
+   "statut": "bloqué",
+   "raison": "exclue : les CGU interdisent le scraping / les robots (products.json public)",
+   "cgu": {
+    "url": "https://rh-ude.com/policies/terms-of-service",
+    "mentionAutomatisation": true,
+    "extrait": "…with Cookie preferences and Your Privacy Choices at the bottom of every page. Using the site You may use the site for personal shopping only. You may not copy, scrape or resell its content, interfere with how it works, or use it for anything unlawful. All content on the site, inc…"
+   },
+   "exclu": "CGU",
+   "statutTechnique": "ok"
+  },
+  {
+   "id": 69,
+   "nom": "Casablanca",
+   "url": "https://casablancaparis.com",
+   "verifieLe": "2026-12-09",
+   "hote": "casablancaparis.com",
+   "urlFinale": "https://casablancaparis.com/",
+   "plateforme": "Shopify",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "EUR",
+   "pays": "BE",
+   "methode": "shopify",
+   "endpoint": "/products.json",
+   "echantillon": {
+    "nom": "Children's White Stripe Short Sleeve Shirt",
+    "vendeur": "K-SP27-SH-180-02",
+    "type": "SHIRTS - KIDS",
+    "options": [
+     "Size"
+    ],
+    "prix": "240.00",
+    "dispoConnue": true,
+    "images": 7
+   },
+   "produitsEstimes": 887,
+   "estimation": "meta.json",
+   "statut": "ok",
+   "raison": "products.json public",
+   "cgu": {
+    "url": "https://casablancaparis.com/policies/terms-of-service",
+    "mentionAutomatisation": false
+   }
+  },
+  {
+   "id": 70,
+   "nom": "Ami Paris",
+   "url": "https://amiparis.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.amiparis.com",
+   "urlFinale": "https://www.amiparis.com/",
+   "plateforme": "Shopify",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "EUR",
+   "pays": "FR",
+   "methode": "shopify",
+   "endpoint": "/products.json",
+   "echantillon": {
+    "nom": "Chemise beige à poches en cuir de chèvre",
+    "vendeur": "Ami Paris",
+    "type": "",
+    "options": [
+     "Taille"
+    ],
+    "prix": "1500.00",
+    "dispoConnue": true,
+    "images": 7
+   },
+   "produitsEstimes": 786,
+   "estimation": "meta.json",
+   "statut": "ok",
+   "raison": "products.json public",
+   "cgu": {
+    "url": "https://www.amiparis.com/pages/terms-conditions",
+    "mentionAutomatisation": false
+   }
+  },
+  {
+   "id": 71,
+   "nom": "Kenzo",
+   "url": "https://kenzo.com",
+   "verifieLe": "2026-12-09",
+   "hote": "kenzo.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot : 403 Forbidden (HTTP 403)"
+  },
+  {
+   "id": 72,
+   "nom": "Bape",
+   "url": "https://bape.com",
+   "verifieLe": "2026-12-09",
+   "hote": "jp.bape.com",
+   "urlFinale": "https://jp.bape.com/",
+   "plateforme": "Shopify",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "JPY",
+   "pays": "JP",
+   "methode": "shopify",
+   "endpoint": "/products.json",
+   "echantillon": {
+    "nom": "BY BATHING APE PULLOVER HOODIE",
+    "vendeur": "A BATHING APE",
+    "type": "スウェット/パーカー",
+    "options": [
+     "COLOR",
+     "SIZE"
+    ],
+    "prix": "33000",
+    "dispoConnue": true,
+    "images": 12
+   },
+   "produitsEstimes": 3652,
+   "estimation": "meta.json",
+   "statut": "ok",
+   "raison": "products.json public",
+   "cgu": {
+    "url": "https://jp.bape.com/policies/terms-of-service",
+    "mentionAutomatisation": false
+   }
+  },
+  {
+   "id": 73,
+   "nom": "Supreme",
+   "url": "https://supreme.com",
+   "verifieLe": "2026-12-09",
+   "hote": "supreme.com",
+   "urlFinale": "https://supreme.com/",
+   "plateforme": "Next.js (sur mesure)",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": null,
+   "pays": null,
+   "statut": "bloqué",
+   "raison": "protection anti-bot sur products.json : Cloudflare (403)"
+  },
+  {
+   "id": 74,
+   "nom": "Dime",
+   "url": "https://dimemtl.com",
+   "verifieLe": "2026-12-09",
+   "hote": "dimemtl.com",
+   "urlFinale": "https://dimemtl.com/",
+   "plateforme": "Shopify",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "EUR",
+   "pays": "FR",
+   "methode": "shopify",
+   "endpoint": "/products.json",
+   "echantillon": {
+    "nom": "Air Jordan 10 Retro",
+    "vendeur": "Nike SB",
+    "type": "Shoes",
+    "options": [
+     "Title"
+    ],
+    "prix": "177.95",
+    "dispoConnue": true,
+    "images": 6
+   },
+   "produitsEstimes": 282,
+   "estimation": "meta.json",
+   "statut": "bloqué",
+   "raison": "exclue : les CGU interdisent le scraping / les robots (products.json public (échantillon sans option de taille))",
+   "cgu": {
+    "url": "https://dimemtl.com/policies/terms-of-service",
+    "mentionAutomatisation": true,
+    "extrait": "…ice or of any related website, other websites, or the Internet; (h) to collect or track the personal information of others; (i) to spam, phish, pharm, pretext, spider, crawl, or scrape; (j) for any obscene or immoral purpose; or (k) to interfere with or circumvent the security fe…"
+   },
+   "exclu": "CGU",
+   "statutTechnique": "ok"
+  },
+  {
+   "id": 75,
+   "nom": "Noah",
+   "url": "https://noahny.com",
+   "verifieLe": "2026-12-09",
+   "hote": "noahny.com",
+   "urlFinale": "https://noahny.com/",
+   "plateforme": "Shopify",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "USD",
+   "pays": "US",
+   "methode": "shopify",
+   "endpoint": "/products.json",
+   "echantillon": {
+    "nom": "Chambray Shirt",
+    "vendeur": "0",
+    "type": "Shirts",
+    "options": [
+     "Color",
+     "Size"
+    ],
+    "prix": "248.00",
+    "dispoConnue": true,
+    "images": 5
+   },
+   "produitsEstimes": 446,
+   "estimation": "sitemap",
+   "statut": "bloqué",
+   "raison": "exclue : les CGU interdisent le scraping / les robots (products.json public)",
+   "cgu": {
+    "url": "https://noahny.com/policies/terms-of-service",
+    "mentionAutomatisation": true,
+    "extrait": "…ice or of any related website, other websites, or the Internet; (h) to collect or track the personal information of others; (i) to spam, phish, pharm, pretext, spider, crawl, or scrape; (j) for any obscene or immoral purpose; or (k) to interfere with or circumvent the security fe…"
+   },
+   "exclu": "CGU",
+   "statutTechnique": "ok"
+  },
+  {
+   "id": 76,
+   "nom": "Awake NY",
+   "url": "https://awakenyclothing.com",
+   "verifieLe": "2026-12-09",
+   "hote": "awakenyclothing.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot (Cloudflare (challenge)) dès robots.txt"
+  },
+  {
+   "id": 77,
+   "nom": "Daily Paper",
+   "url": "https://dailypaperclothing.com",
+   "verifieLe": "2026-12-09",
+   "hote": "dailypaperclothing.com",
+   "urlFinale": "https://dailypaperclothing.com/",
+   "plateforme": "Shopify",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "EUR",
+   "pays": "FR",
+   "methode": "shopify",
+   "endpoint": "/products.json",
+   "echantillon": {
+    "nom": "Black Ecargo Pants",
+    "vendeur": "Daily Paper",
+    "type": "Pants",
+    "options": [
+     "Size"
+    ],
+    "prix": "38.95",
+    "dispoConnue": true,
+    "images": 3
+   },
+   "produitsEstimes": 328,
+   "estimation": "sitemap",
+   "statut": "bloqué",
+   "raison": "exclue : les CGU interdisent le scraping / les robots (products.json public)",
+   "cgu": {
+    "url": "https://dailypaperclothing.com/policies/terms-of-service",
+    "mentionAutomatisation": true,
+    "extrait": "…ons or prices; any derivative use of the Site or its contents; any downloading or copying of account information for benefit of another merchant; or any use of data mining, bots or similar data gathering and extraction tools. The Site or any portion of it may not be re-produced,…"
+   },
+   "exclu": "CGU",
+   "statutTechnique": "ok"
+  },
+  {
+   "id": 78,
+   "nom": "Filling Pieces",
+   "url": "https://fillingpieces.com",
+   "verifieLe": "2026-12-09",
+   "hote": "fillingpieces.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot (Cloudflare (challenge)) dès robots.txt"
+  },
+  {
+   "id": 79,
+   "nom": "Axel Arigato",
+   "url": "https://axelarigato.com",
+   "verifieLe": "2026-12-09",
+   "hote": "axelarigato.com",
+   "urlFinale": "https://axelarigato.com/",
+   "plateforme": "Next.js (sur mesure)",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "USD",
+   "pays": null,
+   "methode": "jsonld",
+   "produitsEstimes": 42,
+   "estimation": "sitemap",
+   "echantillon": {
+    "url": "https://axelarigato.com/fr/men/footwear/clean-90/clean-90-28166",
+    "nom": "Clean 90 Sneaker",
+    "champs": {
+     "nom": true,
+     "prix": true,
+     "devise": "USD",
+     "image": true,
+     "dispo": false,
+     "variantes": 15,
+     "taille": true,
+     "couleur": true,
+     "description": true
+    }
+   },
+   "statut": "ok",
+   "raison": "JSON-LD Product avec variantes",
+   "cgu": {
+    "url": null,
+    "mentionAutomatisation": null,
+    "note": "CGU non trouvées automatiquement — à vérifier à la main"
+   }
+  },
+  {
+   "id": 80,
+   "nom": "Common Projects",
+   "url": "http://www.commonprojects.com/index.html",
+   "verifieLe": "2026-12-09",
+   "hote": "www.commonprojects.com",
+   "urlFinale": "http://www.commonprojects.com/index.html",
+   "plateforme": "inconnue",
+   "robots": {
+    "agent": "*",
+    "absent": true,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": null,
+   "pays": null,
+   "methode": null,
+   "produitsEstimes": null,
+   "statut": "bloqué",
+   "raison": "pages produit sans JSON-LD Product (2 testées)"
+  },
+  {
+   "id": 81,
+   "nom": "Spalwart",
+   "url": "https://spalwart.com",
+   "verifieLe": "2026-12-09",
+   "hote": "spalwart.com",
+   "urlFinale": "https://spalwart.com/",
+   "plateforme": "inconnue",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": null,
+   "pays": null,
+   "methode": null,
+   "produitsEstimes": null,
+   "statut": "pas d'e-shop",
+   "raison": "aucun signe de boutique en ligne (site vitrine)"
+  },
+  {
+   "id": 82,
+   "nom": "Reproduction of Found",
+   "url": "https://elevationstore.fr/collections/reproduction-of-found",
+   "verifieLe": "2026-12-09",
+   "hote": "elevationstore.fr",
+   "urlFinale": "https://elevationstore.fr/collections/reproduction-of-found",
+   "plateforme": "Shopify",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "EUR",
+   "pays": "FR",
+   "methode": "shopify",
+   "endpoint": "/collections/reproduction-of-found/products.json",
+   "echantillon": {
+    "nom": "German Military Trainer White",
+    "vendeur": "REPRODUCTION OF FOUND",
+    "type": "Chaussures & Sneakers",
+    "options": [
+     "Taille",
+     "Couleur"
+    ],
+    "prix": "240.00",
+    "dispoConnue": true,
+    "images": 6
+   },
+   "produitsEstimes": 8,
+   "estimation": "pagination collection",
+   "statut": "partiel",
+   "raison": "revendeur multimarque : collection /collections/reproduction-of-found",
+   "cgu": {
+    "url": "https://elevationstore.fr/pages/conditions-generales-de-ventes",
+    "mentionAutomatisation": false
+   }
+  },
+  {
+   "id": 83,
+   "nom": "Hoka One One",
+   "url": "https://hoka.com",
+   "verifieLe": "2026-12-09",
+   "hote": "hoka.com",
+   "statut": "bloqué",
+   "raison": "site injoignable (UND_ERR_HEADERS_OVERFLOW)"
+  },
+  {
+   "id": 84,
+   "nom": "ROA Hiking",
+   "url": "https://roa-hiking.com",
+   "verifieLe": "2026-12-09",
+   "hote": "roa-hiking.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot (Cloudflare (challenge)) dès robots.txt"
+  },
+  {
+   "id": 85,
+   "nom": "Demon",
+   "url": "https://demonfootwear.com",
+   "verifieLe": "2026-12-09",
+   "hote": "demonfootwear.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot (Cloudflare (challenge)) dès robots.txt"
+  },
+  {
+   "id": 86,
+   "nom": "Post Archive Faction",
+   "url": "https://postarchivefaction.com",
+   "verifieLe": "2026-12-09",
+   "hote": "postarchivefaction.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot (Cloudflare (challenge)) dès robots.txt"
+  },
+  {
+   "id": 87,
+   "nom": "Heliot Emil",
+   "url": "https://heliotemil.com",
+   "verifieLe": "2026-12-09",
+   "hote": "heliotemil.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot (Cloudflare (challenge)) dès robots.txt"
+  },
+  {
+   "id": 88,
+   "nom": "Juun.J",
+   "url": "https://juunj.com",
+   "verifieLe": "2026-12-09",
+   "hote": "juunj.com",
+   "statut": "bloqué",
+   "raison": "robots.txt interdit / (ERR_TLS_CERT_ALTNAME_INVALID)"
+  },
+  {
+   "id": 89,
+   "nom": "Wooyoungmi",
+   "url": "https://wooyoungmi.com",
+   "verifieLe": "2026-12-09",
+   "hote": "wooyoungmi.com",
+   "urlFinale": "https://wooyoungmi.com/",
+   "plateforme": "Centra",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "KRW",
+   "pays": null,
+   "methode": "jsonld",
+   "produitsEstimes": 445,
+   "estimation": "sitemap",
+   "echantillon": {
+    "url": "https://wooyoungmi.com/product/실버-펜던트-네크리스/4492/",
+    "nom": "실버 펜던트 네크리스",
+    "champs": {
+     "nom": true,
+     "prix": true,
+     "devise": "KRW",
+     "image": true,
+     "dispo": true,
+     "variantes": 1,
+     "taille": false,
+     "couleur": false,
+     "description": true
+    }
+   },
+   "statut": "partiel",
+   "raison": "JSON-LD Product sans tailles ni variantes",
+   "cgu": {
+    "url": null,
+    "mentionAutomatisation": null,
+    "note": "CGU non trouvées automatiquement — à vérifier à la main"
+   }
+  },
+  {
+   "id": 90,
+   "nom": "ADER Error",
+   "url": "https://adererror.com",
+   "verifieLe": "2026-12-09",
+   "hote": "adererror.com",
+   "urlFinale": "https://adererror.com/",
+   "plateforme": "inconnue",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": null,
+   "pays": null,
+   "methode": null,
+   "produitsEstimes": null,
+   "statut": "bloqué",
+   "raison": "boutique sans API publique ni sitemap produit exploitable"
+  },
+  {
+   "id": 91,
+   "nom": "Gentle Monster",
+   "url": "https://gentlemonster.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.gentlemonster.com",
+   "urlFinale": "https://www.gentlemonster.com/int/en",
+   "plateforme": "Next.js (sur mesure)",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": 1,
+    "refuses": []
+   },
+   "devise": null,
+   "pays": null,
+   "methode": null,
+   "produitsEstimes": null,
+   "statut": "bloqué",
+   "raison": "pages produit sans JSON-LD Product (1 testées)"
+  },
+  {
+   "id": 92,
+   "nom": "Ambush",
+   "url": "https://ambushdesign.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.ambushdesign.com",
+   "urlFinale": "https://www.ambushdesign.com/",
+   "plateforme": "inconnue",
+   "robots": {
+    "agent": "*",
+    "absent": true,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": null,
+   "pays": null,
+   "methode": null,
+   "produitsEstimes": null,
+   "statut": "bloqué",
+   "raison": "boutique sans API publique ni sitemap produit exploitable"
+  },
+  {
+   "id": 93,
+   "nom": "Sacai",
+   "url": "https://sacai.jp",
+   "verifieLe": "2026-12-09",
+   "hote": "sacai.jp",
+   "statut": "bloqué",
+   "raison": "protection anti-bot (Cloudflare (challenge)) dès robots.txt"
+  },
+  {
+   "id": 94,
+   "nom": "Marine Serre",
+   "url": "https://marineserre.com",
+   "verifieLe": "2026-12-09",
+   "hote": "marineserre.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot (Cloudflare (challenge)) dès robots.txt"
+  },
+  {
+   "id": 95,
+   "nom": "Coperni",
+   "url": "https://coperniparis.com",
+   "verifieLe": "2026-12-09",
+   "hote": "coperniparis.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot (Cloudflare (challenge)) dès robots.txt"
+  },
+  {
+   "id": 336,
+   "nom": "Guerlain",
+   "url": "https://www.guerlain.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.guerlain.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot (Akamai) dès robots.txt"
+  },
+  {
+   "id": 337,
+   "nom": "Maison 123",
+   "url": "https://www.maison123.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.maison123.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot (Akamai) dès robots.txt"
+  },
+  {
+   "id": 338,
+   "nom": "Bottega Veneta",
+   "url": "https://www.bottegaveneta.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.bottegaveneta.com",
+   "urlFinale": "https://www.bottegaveneta.com/fr-fr",
+   "plateforme": "Salesforce Commerce Cloud",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "EUR",
+   "pays": null,
+   "methode": "jsonld",
+   "produitsEstimes": 156,
+   "estimation": "sitemap",
+   "echantillon": {
+    "url": "https://www.bottegaveneta.com/fr-fr/cabat-mist-568401VMAH21988.html",
+    "nom": "Cabat en Mist",
+    "champs": {
+     "nom": true,
+     "prix": true,
+     "devise": "EUR",
+     "image": true,
+     "dispo": true,
+     "variantes": 1,
+     "taille": false,
+     "couleur": true,
+     "description": true
+    }
+   },
+   "statut": "partiel",
+   "raison": "JSON-LD Product sans tailles ni variantes",
+   "cgu": {
+    "url": "https://www.bottegaveneta.com/fr-fr/mentions-legales/privacy-policy.html",
+    "mentionAutomatisation": false
+   }
+  },
+  {
+   "id": 339,
+   "nom": "Loewe",
+   "url": "https://www.loewe.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.loewe.com",
+   "urlFinale": "https://www.loewe.com/eur/fr/home",
+   "plateforme": "Salesforce Commerce Cloud",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "EUR",
+   "pays": null,
+   "methode": "jsonld",
+   "produitsEstimes": 18463,
+   "estimation": "sitemap",
+   "echantillon": {
+    "url": "https://www.loewe.com/eur/fr/homme/parfums/loewe-001-man-eau-de-toilette-50-ml/53952-0000.html",
+    "nom": "LOEWE 001 Man Eau de Toilette 50 ml",
+    "champs": {
+     "nom": true,
+     "prix": true,
+     "devise": "EUR",
+     "image": true,
+     "dispo": true,
+     "variantes": 1,
+     "taille": true,
+     "couleur": true,
+     "description": true
+    }
+   },
+   "statut": "ok",
+   "raison": "JSON-LD Product avec variantes",
+   "cgu": {
+    "url": "https://www.loewe.com/eur/fr/others/terms-and-conditions-fr.html",
+    "mentionAutomatisation": false
+   }
+  },
+  {
+   "id": 340,
+   "nom": "The Row",
+   "url": "https://www.therow.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.therow.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot (Cloudflare (challenge)) dès robots.txt"
+  },
+  {
+   "id": 341,
+   "nom": "Dries Van Noten",
+   "url": "https://www.driesvannoten.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.driesvannoten.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot (Cloudflare (challenge)) dès robots.txt"
+  },
+  {
+   "id": 342,
+   "nom": "Martine Rose",
+   "url": "https://www.martine-rose.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.martine-rose.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot (Cloudflare (challenge)) dès robots.txt"
+  },
+  {
+   "id": 343,
+   "nom": "Issey Miyake",
+   "url": "https://www.isseymiyake.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.isseymiyake.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot (Cloudflare (challenge)) dès robots.txt"
+  },
+  {
+   "id": 344,
+   "nom": "Junya Watanabe",
+   "url": "https://www.comme-des-garcons.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.comme-des-garcons.com",
+   "urlFinale": "https://www.comme-des-garcons.com/",
+   "plateforme": "inconnue",
+   "robots": {
+    "agent": "*",
+    "absent": true,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": null,
+   "pays": null,
+   "methode": null,
+   "produitsEstimes": null,
+   "statut": "bloqué",
+   "raison": "pages produit sans JSON-LD Product (2 testées)",
+   "partageAvec": [
+    41
+   ]
+  },
+  {
+   "id": 345,
+   "nom": "Kapital",
+   "url": "https://www.kapital-webshop.jp",
+   "verifieLe": "2026-12-09",
+   "hote": "www.kapital-webshop.jp",
+   "statut": "bloqué",
+   "raison": "protection anti-bot : 403 Forbidden (HTTP 403)"
+  },
+  {
+   "id": 346,
+   "nom": "Hender Scheme",
+   "url": "https://henderscheme.com",
+   "verifieLe": "2026-12-09",
+   "hote": "henderscheme.com",
+   "urlFinale": "https://henderscheme.com/",
+   "plateforme": "WordPress",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": null,
+   "pays": null,
+   "methode": null,
+   "produitsEstimes": null,
+   "statut": "bloqué",
+   "raison": "pages produit sans JSON-LD Product (1 testées)"
+  },
+  {
+   "id": 347,
+   "nom": "Simone Rocha",
+   "url": "https://www.simonerocha.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.simonerocha.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot (Cloudflare (challenge)) dès robots.txt"
+  },
+  {
+   "id": 348,
+   "nom": "JW Anderson",
+   "url": "https://www.jwanderson.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.jwanderson.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot (Cloudflare (challenge)) dès robots.txt"
+  },
+  {
+   "id": 349,
+   "nom": "Balenciaga",
+   "url": "https://www.balenciaga.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.balenciaga.com",
+   "urlFinale": "https://www.balenciaga.com/fr-fr",
+   "plateforme": "Salesforce Commerce Cloud",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "EUR",
+   "pays": null,
+   "methode": "jsonld",
+   "produitsEstimes": null,
+   "estimation": "sitemap",
+   "echantillon": {
+    "url": "https://www.balenciaga.com/fr-fr/sac-le-city-moyen-noir-8657602ACLR1000.html",
+    "nom": "Sac Le City Moyen in Noir",
+    "champs": {
+     "nom": true,
+     "prix": true,
+     "devise": "EUR",
+     "image": true,
+     "dispo": true,
+     "variantes": 1,
+     "taille": false,
+     "couleur": true,
+     "description": true
+    }
+   },
+   "statut": "partiel",
+   "raison": "JSON-LD Product sans tailles ni variantes",
+   "cgu": {
+    "url": "https://www.balenciaga.com/fr-fr/legal/politique-de-confidentialite-client/privacy-policy.html",
+    "mentionAutomatisation": false
+   }
+  },
+  {
+   "id": 350,
+   "nom": "Courrèges",
+   "url": "https://www.courreges.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.courreges.com",
+   "urlFinale": "https://www.courreges.com/fr",
+   "plateforme": "Next.js (sur mesure)",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": null,
+   "pays": null,
+   "methode": null,
+   "produitsEstimes": 1835,
+   "statut": "bloqué",
+   "raison": "pages produit sans JSON-LD Product (2 testées)"
+  },
+  {
+   "id": 351,
+   "nom": "Rabanne",
+   "url": "https://www.rabanne.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.rabanne.com",
+   "urlFinale": "https://www.rabanne.com/",
+   "plateforme": "inconnue",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": null,
+   "pays": null,
+   "methode": null,
+   "produitsEstimes": 760,
+   "statut": "bloqué",
+   "raison": "pages produit sans JSON-LD Product (2 testées)"
+  },
+  {
+   "id": 352,
+   "nom": "Lacoste",
+   "url": "https://www.lacoste.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.lacoste.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot (Akamai) dès robots.txt"
+  },
+  {
+   "id": 353,
+   "nom": "Sézane",
+   "url": "https://www.sezane.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.sezane.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot : DataDome (HTTP 403)"
+  },
+  {
+   "id": 354,
+   "nom": "Rouje",
+   "url": "https://www.rouje.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.rouje.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot (Cloudflare (challenge)) dès robots.txt"
+  },
+  {
+   "id": 355,
+   "nom": "Maison Kitsuné",
+   "url": "https://maisonkitsune.com",
+   "verifieLe": "2026-12-09",
+   "hote": "maisonkitsune.com",
+   "urlFinale": "https://maisonkitsune.com/fr/",
+   "plateforme": "Magento / Adobe Commerce",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": null,
+   "pays": null,
+   "methode": null,
+   "produitsEstimes": 1830,
+   "statut": "bloqué",
+   "raison": "pages produit sans JSON-LD Product (2 testées)"
+  },
+  {
+   "id": 356,
+   "nom": "Officine Générale",
+   "url": "https://www.officinegenerale.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.officinegenerale.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot (Cloudflare (challenge)) dès robots.txt"
+  },
+  {
+   "id": 357,
+   "nom": "Études Studio",
+   "url": "https://www.etudes-studio.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.etudes-studio.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot (Cloudflare (challenge)) dès robots.txt"
+  },
+  {
+   "id": 358,
+   "nom": "Andersson Bell",
+   "url": "https://www.anderssonbell.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.anderssonbell.com",
+   "urlFinale": "https://www.anderssonbell.com/",
+   "plateforme": "Centra",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": null,
+   "pays": null,
+   "methode": null,
+   "produitsEstimes": 868,
+   "statut": "bloqué",
+   "raison": "pages produit sans JSON-LD Product (0 testées)"
+  },
+  {
+   "id": 359,
+   "nom": "Diesel",
+   "url": "https://www.diesel.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.diesel.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot : 403 Forbidden (HTTP 403)"
+  },
+  {
+   "id": 360,
+   "nom": "Moncler",
+   "url": "https://www.moncler.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.moncler.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot : 403 Forbidden (HTTP 403)"
+  },
+  {
+   "id": 361,
+   "nom": "On",
+   "url": "https://www.on.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.on.com",
+   "urlFinale": "https://www.on.com/fr-fr/",
+   "plateforme": "inconnue",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": null,
+   "pays": null,
+   "methode": null,
+   "produitsEstimes": 1103,
+   "statut": "bloqué",
+   "raison": "pages produit sans JSON-LD Product (2 testées)"
+  },
+  {
+   "id": 362,
+   "nom": "Veja",
+   "url": "https://www.veja-store.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.veja-store.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot (Cloudflare (403)) dès robots.txt"
+  },
+  {
+   "id": 363,
+   "nom": "Clarks Originals",
+   "url": "https://www.clarks.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.clarks.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot : Cloudflare (challenge) (HTTP 403)"
+  },
+  {
+   "id": 364,
+   "nom": "Dr. Martens",
+   "url": "https://www.drmartens.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.drmartens.com",
+   "urlFinale": "https://www.drmartens.com/",
+   "plateforme": "Salesforce",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": null,
+   "pays": null,
+   "statut": "bloqué",
+   "raison": "protection anti-bot sur products.json : Cloudflare (challenge)"
+  },
+  {
+   "id": 365,
+   "nom": "Vans",
+   "url": "https://www.vans.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.vans.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot (Akamai) dès robots.txt"
+  },
+  {
+   "id": 366,
+   "nom": "Converse",
+   "url": "https://www.converse.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.converse.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot (Akamai) dès robots.txt"
+  },
+  {
+   "id": 367,
+   "nom": "Levi's",
+   "url": "https://www.levi.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.levi.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot : Akamai (HTTP 403)"
+  },
+  {
+   "id": 368,
+   "nom": "Schott NYC",
+   "url": "https://www.schottnyc.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.schottnyc.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot (Cloudflare (challenge)) dès robots.txt"
+  },
+  {
+   "id": 369,
+   "nom": "Barbour",
+   "url": "https://www.barbour.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.barbour.com",
+   "urlFinale": "https://www.barbour.com/row/",
+   "plateforme": "Salesforce Commerce Cloud",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": 10,
+    "refuses": [],
+    "note": "Crawl-delay 10 s à respecter"
+   },
+   "devise": "USD",
+   "pays": null,
+   "methode": "jsonld",
+   "produitsEstimes": 8765,
+   "estimation": "sitemap",
+   "echantillon": {
+    "url": "https://www.barbour.com/us/vintage-winter-plaid-scarf-LSC0109PI33.html",
+    "nom": "Vintage Winter Plaid Scarf",
+    "champs": {
+     "nom": true,
+     "prix": true,
+     "devise": "USD",
+     "image": true,
+     "dispo": true,
+     "variantes": 1,
+     "taille": false,
+     "couleur": false,
+     "description": true
+    }
+   },
+   "statut": "partiel",
+   "raison": "JSON-LD Product sans tailles ni variantes",
+   "cgu": {
+    "url": "https://www.barbour.com/row/legal/accessibility-statement.html",
+    "mentionAutomatisation": false
+   }
+  },
+  {
+   "id": 370,
+   "nom": "Patagonia",
+   "url": "https://www.patagonia.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.patagonia.com",
+   "statut": "bloqué",
+   "raison": "robots.txt interdit / (robots.txt HTTP 200)"
+  },
+  {
+   "id": 371,
+   "nom": "Mammut",
+   "url": "https://www.mammut.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.mammut.com",
+   "urlFinale": "https://www.mammut.com/fr/fr",
+   "plateforme": "Next.js (sur mesure)",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": null,
+   "pays": null,
+   "methode": null,
+   "produitsEstimes": 2012,
+   "statut": "bloqué",
+   "raison": "pages produit sans JSON-LD Product (2 testées)"
+  },
+  {
+   "id": 372,
+   "nom": "Norse Projects",
+   "url": "https://www.norseprojects.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.norseprojects.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot (Cloudflare (challenge)) dès robots.txt"
+  },
+  {
+   "id": 373,
+   "nom": "Wood Wood",
+   "url": "https://www.woodwood.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.woodwood.com",
+   "urlFinale": "https://www.woodwood.com/en-eu",
+   "plateforme": "Salesforce",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "DKK",
+   "pays": null,
+   "methode": "jsonld",
+   "produitsEstimes": 2772,
+   "estimation": "sitemap",
+   "echantillon": {
+    "url": "https://www.woodwood.com/da-dk/wwsilas-bukser--30251376-171115",
+    "nom": "WWSilas Bukser",
+    "champs": {
+     "nom": true,
+     "prix": true,
+     "devise": "DKK",
+     "image": true,
+     "dispo": true,
+     "variantes": 16,
+     "taille": true,
+     "couleur": true,
+     "description": true
+    }
+   },
+   "statut": "ok",
+   "raison": "JSON-LD Product avec variantes",
+   "cgu": {
+    "url": "https://www.woodwood.com/en-eu/competition-terms-and-conditions",
+    "mentionAutomatisation": false
+   }
+  },
+  {
+   "id": 374,
+   "nom": "Ganni",
+   "url": "https://www.ganni.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.ganni.com",
+   "urlFinale": "https://www.ganni.com/en/home",
+   "plateforme": "Salesforce Commerce Cloud",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": [
+     "/collections/all/products.json"
+    ]
+   },
+   "devise": "GBP",
+   "pays": null,
+   "methode": "jsonld",
+   "produitsEstimes": 1428,
+   "estimation": "sitemap",
+   "echantillon": {
+    "url": "https://www.ganni.com/en-gb/polo-shirt-in-navy-jersey-A1170016.html",
+    "nom": "Polo Shirt in Navy Jersey",
+    "champs": {
+     "nom": true,
+     "prix": true,
+     "devise": "GBP",
+     "image": false,
+     "dispo": true,
+     "variantes": 6,
+     "taille": true,
+     "couleur": true,
+     "description": true
+    }
+   },
+   "statut": "partiel",
+   "raison": "JSON-LD incomplet (image)",
+   "cgu": {
+    "url": "https://www.ganni.com/en/legal/help-information.html",
+    "mentionAutomatisation": false
+   }
+  },
+  {
+   "id": 375,
+   "nom": "Margaret Howell",
+   "url": "https://www.margarethowell.co.uk",
+   "verifieLe": "2026-12-09",
+   "hote": "www.margarethowell.co.uk",
+   "statut": "bloqué",
+   "raison": "protection anti-bot (Cloudflare (challenge)) dès robots.txt"
+  },
+  {
+   "id": 376,
+   "nom": "Story mfg.",
+   "url": "https://www.storymfg.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.storymfg.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot (Cloudflare (challenge)) dès robots.txt"
+  },
+  {
+   "id": 377,
+   "nom": "Brain Dead",
+   "url": "https://wearebraindead.com",
+   "verifieLe": "2026-12-09",
+   "hote": "wearebraindead.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot (Cloudflare (challenge)) dès robots.txt"
+  },
+  {
+   "id": 378,
+   "nom": "Online Ceramics",
+   "url": "https://onlineceramics.com",
+   "verifieLe": "2026-12-09",
+   "hote": "onlineceramics.com",
+   "urlFinale": "https://onlineceramics.com/",
+   "plateforme": "WooCommerce",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "GBP",
+   "pays": null,
+   "methode": "woocommerce",
+   "endpoint": "/wp-json/wc/store/v1/products",
+   "produitsEstimes": 411,
+   "estimation": "x-wp-total",
+   "statut": "ok",
+   "raison": "WooCommerce Store API publique",
+   "cgu": {
+    "url": null,
+    "mentionAutomatisation": null,
+    "note": "CGU non trouvées automatiquement — à vérifier à la main"
+   }
+  },
+  {
+   "id": 379,
+   "nom": "Cav Empt",
+   "url": "https://www.cavempt.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.cavempt.com",
+   "urlFinale": "https://www.cavempt.com/",
+   "plateforme": "Shopify",
+   "robots": {
+    "agent": "*",
+    "absent": true,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": null,
+   "pays": null,
+   "methode": null,
+   "produitsEstimes": 20,
+   "statut": "bloqué",
+   "raison": "pages produit sans JSON-LD Product (0 testées)"
+  },
+  {
+   "id": 380,
+   "nom": "Ottolinger",
+   "url": "https://ottolinger.com",
+   "verifieLe": "2026-12-09",
+   "hote": "ottolinger.com",
+   "urlFinale": "https://ottolinger.com/",
+   "plateforme": "Shopify",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "EUR",
+   "pays": null,
+   "methode": "jsonld",
+   "produitsEstimes": 86,
+   "estimation": "sitemap",
+   "echantillon": {
+    "url": "https://ottolinger.com/shop/products/aw26-4d-sneaker-heel-used-white",
+    "nom": "4D Sneaker Heel (Used White)",
+    "champs": {
+     "nom": true,
+     "prix": true,
+     "devise": "EUR",
+     "image": true,
+     "dispo": true,
+     "variantes": 1,
+     "taille": false,
+     "couleur": false,
+     "description": true
+    }
+   },
+   "statut": "partiel",
+   "raison": "JSON-LD Product sans tailles ni variantes",
+   "cgu": {
+    "url": null,
+    "mentionAutomatisation": null,
+    "note": "CGU non trouvées automatiquement — à vérifier à la main"
+   }
+  },
+  {
+   "id": 381,
+   "nom": "Charles Jeffrey Loverboy",
+   "url": "https://www.charlesjeffreyloverboy.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.charlesjeffreyloverboy.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot (Cloudflare (challenge)) dès robots.txt"
+  },
+  {
+   "id": 382,
+   "nom": "Botter",
+   "url": "https://botter.world",
+   "verifieLe": "2026-12-09",
+   "hote": "botter.world",
+   "statut": "bloqué",
+   "raison": "protection anti-bot (Cloudflare (challenge)) dès robots.txt"
+  },
+  {
+   "id": 383,
+   "nom": "Vaquera",
+   "url": "https://vaquera.nyc",
+   "verifieLe": "2026-12-09",
+   "hote": "vaquera.nyc",
+   "urlFinale": "https://vaquera.nyc/",
+   "plateforme": "Shopify",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": "USD",
+   "pays": null,
+   "methode": "jsonld",
+   "produitsEstimes": 100,
+   "estimation": "sitemap",
+   "echantillon": {
+    "url": "https://vaquera.nyc/products/denim-jacket",
+    "nom": "Denim Jacket",
+    "champs": {
+     "nom": true,
+     "prix": true,
+     "devise": "USD",
+     "image": true,
+     "dispo": true,
+     "variantes": 3,
+     "taille": false,
+     "couleur": false,
+     "description": true
+    }
+   },
+   "statut": "ok",
+   "raison": "JSON-LD Product avec variantes",
+   "cgu": {
+    "url": null,
+    "mentionAutomatisation": null,
+    "note": "CGU non trouvées automatiquement — à vérifier à la main"
+   }
+  },
+  {
+   "id": 384,
+   "nom": "Eckhaus Latta",
+   "url": "https://www.eckhauslatta.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.eckhauslatta.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot : 403 Forbidden (HTTP 403)"
+  },
+  {
+   "id": 385,
+   "nom": "Jean Paul Gaultier",
+   "url": "https://www.jeanpaulgaultier.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.jeanpaulgaultier.com",
+   "urlFinale": "https://www.jeanpaulgaultier.com/fr/fr",
+   "plateforme": "inconnue",
+   "robots": {
+    "agent": "*",
+    "absent": false,
+    "delai": null,
+    "refuses": []
+   },
+   "devise": null,
+   "pays": null,
+   "methode": null,
+   "produitsEstimes": 166,
+   "statut": "bloqué",
+   "raison": "pages produit sans JSON-LD Product (2 testées)"
+  },
+  {
+   "id": 386,
+   "nom": "Mugler",
+   "url": "https://www.mugler.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.mugler.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot : Cloudflare (challenge) (HTTP 403)"
+  },
+  {
+   "id": 387,
+   "nom": "Hermès",
+   "url": "https://www.hermes.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.hermes.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot : DataDome (HTTP 403)"
+  },
+  {
+   "id": 388,
+   "nom": "Chanel",
+   "url": "https://www.chanel.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.chanel.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot : 403 Forbidden (HTTP 403)"
+  },
+  {
+   "id": 389,
+   "nom": "Pigalle",
+   "url": "https://pigalle-paris.com",
+   "verifieLe": "2026-12-09",
+   "hote": "pigalle-paris.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot (Cloudflare (403)) dès robots.txt"
+  },
+  {
+   "id": 390,
+   "nom": "Avnier",
+   "url": "https://www.avnier.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.avnier.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot (Cloudflare (challenge)) dès robots.txt"
+  },
+  {
+   "id": 553,
+   "nom": "Artifice",
+   "url": "https://www.artifice.store",
+   "verifieLe": "2026-12-09",
+   "hote": "www.artifice.store",
+   "statut": "bloqué",
+   "raison": "protection anti-bot (Cloudflare (challenge)) dès robots.txt"
+  },
+  {
+   "id": 554,
+   "nom": "Flower Market",
+   "url": "https://www.flower-market.store",
+   "verifieLe": "2026-12-09",
+   "hote": "www.flower-market.store",
+   "statut": "bloqué",
+   "raison": "protection anti-bot (Cloudflare (challenge)) dès robots.txt"
+  },
+  {
+   "id": 555,
+   "nom": "seika",
+   "url": "https://seika.one",
+   "verifieLe": "2026-12-09",
+   "hote": "seika.one",
+   "statut": "bloqué",
+   "raison": "protection anti-bot (Cloudflare (challenge)) dès robots.txt"
+  },
+  {
+   "id": 556,
+   "nom": "Vision Sneaker",
+   "url": "https://vision-sneaker.com",
+   "verifieLe": "2026-12-09",
+   "hote": "vision-sneaker.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot (Cloudflare (challenge)) dès robots.txt"
+  },
+  {
+   "id": 557,
+   "nom": "maezen",
+   "url": "https://maezenclo.com",
+   "verifieLe": "2026-12-09",
+   "hote": "maezenclo.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot (Cloudflare (challenge)) dès robots.txt"
+  },
+  {
+   "id": 559,
+   "nom": "FERAL",
+   "url": "https://www.feralclo.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.feralclo.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot (Cloudflare (challenge)) dès robots.txt"
+  },
+  {
+   "id": 560,
+   "nom": "Forever Vacation",
+   "url": "https://forever-vacation.com",
+   "verifieLe": "2026-12-09",
+   "hote": "forever-vacation.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot (Cloudflare (challenge)) dès robots.txt"
+  },
+  {
+   "id": 561,
+   "nom": "Side Arts",
+   "url": "https://sidearts.fr",
+   "verifieLe": "2026-12-09",
+   "hote": "sidearts.fr",
+   "statut": "bloqué",
+   "raison": "protection anti-bot (Cloudflare (challenge)) dès robots.txt"
+  },
+  {
+   "id": 562,
+   "nom": "ARNTREAL",
+   "url": "https://arntreal.com",
+   "verifieLe": "2026-12-09",
+   "hote": "arntreal.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot (Cloudflare (challenge)) dès robots.txt"
+  },
+  {
+   "id": 563,
+   "nom": "ATELIER-MO6",
+   "url": "https://www.atelier-mo6.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.atelier-mo6.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot (Cloudflare (challenge)) dès robots.txt"
+  },
+  {
+   "id": 564,
+   "nom": "Supermade",
+   "url": "https://www.thesupermade.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.thesupermade.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot (Cloudflare (challenge)) dès robots.txt"
+  },
+  {
+   "id": 565,
+   "nom": "Ravemore Berlin",
+   "url": "https://www.ravemoreberlin.com",
+   "verifieLe": "2026-12-09",
+   "hote": "www.ravemoreberlin.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot (Cloudflare (challenge)) dès robots.txt"
+  },
+  {
+   "id": 566,
+   "nom": "Persona",
+   "url": "https://personaclo.com",
+   "verifieLe": "2026-12-09",
+   "hote": "personaclo.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot (Cloudflare (challenge)) dès robots.txt"
+  },
+  {
+   "id": 567,
+   "nom": "Snowears",
+   "url": "https://snowears.com",
+   "verifieLe": "2026-12-09",
+   "hote": "snowears.com",
+   "statut": "bloqué",
+   "raison": "protection anti-bot : Cloudflare (challenge) (HTTP 429)"
+  },
+  {
+   "id": 568,
+   "nom": "CAVAL",
+   "url": "https://caval.fr",
+   "verifieLe": "2026-12-09",
+   "hote": "caval.fr",
+   "statut": "bloqué",
+   "raison": "protection anti-bot (Cloudflare (challenge)) dès robots.txt"
+  }
+ ]
+}

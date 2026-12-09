@@ -15,7 +15,12 @@ import {
 export { LONGUEUR_MAX };
 
 export type Tour =
-  | { role: "user"; texte: string }
+  | {
+      role: "user";
+      texte: string;
+      /** Miniature de la photo jointe (≈ 160 px), pour l'affichage du fil */
+      photo?: string;
+    }
   | { role: "rew"; reponse: ReponseRew }
   | { role: "erreur"; code: ErreurRew["erreur"]; texte: string };
 
@@ -32,7 +37,33 @@ type Etat = {
   brouillon: string;
   /** Incrémenté à chaque ouverture : le panneau remet le focus dans le champ */
   ouverture: number;
+  /** Photo jointe au prochain message (jamais enregistrée : ni sessionStorage, ni serveur) */
+  photo: PhotoRew | null;
 };
+
+/** Photo réduite dans le navigateur avant l'envoi : JPEG ≤ 1024 px, sans métadonnées (EXIF, GPS) */
+export type PhotoRew = { type: "image/jpeg"; data: string; apercu: string };
+
+/** Message envoyé quand la personne n'écrit rien avec sa photo */
+export const DEMANDE_PHOTO = "Trouve-moi des pièces proches de cette photo.";
+
+const COTE_MAX = 1024;
+const POIDS_MAX = 15 * 1024 * 1024;
+
+/** Redessine l'image sur un canvas : la réduit et efface au passage toutes ses métadonnées (EXIF, position GPS) */
+async function reduire(fichier: File, cote: number, qualite: number) {
+  const bitmap = await createImageBitmap(fichier);
+  const echelle = Math.min(1, cote / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(1, Math.round(bitmap.width * echelle));
+  canvas.height = Math.max(1, Math.round(bitmap.height * echelle));
+  const ctx = canvas.getContext("2d")!;
+  ctx.fillStyle = "#fff"; // PNG transparent : fond blanc plutôt que noir
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close();
+  return canvas.toDataURL("image/jpeg", qualite);
+}
 
 const CLE = "rew-session";
 const charger = (): Pick<Etat, "tours" | "profil"> => {
@@ -54,6 +85,7 @@ let etat: Etat = {
   long: false,
   brouillon: "",
   ouverture: 0,
+  photo: null,
   ...(typeof window !== "undefined"
     ? charger()
     : { tours: [], profil: PROFIL_VIDE }),
@@ -114,9 +146,10 @@ export function memoriserRaison(carte: CarteRew) {
       t.reponse.sections.some((s) => s.cartes.some((c) => c.id === carte.id)),
   );
   const demande = dansLaConversation
-    ? ([...etat.tours].reverse().find((t) => t.role === "user") as
-        | { texte: string }
-        | undefined)?.texte ?? ""
+    ? ((
+        [...etat.tours].reverse().find((t) => t.role === "user") as
+          { texte: string } | undefined
+      )?.texte ?? "")
     : "";
   try {
     const r = raisons();
@@ -225,35 +258,75 @@ export const rew = {
       brouillon: "",
       enCours: false,
       essai: 0,
+      photo: null,
     });
   },
+  /** Joint une photo au prochain message. Renvoie un message d'erreur lisible, ou null si tout va bien */
+  async joindrePhoto(fichier: File): Promise<string | null> {
+    if (!/^image\/(jpeg|png|webp|gif|heic|heif|avif)$/.test(fichier.type))
+      return "Ce format n'est pas pris en charge : envoie une photo en JPEG, PNG ou WebP.";
+    if (fichier.size > POIDS_MAX)
+      return "Cette photo est trop lourde (15 Mo au plus).";
+    try {
+      const [grande, apercu] = await Promise.all([
+        reduire(fichier, COTE_MAX, 0.85),
+        reduire(fichier, 160, 0.7),
+      ]);
+      maj({
+        photo: { type: "image/jpeg", data: grande.split(",")[1], apercu },
+      });
+      return null;
+    } catch {
+      return "Impossible de lire cette photo dans ce navigateur. Essaie en JPEG ou PNG.";
+    }
+  },
+  retirerPhoto() {
+    maj({ photo: null });
+  },
   async envoyer(texteBrut: string) {
-    const texte = texteBrut.trim().slice(0, LONGUEUR_MAX);
+    const photo = etat.photo;
+    const texte = (texteBrut.trim() || (photo ? DEMANDE_PHOTO : "")).slice(
+      0,
+      LONGUEUR_MAX,
+    );
     if (!texte || etat.enCours) return;
     const numero = ++demandeCourante;
     const tours = [
       ...etat.tours.filter((t) => t.role !== "erreur"),
-      { role: "user", texte } as Tour,
+      {
+        role: "user",
+        texte,
+        ...(photo ? { photo: photo.apercu } : {}),
+      } as Tour,
     ];
     maj({
       tours,
       enCours: true,
       essai: 1,
       debut: Date.now(),
-      long: texte.length > 200,
+      long: texte.length > 200 || !!photo,
       brouillon: "",
+      photo: null,
     });
     const messages: MessageRew[] = tours
       .map((t): MessageRew | null =>
         t.role === "user"
-          ? { role: "user", content: t.texte }
+          ? {
+              role: "user",
+              content: t.photo ? `[photo jointe] ${t.texte}` : t.texte,
+            }
           : t.role === "rew"
             ? { role: "assistant", content: resume(t.reponse) }
             : null,
       )
       .filter((m): m is MessageRew => !!m)
       .slice(-6);
-    const corps = JSON.stringify({ messages, profil: etat.profil });
+    // La photo part avec CE message seulement : ni gardée dans la session, ni renvoyée aux tours suivants
+    const corps = JSON.stringify({
+      messages,
+      profil: etat.profil,
+      ...(photo ? { image: { type: photo.type, data: photo.data } } : {}),
+    });
 
     controleur = new AbortController();
     let resultat: Resultat = { ok: false, code: "erreur", temporaire: true };
@@ -282,8 +355,10 @@ export const rew = {
         tours: [...etat.tours, { role: "erreur", code: resultat.code, texte }],
         enCours: false,
         essai: 0,
-        // Échec définitif : le brief revient dans le champ, rien à retaper
-        brouillon: etat.brouillon || texte,
+        // Échec : le brief et la photo reviennent dans le champ, rien à retaper (« Réessayer » les renvoie)
+        brouillon:
+          etat.brouillon || (photo && texte === DEMANDE_PHOTO ? "" : texte),
+        photo: etat.photo ?? photo,
       });
   },
   /** Réessayer après une erreur : on renvoie la dernière demande */

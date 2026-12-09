@@ -14,6 +14,12 @@
         "value": "helvetica",
         "createdAt": "2026-10-29T13:38:21.178Z",
         "reason": "Police de secours email demandée explicitement par l'utilisateur (clients qui ne chargent pas les web fonts)"
+      },
+      {
+        "rule": "overused-font",
+        "value": "instrument serif",
+        "createdAt": "2026-12-09T13:19:07.209Z",
+        "reason": "Police de la DA existante de rework (déclarée dans src/styles/tokens.css, utilisée sur tout le site) ; le brief impose de respecter la DA ; ligne non modifiée dans cette session"
       }
     ]
   }

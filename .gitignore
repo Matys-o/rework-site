@@ -18,3 +18,12 @@ discord/node_modules/
 
 # Secrets locaux de wrangler pages dev (ANTHROPIC_API_KEY…)
 .dev.vars
+
+# Catalogue — cache HTTP du scraping (régénérable)
+data/catalogue/.cache/
+data/catalogue/brut/
+data/catalogue/externe/
+# Catalogue — articles normalisés et analyses d'images : régénérés chaque nuit, la base D1 fait foi
+data/catalogue/articles/
+data/catalogue/couleurs-images.json
+data/catalogue/rapport-normalisation.json

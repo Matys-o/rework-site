@@ -197,7 +197,10 @@ export default function IntroRework() {
         rt.current!,
         "text",
         "R°" +
-          String(Math.round(eOut(prog(t, 0.05, 1.5)) * STATS.total)).padStart(3, "0") +
+          String(Math.round(eOut(prog(t, 0.05, 1.5)) * STATS.total)).padStart(
+            3,
+            "0",
+          ) +
           " ENTITÉS",
       );
       set(lb.current!, "text", typed("ARCHIVE VIVANTE", prog(t, 0.1, 0.45)));
@@ -405,8 +408,16 @@ export default function IntroRework() {
       });
     };
 
+    let actif = true;
     document.fonts.ready.then(() => {
-      measure();
+      // Composant déjà démonté (navigation, double montage du mode strict) : refs vides, on ne fait rien.
+      if (!actif) return;
+      try {
+        measure();
+      } catch {
+        // Une mesure impossible ne doit jamais laisser le calque de l'intro par-dessus la page.
+        return finish();
+      }
       if (frozen !== null) {
         // mode capture : ?intro-t=2.4 fige l'image ; window.__reworkIntroRender(t) permet d'exporter image par image
         (
@@ -421,6 +432,7 @@ export default function IntroRework() {
     addEventListener("resize", onResize);
     el.addEventListener("click", skip);
     return () => {
+      actif = false;
       cancelAnimationFrame(raf);
       cancelAnimationFrame(resizeRaf);
       removeEventListener("keydown", onKey);

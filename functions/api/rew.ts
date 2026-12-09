@@ -10,6 +10,7 @@ import {
   LONGUEUR_MAX,
   RefusRew,
   historiquePropre,
+  imagePropre,
   profilPropre,
   repondre,
 } from "../../src/lib/rew/serveur";
@@ -71,12 +72,16 @@ export const onRequestPost = async ({ request, env }: Contexte) => {
   )
     return erreur(403, "invalide");
 
-  let corps: { messages?: unknown; profil?: unknown };
+  let corps: { messages?: unknown; profil?: unknown; image?: unknown };
   try {
     corps = await request.json();
   } catch {
     return erreur(400, "invalide");
   }
+  // Photo jointe (facultative) : JPEG/PNG/WebP en base64, réduite par le navigateur. Jamais stockée ni journalisée.
+  const image = imagePropre(corps.image);
+  if (image === "trop-lourde") return erreur(413, "trop-long");
+  if (image === "invalide") return erreur(400, "invalide");
   const brut = Array.isArray(corps.messages) ? corps.messages : [];
   const dernier = brut[brut.length - 1] as { content?: unknown } | undefined;
   if (
@@ -107,9 +112,10 @@ export const onRequestPost = async ({ request, env }: Contexte) => {
       messages,
       profilPropre(corps.profil),
       debut + BUDGET_MS,
+      image ?? undefined,
     );
     console.log(
-      `rew ok : ${Date.now() - debut} ms, message de ${messages[messages.length - 1].content.length} caractères`,
+      `rew ok : ${Date.now() - debut} ms, message de ${messages[messages.length - 1].content.length} caractères${image ? `, photo de ${Math.round((image.data.length * 3) / 4 / 1024)} Ko` : ""}`,
     );
     return json(200, reponse);
   } catch (e) {
