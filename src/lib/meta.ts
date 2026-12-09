@@ -277,6 +277,17 @@ export function metaSelections(): Meta {
   });
 }
 
+export function metaCatalogue(): Meta {
+  return base({
+    titre: `Catalogue — les pièces des marques de l'archive | ${NOM_SITE}`,
+    description: ajuster(
+      "Bientôt sur Rework : les pièces des marques mode de l'archive, à filtrer par couleur, taille, catégorie et prix, ou à retrouver à partir d'une photo.",
+    ),
+    chemin: "/catalogue",
+    resume: "Le catalogue des pièces des marques mode, en préparation.",
+  });
+}
+
 export function metaManifeste(): Meta {
   return base({
     titre: `À propos — Rework, c'est quoi ? | ${NOM_SITE}`,
@@ -421,6 +432,7 @@ export function routesPrerendues(date = new Date()): RoutePrerendue[] {
     { chemin: "/trios", meta: metaTrios() },
     { chemin: "/confidentialite", meta: metaConfidentialite() },
     { chemin: "/rew", meta: metaRew() },
+    { chemin: "/catalogue", meta: metaCatalogue() },
     { chemin: "/dressing", meta: metaDressing() },
     { chemin: "/dressing/selections", meta: metaSelections() },
     ...TENUES_PUBLIEES.map((t) => ({ chemin: lienTenue(t.slug), meta: metaTenue(t) })),
@@ -434,4 +446,16 @@ export function routesPrerendues(date = new Date()): RoutePrerendue[] {
     ...publies.map((t) => ({ chemin: lienTrio(t), meta: metaTrio(t) })),
     ...MARQUES.map((m) => ({ chemin: lienMarque(m.slug), meta: metaFiche(m) })),
   ];
+}
+
+/** Page 404 (dist/404.html) : jamais indexée, absente du sitemap */
+export function metaIntrouvable(): Meta {
+  return base({
+    titre: `Page introuvable | ${NOM_SITE}`,
+    description: ajuster(
+      "Cette page n'est pas dans l'archive de Rework : l'adresse n'existe pas ou a changé. Cherchez une marque, un film ou un artiste, ou repartez de l'accueil.",
+    ),
+    chemin: "/404",
+    resume: "Cette page n'est pas dans l'archive. Retour à l'accueil : /",
+  });
 }

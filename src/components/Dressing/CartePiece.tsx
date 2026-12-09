@@ -17,6 +17,7 @@ export const ficheMarque = (p: Pick<Produit, "brandId">) => {
 export function CartePiece({
   produit,
   compacte,
+  variante,
   libelleBouton = "Voir la pièce ↗",
   raison,
   className,
@@ -34,12 +35,66 @@ export function CartePiece({
     | "img"
   > & { retailer?: string; horsArchive?: boolean };
   compacte?: boolean;
+  /** « fiche » : carte aérée de la fiche tenue, posée dans la carte blanche de la pièce (maquette 13.4) */
+  variante?: "fiche";
   libelleBouton?: string;
   raison?: string;
   className?: string;
   style?: CSSProperties;
 }) {
   const fiche = ficheMarque(produit);
+  if (variante === "fiche")
+    return (
+      <article className={cn("flex flex-col gap-3 text-encre md:flex-row md:items-center md:gap-5", className)} style={style}>
+        <div className="flex items-center gap-3.5 md:flex-1 md:gap-5">
+          <a
+            href={produit.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            tabIndex={-1}
+            aria-hidden
+            className="relative block h-[112px] w-[92px] shrink-0 overflow-hidden rounded-[16px] bg-papier md:h-[140px] md:w-[120px]"
+          >
+            {produit.img && (
+              <img src={produit.img} alt="" loading="lazy" decoding="async" className="absolute inset-0 size-full object-contain" />
+            )}
+          </a>
+          <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+            <p className="font-mono text-[12px] font-medium tracking-[0.08em] text-graphite uppercase">
+              {fiche ? (
+                <a href={fiche} className="underline decoration-graphite/30 underline-offset-2 transition-colors hover:text-signal-texte">
+                  {produit.brandName}
+                </a>
+              ) : (
+                produit.brandName
+              )}
+              {produit.horsArchive && " · hors archive"}
+            </p>
+            <h4 className="text-[17px] leading-[1.2] font-semibold md:text-[20px]" translate="no">
+              {produit.name}
+            </h4>
+            <p className="text-[14px] text-graphite">{produit.color}</p>
+            <p className="flex flex-wrap items-baseline gap-x-2.5">
+              <span className="font-display text-[24px] font-extrabold tracking-[-0.03em] tabular-nums md:text-[28px]">
+                {formatPrix(produit.price)}
+              </span>
+              <span className="font-mono text-[11px] text-graphite">
+                constaté le {dateCourte(produit.checkedAt)}
+                {produit.retailer && ` · chez ${produit.retailer}`}
+              </span>
+            </p>
+          </div>
+        </div>
+        <a
+          href={produit.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-pill border-[1.2px] border-encre px-[18px] text-[14px] font-medium text-encre transition-colors duration-240 ease-rw hover:bg-encre hover:text-blanc md:bg-encre md:text-blanc md:hover:bg-signal md:hover:border-signal"
+        >
+          {libelleBouton}
+        </a>
+      </article>
+    );
   return (
     <article
       className={cn(

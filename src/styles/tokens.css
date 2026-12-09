@@ -14,6 +14,7 @@
   --color-brume: #e2e0d9;      /* rw/papier/brume */
   --color-blanc: #ffffff;      /* rw/papier/blanc */
   --color-signal: #ff3d2e;     /* rw/signal/rouge */
+  --color-signal-texte: #c9301f; /* rw/signal/texte — tout texte rouge < 18 px (4,53:1 sur papier ; #ff3d2e = 2,99:1) */
   --color-aura-mode: #ff8fc7;    /* rose néon */
   --color-aura-design: #d2f34c;  /* lime acide */
   --color-aura-tech: #ff7a1a;    /* orange machine */

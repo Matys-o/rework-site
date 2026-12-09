@@ -151,3 +151,10 @@ html.lenis body {
 @media (prefers-reduced-motion: reduce) {
   .dressing-fondu { animation: none; }
 }
+
+/* Fiche tenue en mobile : le bouton REW est intégré à la barre de budget fixe (Dressing.tsx) */
+@media (max-width: 767px) {
+  html[data-rew-integre] .bouton-rew {
+    display: none;
+  }
+}

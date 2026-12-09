@@ -1,4 +1,4 @@
-// Éval REW : envoie les 40 demandes de tests/rew-eval.json à /api/rew (local : npx wrangler pages dev dist --port 8788)
+// Éval REW : envoie les demandes de tests/rew-eval.json à /api/rew (local : npx wrangler pages dev dist --port 8788)
 // et vérifie les règles automatiquement. node scripts/rew-eval.mjs [url] [--seul=3,7]  → score + échecs, détail dans tests/rew-eval-resultats.json
 import fs from "node:fs";
 const args = process.argv.slice(2);
@@ -25,16 +25,28 @@ for (const cas of EVAL.cas) {
   if (SEUL && !SEUL.includes(cas.id)) continue;
   const debut = Date.now();
   let c, statut;
-  try {
-    const r = await fetch(URL_API, {
-      method: "POST",
-      headers: { "content-type": "application/json", origin: new URL(URL_API).origin, "cf-connecting-ip": `eval-${cas.id}-${Date.now()}` },
-      body: JSON.stringify({ messages: [{ role: "user", content: cas.demande }] }),
-    });
-    statut = r.status;
-    c = await r.json();
-  } catch (e) {
-    c = { erreur: `réseau : ${e.message}` };
+  const demander = async (messages) => {
+    try {
+      const r = await fetch(URL_API, {
+        method: "POST",
+        headers: { "content-type": "application/json", origin: new URL(URL_API).origin, "cf-connecting-ip": `eval-${cas.id}-${Date.now()}` },
+        body: JSON.stringify({ messages }),
+      });
+      statut = r.status;
+      return await r.json();
+    } catch (e) {
+      return { erreur: `réseau : ${e.message}` };
+    }
+  };
+  const premier = [{ role: "user", content: cas.demande }];
+  c = await demander(premier);
+  // 2e tour (bouton pour affiner) : même résumé de la réponse que celui envoyé par le site (lib/rew/client.ts)
+  let avant = [];
+  if (cas.regles.suite && !c.erreur) {
+    avant = (c.sections ?? []).flatMap((s) => s.cartes.map((k) => k.id));
+    const choix = (c.sections ?? []).flatMap((s) => s.cartes.map((k) => `${k.nom} (${s.univers})`)).join(", ");
+    const resume = [c.message, choix && `Sélection : ${choix}.`, c.conclusion, c.question].filter(Boolean).join(" ");
+    c = await demander([...premier, { role: "assistant", content: resume }, { role: "user", content: cas.regles.suite }]);
   }
   const cartes = (c.sections ?? []).flatMap((s) => s.cartes.map((k) => ({ ...k, univers: s.univers })));
   const ids = cartes.map((k) => k.id);
@@ -57,6 +69,11 @@ for (const cas of EVAL.cas) {
   if (R.univers && cartes.length) regle(`univers ⊂ ${R.univers}`, cartes.every((k) => R.univers.includes(k.univers)), [...new Set(cartes.map((k) => k.univers))].join(","));
   if (R.universRequis) regle(`univers parmi ${R.universRequis}`, cartes.some((k) => R.universRequis.includes(k.univers)));
   if (R.ids) regle("au moins un id attendu", ids.some((id) => R.ids.includes(id)), ids.join(","));
+  if (R.idsMin) regle(`au moins ${R.idsMin.n} ids attendus`, ids.filter((id) => R.idsMin.ids.includes(id)).length >= R.idsMin.n, ids.join(","));
+  const datees = cartes.filter((k) => ["mode", "design", "tech", "digital", "cinema"].includes(k.univers)).map((k) => ARCHIVE.get(k.id) ?? {});
+  if (R.origines) regle(`origine ⊂ ${R.origines}`, datees.length > 0 && datees.every((x) => R.origines.some((o) => ` ${norm(x.origin ?? "")} `.includes(` ${o} `))), datees.map((x) => x.origin).join(","));
+  if (R.decennie) regle(`décennie ${R.decennie}`, datees.length > 0 && datees.every((x) => Math.floor(Number(x.year) / 10) * 10 === R.decennie), datees.map((x) => x.year).join(","));
+  if (R.pasDeDoublon) regle("rien de déjà proposé", avant.length > 0 && !ids.some((id) => avant.includes(id)), ids.filter((id) => avant.includes(id)).join(","));
   if (R.interdits) regle("aucun id interdit", !ids.some((id) => R.interdits.includes(id)), ids.filter((id) => R.interdits.includes(id)).join(","));
   const niveaux = cartes.filter((k) => ["mode", "design", "tech", "digital"].includes(k.univers)).map((k) => ({ id: k.id, n: ATTRIBUTS[k.id]?.[1] }));
   if (R.prixMax) regle(`prix ≤ ${R.prixMax}`, niveaux.every((x) => x.n && x.n <= R.prixMax), niveaux.filter((x) => !x.n || x.n > R.prixMax).map((x) => `${x.id}:${x.n}`).join(","));

@@ -1,0 +1,93 @@
+# Catalogue d'articles : relevé de nuit des catalogues publics des marques, normalisation, import dans D1.
+# Chaque nuit à 03:30 UTC (4 h 30 à Paris l'hiver, 5 h 30 l'été), hors des heures de pointe des boutiques.
+#
+# Règles (docs/catalogue.md) : robots.txt et CGU respectés, User-Agent honnête reworkbot/1.0, 1 requête/s par domaine,
+# aucun contournement d'anti-bot. Une marque bloquée garde son relevé précédent ; un article disparu passe en
+# `retire = 1` dans D1 (jamais effacé). Aucun scraping au moment où un visiteur consulte le site.
+#
+# Réglages requis (Settings → Secrets and variables → Actions) :
+#   - secret CLOUDFLARE_API_TOKEN : le jeton du déploiement, avec en plus la permission « D1 : Edit » ;
+#   - variable CATALOGUE_D1_ID : identifiant de la base D1 « rework-catalogue » (wrangler d1 create rework-catalogue).
+name: Catalogue — relevé de nuit
+
+on:
+  schedule:
+    - cron: "30 3 * * *"
+  workflow_dispatch:
+    inputs:
+      marque:
+        description: "Ids de marques à relever (ex. 20,39), vide = toutes"
+        type: string
+        default: ""
+      import:
+        description: "Importer dans la base D1 en ligne"
+        type: boolean
+        default: true
+
+concurrency:
+  group: catalogue
+  cancel-in-progress: false
+
+jobs:
+  relever:
+    # La nuit, seulement une fois la base D1 en ligne configurée (variable CATALOGUE_D1_ID) ; à la main, toujours.
+    if: github.event_name == 'workflow_dispatch' || vars.CATALOGUE_D1_ID != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    permissions:
+      contents: read
+    env:
+      MARQUE: ${{ inputs.marque && format('--marque={0}', inputs.marque) || '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      # Relevés précédents (reprise incrémentale des gros sites, protection contre les relevés vides)
+      # et couleurs déjà déduites des images. Le cache HTTP brut n'est pas conservé : il se reconstitue.
+      - name: Restaurer l'état du catalogue
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            data/catalogue/brut
+            data/catalogue/couleurs-images.json
+          key: catalogue-${{ github.run_id }}
+          restore-keys: catalogue-
+
+      - name: Extraction
+        run: node scripts/catalogue/extraire.mjs --max-pages=400 --concurrence=6 $MARQUE
+
+      - name: Normalisation
+        run: node scripts/catalogue/normaliser.mjs --images=1500 $MARQUE
+
+      # Sauvegardé même si l'import échoue : le relevé de la nuit n'est pas perdu
+      - name: Sauvegarder l'état du catalogue
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/catalogue/brut
+            data/catalogue/couleurs-images.json
+          key: catalogue-${{ github.run_id }}
+
+      - name: Import dans D1
+        if: vars.CATALOGUE_D1_ID != '' && (github.event_name == 'schedule' || inputs.import)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 6df853fdd35a832bbbbd4d99464a6f14
+          CATALOGUE_D1_ID: ${{ vars.CATALOGUE_D1_ID }}
+        run: node scripts/catalogue/import-d1.mjs --remote $MARQUE
+
+      - name: Résumé
+        if: always()
+        run: |
+          {
+            echo "### Catalogue — relevé du $(date -u +%F)"
+            echo
+            node -e 'const r=require("./data/catalogue/rapport-normalisation.json");console.log(`**${r.total} articles normalisés**\n\n| Marque | Articles | Pages restantes |\n|---|---|---|`);for(const m of r.marques??[])console.log(`| ${m.nom} | ${m.articles} | ${m.restant||""} |`)' 2>/dev/null || echo "Pas de rapport de normalisation."
+          } >> "$GITHUB_STEP_SUMMARY"

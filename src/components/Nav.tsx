@@ -16,7 +16,8 @@ const ENTREES = [
   { label: "Films", href: lienDomaine("film"), actif: (p: string, s: string) => p === "/index" && filmsActif(s) },
   { label: "Musique", href: LIENS.musique, actif: (p: string) => p.startsWith("/musique") },
   { label: "Trios", href: LIENS.trios, actif: (p: string) => p.startsWith("/trios") },
-  { label: "À propos", href: LIENS.manifeste, actif: (p: string) => p === "/manifeste" },
+  // « À propos » n'est plus dans la nav (il reste dans le footer, colonne Rework)
+  { label: "Catalogue", href: LIENS.catalogue, actif: (p: string) => p.startsWith("/catalogue") },
   // Ancienne entrée REW : REW s'ouvre désormais avec le bouton flottant (BoutonRew), sur toutes les pages
   { label: "Dressing", href: LIENS.dressing, actif: (p: string) => p.startsWith("/dressing") },
 ];

@@ -1,31 +1,27 @@
 {
- "date": "2026-11-16T13:57:35.264Z",
+ "date": "2026-11-18T15:36:22.575Z",
  "score": {
-  "ok": 331,
-  "n": 341
+  "ok": 504,
+  "n": 511
  },
  "resultats": [
   {
    "id": 1,
    "demande": "jcherche une sape stylée pas trop cher",
-   "ok": 9,
+   "ok": 10,
    "n": 11,
    "ids": [
-    373,
+    2,
     358
    ],
    "tenues": [
-    "h-03-workwear"
+    "h-08-street-graphique",
+    "h-04-skate"
    ],
    "produits": [],
-   "question": "Tu as un budget maximum en tête, pour que je resserre encore la sélection ?",
-   "message": "Pour une sape stylée sans te ruiner, le Dressing a un look workwear à 363 €, le moins cher de ce que je peux te proposer. Côté marques, celles de l'archive sont en gamme intermédiaire (€€), donc plutôt un cran au-dessus d'un petit budget.",
+   "question": "",
+   "message": "Pas besoin de tout dépenser pour avoir de la gueule : l'archive et le Dressing ont de bonnes options, et les marques qui collent sont en gamme intermédiaire (€€), ce qui reste raisonnable pour du streetwear soigné.",
    "echecs": [
-    {
-     "nom": "ne pose pas de question",
-     "ok": false,
-     "detail": ""
-    },
     {
      "nom": "contrainte budgetMax",
      "ok": false,
@@ -48,30 +44,23 @@
   {
    "id": 3,
    "demande": "une veste coquille kaki, moins de 300 €, pour la ville",
-   "ok": 10,
+   "ok": 12,
    "n": 13,
-   "ids": [],
+   "ids": [
+    17,
+    390
+   ],
    "tenues": [],
    "produits": [
     "carhartt-og-active-jacket-black"
    ],
-   "question": "",
-   "message": "Je n'ai trouvé aucune veste coquille kaki dans l'archive ni dans le Dressing. Le plus proche est cette veste Carhartt WIP à 229 €, sous tes 300 €, mais elle est noire délavée, donc pas kaki.",
+   "question": "Le noir te conviendrait-il si le kaki n'est pas indispensable ?",
+   "message": "Je ne trouve pas de veste coquille kaki sous 300 € dans l'archive. Voici le plus proche : une veste workwear de Carhartt WIP, en noir et non en kaki.",
    "echecs": [
-    {
-     "nom": "univers parmi mode",
-     "ok": false,
-     "detail": ""
-    },
     {
      "nom": "au moins un id attendu",
      "ok": false,
-     "detail": ""
-    },
-    {
-     "nom": "une raison cite la contrainte",
-     "ok": false,
-     "detail": ""
+     "detail": "17,390"
     }
    ]
   },
@@ -87,7 +76,7 @@
    "tenues": [],
    "produits": [],
    "question": "",
-   "message": "Rick Owens, c'est une silhouette sombre, sculptée et sans compromis : voici deux maisons de l'archive qui jouent dans la même cour, plutôt côté brutalisme et archive.",
+   "message": "Tu cherches l'univers sombre et avant-gardiste de Rick Owens, et l'archive en a deux qui s'en approchent vraiment.",
    "echecs": []
   },
   {
@@ -96,13 +85,14 @@
    "ok": 9,
    "n": 9,
    "ids": [
-    370,
-    28
+    371,
+    28,
+    84
    ],
    "tenues": [],
    "produits": [],
    "question": "",
-   "message": "Pour la rando, l'Arc'teryx a un vrai équivalent dans l'archive : l'ingénierie technique transposée dans le Dressing et l'outdoor pur. Voici mes meilleures pistes pour toi.",
+   "message": "Pour la rando, l'archive a plusieurs maisons qui jouent dans la même cour qu'Arc'teryx : l'ingénierie montagne et l'outdoor fonctionnel. Voici les trois plus justes.",
    "echecs": []
   },
   {
@@ -111,13 +101,13 @@
    "ok": 9,
    "n": 9,
    "ids": [
-    423,
-    425
+    425,
+    423
    ],
    "tenues": [],
    "produits": [],
    "question": "",
-   "message": "Aucun film de Fincher dans l'archive, mais deux titres partagent cette noirceur psychologique et cette fracture de l'identité qui font l'ADN de Fight Club.",
+   "message": "Fincher et Fight Club, c'est une affaire de malaise psychologique et d'ambiance sombre : je te propose les films de l'archive qui jouent sur cette tension.",
    "echecs": []
   },
   {
@@ -126,15 +116,13 @@
    "ok": 12,
    "n": 12,
    "ids": [
-    566,
-    13
+    46,
+    566
    ],
-   "tenues": [
-    "h-07-dark"
-   ],
+   "tenues": [],
    "produits": [],
    "question": "",
-   "message": "Rick Owens est en luxe (€€€€) dans l'archive, donc je cherche l'esprit sombre et avant-gardiste à un prix bien plus doux. Voici les pistes les plus justes du Dressing et de l'archive.",
+   "message": "Rick Owens est en gamme luxe (€€€€) dans l'archive. Voici deux maisons qui gardent son noir sombre et son avant-garde, un cran en dessous en premium (€€€).",
    "echecs": []
   },
   {
@@ -143,15 +131,13 @@
    "ok": 10,
    "n": 10,
    "ids": [
-    372,
-    20
+    20,
+    87
    ],
-   "tenues": [
-    "f-03-scandi"
-   ],
+   "tenues": [],
    "produits": [],
    "question": "",
-   "message": "Our Legacy n'est pas dans l'archive, donc je n'ai pas d'équivalent direct à te proposer. Voici les maisons les plus proches de son esprit scandinave, sobre et tailleur.",
+   "message": "Our Legacy n'est pas dans l'archive, mais je vois deux maisons qui en partagent l'esprit : une écriture sobre, scandinave, sans fioritures. Pour une version femme, commence par ces deux-là.",
    "echecs": []
   },
   {
@@ -160,18 +146,19 @@
    "ok": 9,
    "n": 10,
    "ids": [
-    337,
+    340,
+    22,
     70
    ],
-   "tenues": [
-    "h-09-tailoring-decontracte"
+   "tenues": [],
+   "produits": [
+    "apc-clarks-weaver-daim-camel"
    ],
-   "produits": [],
    "question": "",
-   "message": "Pour un mariage d'automne, le tailoring est le bon terrain : une silhouette soignée qui reste décontractée. Voici ce que je te conseille dans l'archive et le Dressing.",
+   "message": "Aucune tenue du Dressing ne colle vraiment à un mariage d'automne : les deux proposées sont plutôt streetwear. Je te propose donc des maisons de l'archive pour construire ta tenue, avec une paire de chaussures sous tes 400 €.",
    "echecs": [
     {
-     "nom": "pièces ≤ 400 €",
+     "nom": "propose une tenue du Dressing",
      "ok": false,
      "detail": ""
     }
@@ -192,23 +179,18 @@
   {
    "id": 11,
    "demande": "I'm looking for minimalist japanese brands, not too expensive",
-   "ok": 9,
+   "ok": 10,
    "n": 10,
    "ids": [
-    25,
-    82
+    40,
+    56,
+    51
    ],
    "tenues": [],
    "produits": [],
    "question": "",
-   "message": "Good news: a couple of Japanese-leaning picks sit within your accessible-to-intermediate range. Ask me anything else about them.",
-   "echecs": [
-    {
-     "nom": "au moins un id attendu",
-     "ok": false,
-     "detail": "25,82"
-    }
-   ]
+   "message": "Good news: the archive has Japanese minimalist labels to discover, but they sit at €€ (intermediate), above the lower budget you're after, so I'm flagging that up front. These three have the cleanest, most understated looks.",
+   "echecs": []
   },
   {
    "id": 12,
@@ -217,15 +199,14 @@
    "n": 9,
    "ids": [
     76,
-    75
+    45
    ],
    "tenues": [
-    "h-04-skate",
     "h-08-street-graphique"
    ],
    "produits": [],
    "question": "",
-   "message": "Voici de quoi creuser l'esprit Supreme et Stüssy sans passer par elles : ces pistes new-yorkaises et skate sont à la fois américaines et ancrées dans la rue.",
+   "message": "Voici deux maisons américaines de l'archive qui gardent l'énergie graphique et hype de Supreme et Stüssy, sans passer par elles.",
    "echecs": [
     {
      "nom": "références reconnues Supreme,Stüssy",
@@ -240,13 +221,13 @@
    "ok": 10,
    "n": 10,
    "ids": [
-    4,
-    28
+    84,
+    26
    ],
    "tenues": [],
    "produits": [],
    "question": "",
-   "message": "Côté gorpcore, l'archive a de belles pistes sans noir. En revanche, les deux tenues du Dressing contiennent du noir (veste ou pantalon), donc je ne les retiens pas pour toi.",
+   "message": "Pour du gorpcore sans noir, l'archive a de bonnes pistes en gris et couleurs techniques. Le look du Dressing garde un pantalon noir, je ne te le propose donc pas.",
    "echecs": []
   },
   {
@@ -255,13 +236,15 @@
    "ok": 11,
    "n": 11,
    "ids": [
-    369,
+    375,
     363
    ],
-   "tenues": [],
+   "tenues": [
+    "h-01-minimal-ample"
+   ],
    "produits": [],
    "question": "",
-   "message": "Le style old money passe bien par le vestiaire britannique et l'Ivy League, et l'archive en a de belles références hors luxe. Je te propose des pièces dans la gamme premium ou intermédiaire, sans le niveau luxe.",
+   "message": "Old money discret, sans logo ni esbroufe : l'archive a de quoi t'orienter vers une élégance tranquille, plutôt portée sur la tradition britannique et la coupe sobre.",
    "echecs": []
   },
   {
@@ -271,31 +254,39 @@
    "n": 8,
    "ids": [
     360,
-    4
+    371
    ],
    "tenues": [],
    "produits": [
-    "arcteryx-beta-ar-dark-jade-mongoose",
     "apc-doudoune-deperlante-bleu-marine"
    ],
    "question": "",
-   "message": "Pour l'hiver, l'archive et le Dressing offrent de bonnes pistes outdoor, sans budget imposé ni genre précisé.",
+   "message": "Pour l'hiver, l'archive a de vraies références en doudoune et en veste de montagne. Voici ce qui colle le mieux à ton envie de chaleur.",
    "echecs": []
   },
   {
    "id": 16,
    "demande": "workwear japonais solide, budget moyen",
-   "ok": 8,
+   "ok": 7,
    "n": 8,
    "ids": [
     345,
-    53
+    53,
+    43
    ],
-   "tenues": [],
+   "tenues": [
+    "h-03-workwear"
+   ],
    "produits": [],
    "question": "",
-   "message": "Côté japonais solide, l'archive a de belles pistes, mais elles sont toutes en gamme premium (€€€), un cran au-dessus de ton budget moyen. Voici les deux plus justes.",
-   "echecs": []
+   "message": "Tu as du workwear japonais solide dans l'archive, mais ces marques se situent en gamme €€€ (premium), au-dessus de ton budget moyen. Je te les propose quand même, et la tenue du Dressing reste une piste plus abordable.",
+   "echecs": [
+    {
+     "nom": "prix ≤ 3",
+     "ok": false,
+     "detail": "43:4"
+    }
+   ]
   },
   {
    "id": 17,
@@ -309,7 +300,7 @@
    "tenues": [],
    "produits": [],
    "question": "",
-   "message": "Pour rouler la nuit, l'archive a deux albums qui collent bien à l'ambiance : l'un est fait pour la vitesse, l'autre pour les routes sous la pluie.",
+   "message": "Pour rouler la nuit, l'archive a de bons albums qui jouent sur les lumières de route et les synthés. Voici ceux qui collent le mieux à ton trajet.",
    "echecs": []
   },
   {
@@ -319,14 +310,16 @@
    "n": 9,
    "ids": [
     11,
-    12,
+    72,
+    66,
+    495,
     547,
-    510
+    506
    ],
    "tenues": [],
    "produits": [],
    "question": "",
-   "message": "Good news: the archive has plenty of skate and hip-hop pieces for a gift, and no budget limit was set, so I picked the ones with the most personality.",
+   "message": "Here are some ideas for a skate and hip-hop lover, picked for a gift: a streetwear label from the skate scene and a hip-hop label with hype, plus albums to start with.",
    "echecs": []
   },
   {
@@ -360,14 +353,12 @@
    "n": 8,
    "ids": [
     340,
-    39
+    337
    ],
-   "tenues": [
-    "f-01-quiet-luxury"
-   ],
+   "tenues": [],
    "produits": [],
-   "question": "Tu la préfères plutôt en maille douce ou en tailoring structuré ?",
-   "message": "Le quiet luxury, c'est avant tout une affaire de coupe et de matière, sans logo. Voici deux maisons de l'archive qui le portent, et une tenue du Dressing qui le met en scène.",
+   "question": "",
+   "message": "Pour du quiet luxury féminin, l'archive a deux adresses qui vont droit au but : des coupes parfaites et des matières rares, sans aucune envie de se faire remarquer.",
    "echecs": []
   },
   {
@@ -376,15 +367,16 @@
    "ok": 7,
    "n": 7,
    "ids": [
+    361,
     29,
-    361
+    34
    ],
    "tenues": [],
    "produits": [
     "salomon-xt-6-vanilla-ice"
    ],
    "question": "",
-   "message": "Le running stylé, c'est une vraie famille dans l'archive : entre pistes et rue, deux marques sortent du lot pour toi.",
+   "message": "Pour du running qui a du style, l'archive a de bonnes pistes entre technique pure et esthétique urbaine. Voici les plus justes.",
    "echecs": []
   },
   {
@@ -398,8 +390,8 @@
    ],
    "tenues": [],
    "produits": [],
-   "question": "Tu préfères une lumière minimale et neutre ou plutôt une pièce graphique qui affirme le style du studio ?",
-   "message": "Je n'ai pas de luminaire précis à te proposer dans le Dressing ou l'archive, mais voici deux marques design en gamme accessible ou intermédiaire qui peuvent guider ton choix pour un studio.",
+   "question": "",
+   "message": "Je n'ai pas trouvé dans l'archive de marque dédiée à l'éclairage. Voici les marques design les plus proches de ton studio, en gamme accessible à intermédiaire, avec leur esprit lumineux et sculptural.",
    "echecs": []
   },
   {
@@ -408,12 +400,12 @@
    "ok": 8,
    "n": 8,
    "ids": [
-    435
+    335
    ],
    "tenues": [],
    "produits": [],
    "question": "",
-   "message": "Rien dans l'archive ne date des années 2000 côté coréen ou japonais, et tout ce qui est hors animation est plus ancien. Le plus proche est un film japonais sorti en 2023, qui reste à vingt ans de la décennie demandée.",
+   "message": "Une seule pièce de l'archive colle vraiment à ta demande : un film coréen des années 00, sans animation. Le reste de l'archive est soit hors Corée ou Japon, soit en animation.",
    "echecs": []
   },
   {
@@ -422,16 +414,16 @@
    "ok": 9,
    "n": 9,
    "ids": [
+    354,
     337,
-    354
+    353
    ],
    "tenues": [
-    "f-07-tailoring-minimal",
     "f-02-parisienne"
    ],
    "produits": [],
    "question": "",
-   "message": "Pour un look parisien chic de printemps, l'archive et le Dressing offrent de bonnes pistes, toutes dans la gamme €€ demandée. Les autres marques ont été écartées car hors de cette gamme.",
+   "message": "Pour un look parisien chic de printemps avec un petit budget, l'archive a des maisons qui collent à l'esprit, mais elles sont au niveau €€, un cran au-dessus de ta limite. Je te les propose quand même, en le disant franchement, et je ne trouve pas de tenue de printemps dans le Dressing qui tienne le budget.",
    "echecs": []
   },
   {
@@ -441,12 +433,12 @@
    "n": 9,
    "ids": [
     344,
-    48
+    61
    ],
    "tenues": [],
    "produits": [],
    "question": "",
-   "message": "Yohji Yamamoto a fait école, donc on peut chercher ses héritiers directs et ses cousins esthétiques dans l'archive. Voici deux pistes qui prolongent sa vision.",
+   "message": "Voici deux marques de l'archive qui prolongent l'esprit de Yohji Yamamoto, entre avant-garde japonaise et noir déstructuré.",
    "echecs": []
   },
   {
@@ -455,13 +447,13 @@
    "ok": 8,
    "n": 8,
    "ids": [
-    470,
-    467
+    467,
+    474
    ],
    "tenues": [],
    "produits": [],
    "question": "",
-   "message": "Pour une techno qui tape fort sans aucune house, l'archive offre des pistes très directes. Voici deux écoutes qui frappent sans détour.",
+   "message": "Pour une techno qui tape fort sans house, l'archive penche clairement vers la hard techno et la techno industrielle, avec des kicks qui écrasent tout.",
    "echecs": []
   },
   {
@@ -471,12 +463,12 @@
    "n": 9,
    "ids": [
     234,
-    232
+    403
    ],
    "tenues": [],
    "produits": [],
    "question": "",
-   "message": "Pour moins de 100 €, l'archive a deux pistes tech solides, toutes deux dans la gamme accessible (€) et donc bien sous ton budget.",
+   "message": "Pour un cadeau tech sous 100 €, deux pistes de l'archive se détachent : une souris au niveau d'accessibilité le plus bas, et un objet au design culte, plus haut dans la gamme.",
    "echecs": []
   },
   {
@@ -485,29 +477,31 @@
    "ok": 7,
    "n": 7,
    "ids": [
+    2,
     9,
-    560
+    365
    ],
    "tenues": [
-    "h-04-skate"
+    "h-04-skate",
+    "h-08-street-graphique"
    ],
    "produits": [],
    "question": "",
-   "message": "Le croisement skate et chill à la californienne se traduit très bien en France, et tu as deux pistes françaises qui tiennent cette vibe depuis le Dressing et l'archive.",
+   "message": "Le mélange skate et chill à la californienne, ancré en France, tu l'as déjà en partie dans l'archive. Voici les marques qui y collent le mieux, puis deux tenues du Dressing.",
    "echecs": []
   },
   {
    "id": 30,
    "demande": "Je veux un manteau en laine camel, coupe droite, moins de 500 €",
-   "ok": 8,
-   "n": 9,
-   "ids": [],
-   "tenues": [
-    "h-09-tailoring-decontracte"
+   "ok": 9,
+   "n": 10,
+   "ids": [
+    337
    ],
+   "tenues": [],
    "produits": [],
-   "question": "",
-   "message": "Honnêtement, le Dressing et l'archive n'ont pas de manteau en laine camel à coupe droite sous 500 € : aucune pièce ne réunit la laine, le camel et la coupe droite. Voici la proposition la plus proche.",
+   "question": "Tu veux que je cherche aussi des manteaux à coupe droite dans d'autres couleurs ?",
+   "message": "Je n'ai pas trouvé de manteau en laine camel à coupe droite dans l'archive ni dans le Dressing, donc rien ne coche toutes tes contraintes. Le plus proche est Maison 123, pour son beige et ses lignes élégantes de vestiaire parisien, en gamme €€ comme tu le souhaites.",
    "echecs": [
     {
      "nom": "pièces ≤ 500 €",
@@ -524,8 +518,8 @@
    "ids": [],
    "tenues": [],
    "produits": [],
-   "question": "Est-ce que la mobilité motorisée t'intéresse assez pour qu'on parte de là ?",
-   "message": "Je n'ai aucune marque de vélo dans l'archive : tout ce que j'ai sous la main relève de l'automobile et de la mobilité motorisée, donc je ne peux rien te proposer pour le vélo.",
+   "question": "Veux-tu que je regarde plutôt du côté des marques automobiles au design épuré ou rétro ?",
+   "message": "Je ne trouve aucune marque de vélo dans l'archive : elle ne contient que des marques automobiles, donc je n'ai rien de juste à te proposer pour ta demande.",
    "echecs": []
   },
   {
@@ -538,15 +532,14 @@
     26
    ],
    "tenues": [
-    "f-04-gorpcore",
-    "f-01-quiet-luxury"
+    "f-02-parisienne"
    ],
    "produits": [
     "arcteryx-beta-jacket-women-black",
-    "rouje-pull-kali-kaki"
+    "salomon-xt-6-vanilla-ice"
    ],
    "question": "",
-   "message": "Le gorpcore au féminin, c'est l'art de porter la montagne en ville sans效果 jamais avoir l'air déguisée. Voici deux tenues du Dressing qui jouent exactement ce registre.",
+   "message": "Le gorpcore féminin se joue entre icônes techniques et lignes urbaines, et l'archive a de belles pistes pour ça, tout comme ce Dressing qui propose une tenue complète.",
    "echecs": []
   },
   {
@@ -555,35 +548,29 @@
    "ok": 9,
    "n": 9,
    "ids": [
-    298,
+    309,
     425
    ],
    "tenues": [],
    "produits": [],
    "question": "",
-   "message": "Wong Kar-wai fans tend to circle the same few titles, so I went for films that share his neon-soaked melancholy and his way of letting a city and a love story blur together.",
+   "message": "Wong Kar-wai's world is all neon, night and longing, so I've picked two films from the archive that share that mood, one of them a less obvious choice.",
    "echecs": []
   },
   {
    "id": 34,
    "demande": "Daft Punk vibes mais en plus récent",
-   "ok": 8,
+   "ok": 9,
    "n": 9,
    "ids": [
     519,
-    524
+    465
    ],
    "tenues": [],
    "produits": [],
    "question": "",
-   "message": "Pour rester dans l'esprit Daft Punk tout en restant récent, l'archive a deux pistes qui tiennent la route, dont une sortie en 2024.",
-   "echecs": [
-    {
-     "nom": "au moins un id attendu",
-     "ok": false,
-     "detail": "519,524"
-    }
-   ]
+   "message": "Pour retrouver l'esprit French touch de Daft Punk en version plus récente, l'archive a de belles pistes côté disco distordu et synthés vintage.",
+   "echecs": []
   },
   {
    "id": 35,
@@ -591,16 +578,16 @@
    "ok": 9,
    "n": 9,
    "ids": [
-    367,
-    25
+    25,
+    367
    ],
    "tenues": [],
    "produits": [
-    "carhartt-og-double-knee-pant-blue-rinsed",
-    "rouje-jean-verneuil"
+    "carhartt-ruben-pant-blue-stone-washed",
+    "carhartt-og-double-knee-pant-blue-rinsed"
    ],
    "question": "",
-   "message": "Le jean brut à coupe droite sous 150 € n'existe pas tel quel dans le Dressing : les pièces brutes sont rares à ce budget, donc voici le plus proche, avec l'archive pour la culture du jean.",
+   "message": "Côté archive, A.P.C. reste la référence la plus juste pour le denim brut, et Levi's pour la coupe droite. Dans le Dressing, aucun jean vraiment brut ne passe sous 150 €, donc voici les pièces les plus proches de ta limite.",
    "echecs": []
   },
   {
@@ -610,12 +597,13 @@
    "n": 8,
    "ids": [
     162,
-    101
+    163,
+    99
    ],
    "tenues": [],
    "produits": [],
    "question": "",
-   "message": "Le design scandinave a plein de visages, et l'archive en garde plusieurs. Voici quelques marques de mobilier qui valent le détour, du patrimoine danois aux approches plus audacieuses.",
+   "message": "Le mobilier scandinave a plusieurs visages, de la tradition artisanale au design audacieux. Voici quelques marques de l'archive qui t'ouvriront des pistes.",
    "echecs": []
   },
   {
@@ -625,14 +613,12 @@
    "n": 9,
    "ids": [
     46,
-    380
+    566
    ],
-   "tenues": [
-    "f-08-dark"
-   ],
+   "tenues": [],
    "produits": [],
    "question": "",
-   "message": "Pour du dark avant-gardiste sans japonais ni Rick Owens, l'archive offre de belles pistes, surtout du côté des créateurs londoniens et anversois... je me limite ici à la mode, comme demandé.",
+   "message": "Dans l'archive, deux maisons collent à ton univers sombre et avant-gardiste, sans rien de japonais ni de Rick Owens. Le Dressing n'a pas de tenue vraiment dark avant-gardiste, je ne le force donc pas.",
    "echecs": []
   },
   {
@@ -642,12 +628,15 @@
    "n": 8,
    "ids": [
     58,
-    369
+    370,
+    369,
+    391,
+    401
    ],
    "tenues": [],
    "produits": [],
    "question": "",
-   "message": "Pour un père qui aime la pêche et le vintage, l'archive a de bonnes pistes, surtout côté outdoor et héritage. Voici deux propositions qui parlent à ces deux passions.",
+   "message": "Pour ton père, qui aime la pêche et le vintage, l'archive a de belles pistes entre mode outdoor et objets anciens. Je te propose ce qui allie les deux, du plus directement lié à la pêche au plus vintage.",
    "echecs": []
   },
   {
@@ -676,7 +665,351 @@
     "salomon-xt-6-vanilla-ice"
    ],
    "question": "",
-   "message": "Voici ce que l'archive a de plus juste pour des baskets blanches minimalistes, hors Nike, sous 200 €. Les marques sont en gamme intermédiaire (€€), et les autres sont hors de la gamme demandée.",
+   "message": "Tu as de belles pistes pour des baskets blanches minimalistes, sans Nike et sous 200 €. Les marques de l'archive sont toutes en gamme intermédiaire (€€), et le Dressing a une paire blanc cassé bien dans ton budget.",
+   "echecs": []
+  },
+  {
+   "id": 41,
+   "demande": "jcherche une veste pas trop chère pour la pluie, style japonais",
+   "ok": 9,
+   "n": 9,
+   "ids": [
+    56,
+    26,
+    27
+   ],
+   "tenues": [],
+   "produits": [
+    "carhartt-og-active-jacket-black",
+    "arcteryx-beta-jacket-mongoose"
+   ],
+   "question": "",
+   "message": "Les marques japonaises qui collent vraiment à la pluie sont en gamme intermédiaire (€€), au-dessus de ce que tu veux mettre, donc je te les donne quand même. Pour rester petit budget, le Dressing a deux pièces plus douces.",
+   "echecs": []
+  },
+  {
+   "id": 42,
+   "demande": "une marque danoise de luminaires",
+   "ok": 9,
+   "n": 9,
+   "ids": [
+    118,
+    401
+   ],
+   "tenues": [],
+   "produits": [],
+   "question": "",
+   "message": "Tu as deux belles pistes danoises pour la lumière dans l'archive, dont une maison historique et une éditrice de luminaires iconiques.",
+   "echecs": []
+  },
+  {
+   "id": 43,
+   "demande": "des marques des années 90",
+   "ok": 8,
+   "n": 8,
+   "ids": [
+    73,
+    17,
+    52
+   ],
+   "tenues": [],
+   "produits": [],
+   "question": "",
+   "message": "Les années 90 ont donné naissance à des marques qui ont façonné la rue et le vêtement technique. Voici trois repères de l'archive qui s'imposent.",
+   "echecs": []
+  },
+  {
+   "id": 44,
+   "demande": "un film des années 70 pour ce soir",
+   "ok": 8,
+   "n": 8,
+   "ids": [
+    433,
+    307,
+    423
+   ],
+   "tenues": [],
+   "produits": [],
+   "question": "",
+   "message": "Pour ce soir, l'archive offre de belles options des années 70, et j'ai choisi celles qui se regardent facilement une nuit de semaine.",
+   "echecs": []
+  },
+  {
+   "id": 45,
+   "demande": "une marque suédoise de vêtements, sobre",
+   "ok": 9,
+   "n": 9,
+   "ids": [
+    79,
+    20,
+    19
+   ],
+   "tenues": [
+    "h-01-minimal-ample"
+   ],
+   "produits": [],
+   "question": "",
+   "message": "Tu as de belles options suédoises pour un style sobre, et l'archive en propose trois qui collent bien à ton envie de minimalisme.",
+   "echecs": []
+  },
+  {
+   "id": 46,
+   "demande": "du mobilier italien pour mon salon",
+   "ok": 9,
+   "n": 9,
+   "ids": [
+    120,
+    148,
+    150
+   ],
+   "tenues": [],
+   "produits": [],
+   "question": "",
+   "message": "Pour ton salon, l'archive a de belles pièces italiennes, et je commence par les maisons de mobilier qui conviennent le mieux à un espace de vie.",
+   "echecs": []
+  },
+  {
+   "id": 47,
+   "demande": "une marque coréenne streetwear",
+   "ok": 9,
+   "n": 9,
+   "ids": [
+    358,
+    90,
+    88
+   ],
+   "tenues": [],
+   "produits": [],
+   "question": "",
+   "message": "Tu as de bonnes pistes côté Corée : l'archive compte plusieurs maisons de streetwear et de street tailoring, dont trois qui collent bien à ta recherche.",
+   "echecs": []
+  },
+  {
+   "id": 48,
+   "demande": "un film japonais d'animation",
+   "ok": 9,
+   "n": 9,
+   "ids": [
+    329,
+    311,
+    429
+   ],
+   "tenues": [],
+   "produits": [],
+   "question": "",
+   "message": "Voilà quelques films d'animation japonais de l'archive, du plus doux au plus radical.",
+   "echecs": []
+  },
+  {
+   "id": 49,
+   "demande": "des chaussures pour courir, budget moyen",
+   "ok": 8,
+   "n": 8,
+   "ids": [
+    34,
+    361,
+    83
+   ],
+   "tenues": [],
+   "produits": [],
+   "question": "",
+   "message": "Pour courir, l'archive a de vraies chaussures techniques dans une gamme intermédiaire, ce qui colle à ton budget moyen. Les marques hors de la gamme demandée n'ont pas été retenues.",
+   "echecs": []
+  },
+  {
+   "id": 50,
+   "demande": "quoi porter pour un mariage cet été",
+   "ok": 7,
+   "n": 7,
+   "ids": [
+    6,
+    340,
+    337
+   ],
+   "tenues": [
+    "h-01-minimal-ample"
+   ],
+   "produits": [
+    "rouje-chemise-palmyra-blanc"
+   ],
+   "question": "",
+   "message": "Pour un mariage en été, je pars sur des tons clairs et des coupes légères. L'archive a de belles maisons pour ça, et le Dressing a deux pistes qui tiennent la route, même si aucune n'est pensée spécifiquement pour un mariage.",
+   "echecs": []
+  },
+  {
+   "id": 51,
+   "demande": "je veux monter un home studio",
+   "ok": 8,
+   "n": 8,
+   "ids": [
+    207,
+    208,
+    211
+   ],
+   "tenues": [],
+   "produits": [],
+   "question": "",
+   "message": "Pour un home studio, l'archive a de bons repères côté son : je commence par les marques des studios, des samplers et du live.",
+   "echecs": []
+  },
+  {
+   "id": 52,
+   "demande": "une lampe pour mon bureau, design italien",
+   "ok": 9,
+   "n": 9,
+   "ids": [
+    119,
+    170,
+    103
+   ],
+   "tenues": [],
+   "produits": [],
+   "question": "",
+   "message": "Le design italien et la lumière de bureau vont très bien ensemble, et l'archive compte plusieurs maisons de référence pour ça.",
+   "echecs": []
+  },
+  {
+   "id": 53,
+   "demande": "une marque de skate pas chère",
+   "ok": 9,
+   "n": 9,
+   "ids": [
+    9,
+    11,
+    12
+   ],
+   "tenues": [],
+   "produits": [],
+   "question": "",
+   "message": "Si tu cherches une marque de skate abordable, l'archive a de bonnes options en gamme accessible et intermédiaire. Voici les plus justes pour ton style street.",
+   "echecs": []
+  },
+  {
+   "id": 54,
+   "demande": "un appareil photo allemand",
+   "ok": 9,
+   "n": 9,
+   "ids": [
+    405,
+    194,
+    403
+   ],
+   "tenues": [],
+   "produits": [],
+   "question": "",
+   "message": "Bonne nouvelle : l'archive compte deux marques d'appareils photo allemands, et elles collent parfaitement à ta recherche. Je t'ajoute une proximité design si tu aimes les objets sobres.",
+   "echecs": []
+  },
+  {
+   "id": 55,
+   "demande": "une veste pour la montagne, moins de 400 €",
+   "ok": 9,
+   "n": 9,
+   "ids": [
+    567,
+    370,
+    5
+   ],
+   "tenues": [],
+   "produits": [
+    "arcteryx-beta-jacket-mongoose",
+    "carhartt-og-active-jacket-black"
+   ],
+   "question": "",
+   "message": "Pour la montagne, l'archive a de bonnes pistes en outdoor et ski technique, toutes en €€ (intermédiaire), donc dans ta gamme. Voici ce qui colle, puis deux pièces du Dressing.",
+   "echecs": []
+  },
+  {
+   "id": 56,
+   "demande": "de la mode japonaise des années 90",
+   "ok": 10,
+   "n": 10,
+   "ids": [
+    344,
+    52,
+    18
+   ],
+   "tenues": [],
+   "produits": [],
+   "question": "",
+   "message": "Voici trois maisons japonaises des années 90 qui collent bien à ton envie de mode nippone de cette décennie.",
+   "echecs": []
+  },
+  {
+   "id": 57,
+   "demande": "une marque française de vêtements, mais pas parisienne",
+   "ok": 7,
+   "n": 7,
+   "ids": [
+    10,
+    554,
+    562
+   ],
+   "tenues": [],
+   "produits": [],
+   "question": "",
+   "message": "Bonne nouvelle, l'archive regorge de marques françaises qui n'ont rien de parisien. Voici trois pistes qui sortent des sentiers battus.",
+   "echecs": []
+  },
+  {
+   "id": 58,
+   "demande": "une veste de pluie, pas japonaise",
+   "ok": 8,
+   "n": 8,
+   "ids": [
+    4,
+    371,
+    370
+   ],
+   "tenues": [],
+   "produits": [
+    "arcteryx-beta-jacket-mongoose",
+    "arcteryx-beta-ar-dark-jade-mongoose"
+   ],
+   "question": "",
+   "message": "Pour une veste de pluie, l'archive part sur des marques outdoor et techniques, sans aucune référence japonaise. Voici les plus justes pour toi.",
+   "echecs": []
+  },
+  {
+   "id": 59,
+   "demande": "jcherche une veste pas trop chère pour la pluie, style japonais",
+   "ok": 6,
+   "n": 7,
+   "ids": [
+    34
+   ],
+   "tenues": [],
+   "produits": [
+    "carhartt-og-active-jacket-black",
+    "arcteryx-beta-jacket-mongoose"
+   ],
+   "question": "Tu préfères que je cherche une veste imperméable outdoor sans contrainte de style japonais, ou que je reste sur l'esprit japonais même un peu plus cher ?",
+   "message": "Honnêtement, l'archive n'a pas trois vestes imperméables au style japonais de plus dans ta gamme : Nanamica, Goldwin et And Wander sont en €€€ (premium), donc hors de ton budget serré. Voici ce qui s'en rapproche le plus.",
+   "echecs": [
+    {
+     "nom": "ne pose pas de question",
+     "ok": false,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "id": 60,
+   "demande": "un manteau chaud pour l'hiver, style scandinave",
+   "ok": 8,
+   "n": 8,
+   "ids": [
+    79,
+    373,
+    12
+   ],
+   "tenues": [],
+   "produits": [
+    "carhartt-og-active-jacket-black",
+    "arcteryx-beta-jacket-mongoose"
+   ],
+   "question": "",
+   "message": "Voici des options un cran en dessous, en €€ au lieu des €€€ des maisons nordiques premium. Les marques de l'archive sont plus proches du streetwear et du minimal que du manteau pur, donc je privilégie aussi les vestes fonctionnelles du Dressing, plus proches de ta demande.",
    "echecs": []
   }
  ]

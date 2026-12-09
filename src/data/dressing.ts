@@ -103,8 +103,12 @@ export const formatPrix = (n: number) =>
 /** « 2026-11-16 » → « 16/11 » */
 export const dateCourte = (d: string) => `${d.slice(8, 10)}/${d.slice(5, 7)}`;
 
-/** Tenues affichées : au moins une pièce disponible (les autres attendent leur recherche) */
-export const TENUES_PUBLIEES = TENUES.filter((t) => t.pieces.some((p) => niveauxDispo(p).length));
+/**
+ * Règle de publication : une tenue n'apparaît (page /dressing, sitemap, REW) que si CHAQUE pièce a au moins un niveau
+ * de budget rempli par un produit disponible. Une tenue publiée n'affiche donc jamais de pièce sans produit.
+ */
+export const estPubliable = (t: Tenue) => t.pieces.every((p) => niveauxDispo(p).length > 0);
+export const TENUES_PUBLIEES = TENUES.filter(estPubliable);
 
 export type Choix = (NiveauBudget | null)[];
 
