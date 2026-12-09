@@ -1,6 +1,6 @@
 {
   "marque": {
-    "total": 35,
+    "total": 36,
     "cycle": 1,
     "publiees": [
       {
@@ -247,6 +247,13 @@
         "nom": "Leica",
         "date": "2026-12-08",
         "message": "1579938586478907586"
+      },
+      {
+        "id": 404,
+        "slug": "teenage-engineering",
+        "nom": "Teenage Engineering",
+        "date": "2026-12-09",
+        "message": "1580341733357654207"
       }
     ],
     "ignorees": [
@@ -272,7 +279,7 @@
     "cycleDebut": "2026-11-02"
   },
   "film": {
-    "total": 35,
+    "total": 36,
     "cycle": 1,
     "publiees": [
       {
@@ -519,6 +526,13 @@
         "nom": "There Will Be Blood",
         "date": "2026-12-08",
         "message": "1579938603222564936"
+      },
+      {
+        "id": 319,
+        "slug": "incendies",
+        "nom": "Incendies",
+        "date": "2026-12-09",
+        "message": "1580341749094813827"
       }
     ],
     "ignorees": [],
