@@ -1078,5 +1078,68 @@
    }
   ],
   "image": "/images/dressing/f-10-workwear-denim.webp"
+ },
+ {
+  "id": "H-11",
+  "slug": "h-11-noir-brut",
+  "genre": "homme",
+  "style": "Noir brut",
+  "saison": "mi-saison",
+  "phrase": "Un t-shirt noir épais, un jean brut, des mocassins qui brillent.",
+  "imageSource": null,
+  "imageSourceImg": null,
+  "credit": "the daily rotation (via Pinterest)",
+  "pieces": [
+   {
+    "role": "Haut",
+    "description": "T-shirt noir épais, coupe ample et carrée",
+    "piste": "Stüssy · Fear of God",
+    "options": {
+     "eco": null,
+     "mid": "stussy-lazy-tee-vintage-black",
+     "premium": "fear-of-god-cross-tee-black"
+    }
+   },
+   {
+    "role": "Jean",
+    "description": "Jean large brut, indigo très foncé, surpiqûres contrastées",
+    "piste": "Arte Antwerp · JJJJound",
+    "options": {
+     "eco": "arte-antwerp-denim-pants-raw",
+     "mid": null,
+     "premium": "jjjjound-relaxed-selvedge-jeans-indigo"
+    }
+   },
+   {
+    "role": "Caleçon",
+    "description": "Caleçon à carreaux bleus qui dépasse de la ceinture",
+    "piste": "Human With Attitude",
+    "options": {
+     "eco": "hwa-pack-2-calecons-bundys",
+     "mid": null,
+     "premium": null
+    }
+   },
+   {
+    "role": "Bagues",
+    "description": "Bagues en argent : un jonc bombé et une chevalière gravée",
+    "piste": "ARNTREAL · Casablanca · Martine Rose",
+    "options": {
+     "eco": "arntreal-ring-d07",
+     "mid": "casablanca-sci-fi-silver-pearl-ring",
+     "premium": "martine-rose-bunney-heavy-signet-ring"
+    }
+   },
+   {
+    "role": "Chaussures",
+    "description": "Mocassins penny en cuir noir brillant, bout carré",
+    "piste": "Noah · Kiko Kostadinov",
+    "options": {
+     "eco": null,
+     "mid": "noah-pebble-leather-loafers-black",
+     "premium": "kiko-kostadinov-laan-loafers-black"
+    }
+   }
+  ]
  }
 ]
