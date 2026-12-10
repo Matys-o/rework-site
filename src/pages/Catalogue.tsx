@@ -32,6 +32,7 @@ import {
   apercuPhoto,
   chercherParVecteur,
   prechargerVisuel,
+  RECHERCHE_PHOTO_ACTIVE,
   vecteurPhoto,
 } from "../lib/catalogue/visuel";
 import { cn } from "../lib/cn";
@@ -204,7 +205,8 @@ export default function Catalogue() {
   }, [cle, page, essai]);
 
   const choisirPhoto = async (fichier: Blob | null | undefined) => {
-    if (!fichier || !fichier.type.startsWith("image/")) return;
+    if (!RECHERCHE_PHOTO_ACTIVE || !fichier || !fichier.type.startsWith("image/"))
+      return;
     setEtatPhoto("analyse");
     setVisuel(null);
     try {
@@ -419,6 +421,7 @@ export default function Catalogue() {
             </div>
             <div className="flex items-center justify-between gap-6 lg:justify-end lg:gap-[59px]">
               <div className="flex items-center gap-2 md:gap-3">
+              {RECHERCHE_PHOTO_ACTIVE && (<>
               <button
                 type="button"
                 onClick={() => champPhotoRef.current?.click()}
@@ -448,6 +451,7 @@ export default function Catalogue() {
                   e.target.value = "";
                 }}
               />
+              </>)}
               <button
                 type="button"
                 onClick={() => setFiltresOuverts(true)}

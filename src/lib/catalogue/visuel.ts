@@ -4,6 +4,12 @@
 // Calcul identique à scripts/catalogue/vecteurs.mjs (mêmes fichiers de modèle, même projection).
 import { DIMENSIONS_VISUEL, type ReponseVisuel } from "./types";
 
+/**
+ * Interrupteur de la recherche par photo (catalogue et REW). Reste à false tant que les vecteurs du catalogue ne sont pas
+ * dans Vectorize et que public/catalogue/projection-clip.bin n'existe pas (voir docs/catalogue.md).
+ */
+export const RECHERCHE_PHOTO_ACTIVE = false;
+
 const MODELE = "Xenova/mobileclip_s0";
 const D = 512;
 
@@ -53,6 +59,7 @@ function chargerEncodeur(): Promise<Encodeur> {
 
 /** Prépare le modèle en avance (au survol du bouton « Photo ») */
 export function prechargerVisuel() {
+  if (!RECHERCHE_PHOTO_ACTIVE) return;
   void chargerEncodeur().catch(() => {});
   void chargerProjection().catch(() => {});
 }
@@ -67,6 +74,7 @@ function normaliser(v: Float32Array) {
 
 /** Photo → vecteur de 192 nombres (normalisé, projeté) */
 export async function vecteurPhoto(photo: Blob): Promise<number[]> {
+  if (!RECHERCHE_PHOTO_ACTIVE) throw new Error("recherche photo inactive");
   const [encoder, { moyenne, matrice }] = await Promise.all([
     chargerEncodeur(),
     chargerProjection(),
