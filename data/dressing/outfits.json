@@ -1141,5 +1141,349 @@
     }
    }
   ]
+ },
+ {
+  "id": "H-12",
+  "slug": "h-12-gris-brut",
+  "genre": "homme",
+  "style": "Gris & brut",
+  "saison": "mi-saison",
+  "phrase": "Un pull gris chiné, un jean brut large, des baskets en daim marine.",
+  "imageSource": "https://fr.pinterest.com/pin/872994709034946552/",
+  "imageSourceImg": "https://i.pinimg.com/736x/84/ab/b2/84abb20287aaa9fd0e9d1bc23aabafb3.jpg",
+  "credit": "Pinterest",
+  "pieces": [
+   {
+    "role": "Pull",
+    "description": "Pull col rond gris chiné",
+    "piste": "Polar Skate Co · Ami Paris",
+    "options": {
+     "eco": null,
+     "mid": "polar-skate-co-reversed-sweater-heather-grey-heather-grey",
+     "premium": "ami-paris-pull-gris-en-laine-ami-de-coeur"
+    }
+   },
+   {
+    "role": "Jean",
+    "description": "Jean large brut, indigo très foncé",
+    "piste": "Arte Antwerp · JJJJound",
+    "options": {
+     "eco": "arte-antwerp-denim-pants-raw",
+     "mid": null,
+     "premium": "jjjjound-relaxed-selvedge-jeans-indigo"
+    }
+   },
+   {
+    "role": "Chaussures",
+    "description": "Baskets basses en daim bleu marine, semelle gomme",
+    "piste": "Noah · CAVAL · Aimé Leon Dore",
+    "options": {
+     "eco": "noah-catch-ball-d-02-sneaker",
+     "mid": "caval-blue-dream",
+     "premium": "aime-leon-dore-low-profile-suede-trainer-navy-brown"
+    }
+   }
+  ],
+  "image": "/images/dressing/h-12-gris-brut.webp"
+ },
+ {
+  "id": "H-13",
+  "slug": "h-13-polo-maille",
+  "genre": "homme",
+  "style": "Polo maille",
+  "saison": "mi-saison",
+  "phrase": "Un polo en maille marine sur un pantalon gris à pinces.",
+  "imageSource": "https://fr.pinterest.com/pin/794392821822668126/",
+  "imageSourceImg": "https://i.pinimg.com/736x/82/83/e3/8283e33142bb155ae7c7319e7db50aff.jpg",
+  "credit": "Pinterest",
+  "pieces": [
+   {
+    "role": "Polo",
+    "description": "Polo en maille bleu marine",
+    "piste": "Stüssy · Officine Générale",
+    "options": {
+     "eco": null,
+     "mid": "stussy-classic-pique-polo-navy",
+     "premium": "officine-generale-polo-bay"
+    }
+   },
+   {
+    "role": "Pantalon",
+    "description": "Pantalon large gris à pinces",
+    "piste": "Kith · JJJJound",
+    "options": {
+     "eco": null,
+     "mid": "kith-kith-double-weave-tyler-pant-dark-heathe-dark-heather-gre",
+     "premium": "jjjjound-pleated-wool-trousers-grey-mix-grey-mix"
+    }
+   },
+   {
+    "role": "Chaussures",
+    "description": "Baskets basses en daim gris-taupe, semelle gomme",
+    "piste": "Kith × adidas · The Row",
+    "options": {
+     "eco": null,
+     "mid": "kith-kith-classics-for-adidas-originals-super-chalky-brown",
+     "premium": "the-row-suede-sneaker-iron-grey"
+    }
+   },
+   {
+    "role": "Collier",
+    "description": "Chaîne fine en argent",
+    "piste": "Ami Paris",
+    "options": {
+     "eco": null,
+     "mid": null,
+     "premium": "ami-paris-collier-argente-chaine-ami-de-coeur-2-en"
+    }
+   }
+  ],
+  "image": "/images/dressing/h-13-polo-maille.webp"
+ },
+ {
+  "id": "H-14",
+  "slug": "h-14-noir-delave",
+  "genre": "homme",
+  "style": "Noir délavé",
+  "saison": "hiver",
+  "phrase": "Sweat noir délavé, jean barrel, mocassins et un peu d’argent.",
+  "imageSource": "https://fr.pinterest.com/pin/267260559134582619/",
+  "imageSourceImg": "https://i.pinimg.com/736x/a9/7e/dc/a97edcfea08207c09ea47f6d13b57551.jpg",
+  "credit": "the daily rotation (via Pinterest)",
+  "pieces": [
+   {
+    "role": "Sweat",
+    "description": "Sweat col rond noir délavé",
+    "piste": "Fear of God",
+    "options": {
+     "eco": null,
+     "mid": null,
+     "premium": "fear-of-god-fleece-crewneck-black"
+    }
+   },
+   {
+    "role": "T-shirt",
+    "description": "T-shirt blanc qui dépasse en dessous",
+    "piste": "Stüssy",
+    "options": {
+     "eco": null,
+     "mid": "stussy-garment-dyed-ss-tee-white",
+     "premium": null
+    }
+   },
+   {
+    "role": "Jean",
+    "description": "Jean barrel noir délavé",
+    "piste": "Arte Antwerp · Stüssy · Brain Dead",
+    "options": {
+     "eco": "arte-antwerp-denim-pants-fade-black-fade-black",
+     "mid": "stussy-big-ol-jean-denim-vintage-black",
+     "premium": "brain-dead-type-00-13-2oz-selvedge-denim-pant-washe-washed-black"
+    }
+   },
+   {
+    "role": "Chaussures",
+    "description": "Mocassins penny en cuir noir",
+    "piste": "Noah · Kiko Kostadinov",
+    "options": {
+     "eco": null,
+     "mid": "noah-pebble-leather-loafers-black",
+     "premium": "kiko-kostadinov-laan-loafers-black"
+    }
+   },
+   {
+    "role": "Bague",
+    "description": "Chevalière en argent",
+    "piste": "ARNTREAL · Martine Rose",
+    "options": {
+     "eco": "arntreal-ring-d07",
+     "mid": null,
+     "premium": "martine-rose-bunney-heavy-signet-ring"
+    }
+   },
+   {
+    "role": "Bracelet",
+    "description": "Bracelet chaîne en argent",
+    "piste": "A.P.C. · Rick Owens",
+    "options": {
+     "eco": null,
+     "mid": "a-p-c-bracelet-minimal",
+     "premium": "rick-owens-ra02f0902-met-128-snake-bracelet"
+    }
+   }
+  ],
+  "image": "/images/dressing/h-14-noir-delave.webp"
+ },
+ {
+  "id": "F-11",
+  "slug": "f-11-gris-doux",
+  "genre": "femme",
+  "style": "Gris doux",
+  "saison": "mi-saison",
+  "phrase": "Un demi-zip gris, un jean délavé large, des baskets blanches.",
+  "imageSource": "https://fr.pinterest.com/pin/411657222211553427/",
+  "imageSourceImg": "https://i.pinimg.com/736x/ea/6b/d3/ea6bd3ea20f851567bf0dcab154b1a7e.jpg",
+  "credit": "Pinterest",
+  "pieces": [
+   {
+    "role": "Pull",
+    "description": "Pull demi-zip gris clair",
+    "piste": "Aimé Leon Dore",
+    "options": {
+     "eco": null,
+     "mid": null,
+     "premium": "aime-leon-dore-quarter-zip-pavilion-cashmere-pullover-gym-grey"
+    }
+   },
+   {
+    "role": "T-shirt",
+    "description": "T-shirt gris ajusté",
+    "piste": "Aimé Leon Dore",
+    "options": {
+     "eco": null,
+     "mid": "aime-leon-dore-atlas-melange-tee-heather-grey",
+     "premium": null
+    }
+   },
+   {
+    "role": "Jean",
+    "description": "Jean large gris délavé",
+    "piste": "Dime · Études Studio",
+    "options": {
+     "eco": null,
+     "mid": "etudes-studio-melody-jeans-gray",
+     "premium": null
+    }
+   },
+   {
+    "role": "Chaussures",
+    "description": "Baskets basses blanches à bandes",
+    "piste": "Kith × adidas · JW Anderson",
+    "options": {
+     "eco": null,
+     "mid": "kith-kith-classics-for-adidas-originals-stan-core-white",
+     "premium": "jw-anderson-womens-anchor-sneaker-in-off-white-suede"
+    }
+   }
+  ],
+  "image": "/images/dressing/f-11-gris-doux.webp"
+ },
+ {
+  "id": "F-12",
+  "slug": "f-12-anthracite",
+  "genre": "femme",
+  "style": "Anthracite",
+  "saison": "hiver",
+  "phrase": "Tout en anthracite, des mocassins marron et des lunettes noires.",
+  "imageSource": "https://fr.pinterest.com/pin/1115626138984039366/",
+  "imageSourceImg": "https://i.pinimg.com/736x/0c/64/db/0c64db5cf81d9a2c4969a03353731bc4.jpg",
+  "credit": "Pinterest",
+  "pieces": [
+   {
+    "role": "Pull",
+    "description": "Pull ample anthracite col V",
+    "piste": "The Row",
+    "options": {
+     "eco": null,
+     "mid": null,
+     "premium": "the-row-memphis-sweater-steel-grey"
+    }
+   },
+   {
+    "role": "Col roulé",
+    "description": "Col montant gris clair en dessous",
+    "piste": "Fear of God",
+    "options": {
+     "eco": null,
+     "mid": null,
+     "premium": "fear-of-god-merino-knit-mockneck-sweater-heather"
+    }
+   },
+   {
+    "role": "Pantalon",
+    "description": "Pantalon large anthracite",
+    "piste": "Kith · The Row",
+    "options": {
+     "eco": null,
+     "mid": "kith-kith-double-weave-tyler-pant-dark-heathe-dark-heather-gre",
+     "premium": "the-row-daniela-pant-charcoal"
+    }
+   },
+   {
+    "role": "Chaussures",
+    "description": "Mocassins marron",
+    "piste": "Filling Pieces · The Row",
+    "options": {
+     "eco": null,
+     "mid": "filling-pieces-base-loafer-suede-chocolate-chocolate",
+     "premium": "the-row-soft-loafer-deep-brown"
+    }
+   },
+   {
+    "role": "Lunettes",
+    "description": "Lunettes de soleil noires rectangulaires",
+    "piste": "Stüssy · Ami Paris",
+    "options": {
+     "eco": null,
+     "mid": "stussy-landon-sunglasses-black-black-lens",
+     "premium": "ami-paris-lunettes-de-soleil-75009-noires"
+    }
+   }
+  ],
+  "image": "/images/dressing/f-12-anthracite.webp"
+ },
+ {
+  "id": "F-13",
+  "slug": "f-13-voyage-minimal",
+  "genre": "femme",
+  "style": "Voyage minimal",
+  "saison": "mi-saison",
+  "phrase": "T-shirt blanc à logo, pantalon à pinces, mocassins et écharpe grise.",
+  "imageSource": "https://fr.pinterest.com/pin/786792997446274220/",
+  "imageSourceImg": "https://i.pinimg.com/736x/e9/fb/b8/e9fbb80daf3ba192b2919ffbf745b68b.jpg",
+  "credit": "Pinterest",
+  "pieces": [
+   {
+    "role": "T-shirt",
+    "description": "T-shirt blanc à petit logo",
+    "piste": "Stüssy · Aimé Leon Dore",
+    "options": {
+     "eco": null,
+     "mid": "aime-leon-dore-shrunken-script-tee-bright-white",
+     "premium": null
+    }
+   },
+   {
+    "role": "Pantalon",
+    "description": "Pantalon large anthracite à pinces",
+    "piste": "Kith · A.P.C.",
+    "options": {
+     "eco": null,
+     "mid": "kith-kith-double-weave-tyler-pant-dark-heathe-dark-heather-gre",
+     "premium": "a-p-c-pantalon-barrel-ample-en-coton-gris"
+    }
+   },
+   {
+    "role": "Chaussures",
+    "description": "Mocassins en cuir noir",
+    "piste": "Noah · Lemaire",
+    "options": {
+     "eco": null,
+     "mid": "noah-pebble-leather-loafers-black",
+     "premium": "lemaire-loafer-leather-black"
+    }
+   },
+   {
+    "role": "Écharpe",
+    "description": "Écharpe en laine grise",
+    "piste": "JJJJound · Ami Paris",
+    "options": {
+     "eco": null,
+     "mid": "jjjjound-wool-scarf-grey-mix-grey-mix",
+     "premium": "ami-paris-echarpe-grise-en-alpaga-ami-de-coeur"
+    }
+   }
+  ],
+  "image": "/images/dressing/f-13-voyage-minimal.webp"
  }
 ]
