@@ -281,10 +281,10 @@ export function metaCatalogue(): Meta {
   return base({
     titre: `Catalogue — les pièces des marques de l'archive | ${NOM_SITE}`,
     description: ajuster(
-      "Bientôt sur Rework : les pièces des marques mode de l'archive, à filtrer par couleur, taille, catégorie et prix, ou à retrouver à partir d'une photo.",
+      "Les pièces des marques mode de l'archive au même endroit : plus de 23 000 vêtements, chaussures et accessoires à filtrer par couleur, taille, catégorie et prix.",
     ),
     chemin: "/catalogue",
-    resume: "Le catalogue des pièces des marques mode, en préparation.",
+    resume: "Le catalogue des pièces des marques mode, relevé chaque nuit.",
   });
 }
 
