@@ -21,9 +21,9 @@ export default function Catalogue() {
       <Nav />
       <main className="overflow-x-clip">
         <EnTetePage
-          pastille="En préparation"
+          pastille="Version provisoire"
           titre="Catalogue"
-          texte="Bientôt, les pièces des marques de l'archive au même endroit : par couleur, taille, prix ou à partir d'une photo. En attendant, le Dressing propose des tenues pièce par pièce."
+          texte="Les pièces des marques de l'archive au même endroit, par couleur, taille ou prix. Les prix sont relevés chaque nuit sur les sites des marques : chaque pièce renvoie à sa page d'origine."
         >
           <div className="mt-8 flex flex-wrap gap-3">
             <Bouton href={LIENS.dressing} type="encre">Voir le Dressing</Bouton>
@@ -32,12 +32,10 @@ export default function Catalogue() {
             </Bouton>
           </div>
         </EnTetePage>
-        {/* Aperçu provisoire des articles normalisés : en développement seulement, absent du build. */}
-        {import.meta.env.DEV && (
-          <Conteneur className="mt-12 md:mt-16">
-            <ApercuCatalogue />
-          </Conteneur>
-        )}
+        {/* Version provisoire : fichiers locaux en développement, API /api/articles (D1) en production. */}
+        <Conteneur className="mt-12 md:mt-16">
+          <ApercuCatalogue />
+        </Conteneur>
         <div className="h-16 md:h-24" />
       </main>
       <Footer />

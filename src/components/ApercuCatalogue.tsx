@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router";
 import { MARQUES } from "../data/brands";
+import type { ReponseArticles } from "../lib/catalogue/types";
 import { cn } from "../lib/cn";
 import { Bouton } from "./Bouton";
 import { Icone } from "./Icone";
@@ -177,6 +178,53 @@ function groupesTailles(presentes: string[]) {
   ].filter((g) => g.options.length);
 }
 
+/** En production : /api/articles (base D1), réponse ramenée au format de l'aperçu */
+async function chargerApi(
+  params: URLSearchParams,
+  page: number,
+  signal: AbortSignal,
+): Promise<Reponse> {
+  const q = new URLSearchParams();
+  for (const d of ["marque", "categorie", "couleur", "taille", "genre", "q"])
+    if (params.get(d)) q.set(d, params.get(d)!);
+  // Tranches de prix → bornes prixMin / prixMax couvrant toutes les tranches choisies
+  const tranches = (params.get("prix") ?? "").split(",").filter(Boolean);
+  if (tranches.length) {
+    const bornes = tranches.map((t) => {
+      const [min, max] = t.replace("+", "-").split("-");
+      return { min: Number(min) || 0, max: max ? Number(max) : Infinity };
+    });
+    const min = Math.min(...bornes.map((b) => b.min));
+    const max = Math.max(...bornes.map((b) => b.max));
+    if (min > 0) q.set("prixMin", String(min));
+    if (Number.isFinite(max)) q.set("prixMax", String(max));
+  }
+  const tri = params.get("tri");
+  if (tri === "prix-asc") q.set("tri", "prix");
+  else if (tri === "prix-desc") q.set("tri", "prix-desc");
+  q.set("page", String(page));
+  const r = await fetch(`/api/articles?${q}`, { signal });
+  if (!r.ok) throw r.status;
+  const d = (await r.json()) as ReponseArticles;
+  return {
+    total: d.total,
+    page: d.page,
+    parPage: d.parPage,
+    comptes: d.facettes,
+    articles: d.articles.map((a) => ({
+      id: a.id,
+      brandId: a.brandId,
+      nom: a.nom,
+      url: a.url,
+      categorie: a.categorie,
+      genre: a.genre,
+      prixEUR: a.prixEUR,
+      famille: a.couleurs[0] ?? null,
+      image: a.image,
+    })),
+  };
+}
+
 function libelle(dim: Dimension, v: string) {
   if (dim === "marque") return NOMS.get(v) ?? `#${v}`;
   const liste =
@@ -241,10 +289,20 @@ export function ApercuCatalogue() {
     const q = new URLSearchParams(params);
     q.set("page", String(page));
     setChargement(true);
-    fetch(`/__apercu-catalogue.json?${q}`, { signal: ctrl.signal })
-      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    const requete = import.meta.env.DEV
+      ? fetch(`/__apercu-catalogue.json?${q}`, { signal: ctrl.signal }).then(
+          (r) =>
+            r.ok ? (r.json() as Promise<Reponse>) : Promise.reject(r.status),
+        )
+      : chargerApi(params, page, ctrl.signal);
+    requete
       .then((d: Reponse) => {
-        setDonnees(d);
+        // L'API renvoie une page à la fois : « Voir plus » ajoute la suite aux articles déjà affichés
+        setDonnees((avant) =>
+          !import.meta.env.DEV && page > 1 && avant
+            ? { ...d, articles: [...avant.articles, ...d.articles] }
+            : d,
+        );
         setErreur(false);
         setChargement(false);
       })
@@ -327,7 +385,9 @@ export function ApercuCatalogue() {
   if (erreur && !donnees)
     return (
       <p className="t-cote-s text-graphite">
-        Aperçu indisponible (serveur de développement requis).
+        {import.meta.env.DEV
+          ? "Aperçu indisponible (serveur de développement requis)."
+          : "Le catalogue est momentanément indisponible. Réessaie dans quelques minutes."}
       </p>
     );
 
@@ -336,7 +396,9 @@ export function ApercuCatalogue() {
   return (
     <section aria-labelledby="apercu-titre">
       <p id="apercu-titre" className="t-cote-s mb-4 text-graphite">
-        Aperçu provisoire · données locales de la phase 2
+        {import.meta.env.DEV
+          ? "Aperçu provisoire · données locales de la phase 2"
+          : "Version provisoire · prix relevés chez les marques, cliquer ouvre la pièce sur leur site"}
       </p>
 
       {/* Barre d'outils : recherche, filtres, tri */}

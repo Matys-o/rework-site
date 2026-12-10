@@ -33,8 +33,9 @@ const args = Object.fromEntries(
 const distant = !!args.remote;
 const filtre = args.marque ? new Set(String(args.marque).split(",").map(Number)) : null;
 
-if (distant && !(process.env.CATALOGUE_D1_ID && process.env.CLOUDFLARE_API_TOKEN && process.env.CLOUDFLARE_ACCOUNT_ID)) {
-  console.error("--remote demande CATALOGUE_D1_ID, CLOUDFLARE_API_TOKEN et CLOUDFLARE_ACCOUNT_ID dans l'environnement.");
+// En CI : jeton API dans l'environnement. En local : la connexion « wrangler login » suffit.
+if (distant && !process.env.CATALOGUE_D1_ID) {
+  console.error("--remote demande CATALOGUE_D1_ID dans l'environnement (et CLOUDFLARE_API_TOKEN en CI, sinon wrangler login).");
   process.exit(1);
 }
 
