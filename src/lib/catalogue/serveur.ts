@@ -5,6 +5,7 @@ import { MARQUES } from "../../data/brands";
 import { lienMarque } from "../liens";
 import {
   DIMENSIONS_CATALOGUE,
+  DIMENSIONS_VISUEL,
   TRIS_CATALOGUE,
   type ArticleFiche,
   type ArticleListe,
@@ -436,4 +437,58 @@ export async function articlesParProximite(
     }),
     releveLe,
   };
+}
+
+/**
+ * Requête légère pour REW (outil chercher_articles) : quelques articles en ligne qui respectent les filtres,
+ * sans les comptes par filtre. Ordre : le mot cherché dans le nom d'abord, puis marques alternées.
+ */
+export async function articlesPourRew(
+  db: D1Base,
+  f: Filtres,
+  limite = 8,
+): Promise<ArticleListe[]> {
+  const { where, valeurs } = conditions(f);
+  const o = ordre({ ...f, tri: "pertinence" });
+  const r = await db
+    .prepare(
+      `SELECT ${COLONNES_LISTE} FROM articles a WHERE ${where} ORDER BY ${o.sql} LIMIT ?`,
+    )
+    .bind(...valeurs, ...o.valeurs, limite)
+    .all<LigneArticle>();
+  return (r.results ?? []).map(versListe);
+}
+
+/** Vecteur de photo reçu du navigateur : exactement DIMENSIONS_VISUEL nombres finis dans [-1, 1], sinon null */
+export function vecteurPropre(v: unknown): number[] | null {
+  return Array.isArray(v) &&
+    v.length === DIMENSIONS_VISUEL &&
+    v.every((x) => typeof x === "number" && Number.isFinite(x) && Math.abs(x) <= 1)
+    ? (v as number[])
+    : null;
+}
+
+/** Index Vectorize de la recherche visuelle (type minimal, sans @cloudflare/workers-types) */
+export type IndexVisuel = {
+  query: (
+    vecteur: number[],
+    options: { topK: number; returnMetadata: "all" | "none" | "indexed" },
+  ) => Promise<{
+    matches: { id: string; score: number; metadata?: Record<string, unknown> }[];
+  }>;
+};
+
+/** Les 50 articles les plus proches d'un vecteur (Vectorize), filtrés et vérifiés par D1, dans l'ordre de proximité */
+export async function chercherParPhoto(
+  db: D1Base,
+  index: IndexVisuel,
+  vecteur: number[],
+  f: Filtres,
+): Promise<ReponseVisuel> {
+  // 50 = maximum de Vectorize quand on demande les métadonnées (l'id complet de l'article y est rangé)
+  const { matches } = await index.query(vecteur, { topK: 50, returnMetadata: "all" });
+  const proches = matches.flatMap((m) =>
+    typeof m.metadata?.a === "string" ? [{ id: m.metadata.a, score: m.score }] : [],
+  );
+  return articlesParProximite(db, proches, f);
 }

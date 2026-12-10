@@ -33,3 +33,6 @@ export const LIENS = {
 
 export const lienMarque = (slug: string) => `/marque/${slug}`;
 export const lienDomaine = (id: DomaineId) => `/index?domaine=${id}`;
+/** Fiche d'une pièce du catalogue (panneau ouvert par ?article= sur /catalogue) */
+export const lienArticle = (id: string) =>
+  `/catalogue?article=${encodeURIComponent(id)}`;

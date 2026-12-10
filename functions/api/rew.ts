@@ -15,8 +15,21 @@ import {
   repondre,
 } from "../../src/lib/rew/serveur";
 import type { ErreurRew } from "../../src/lib/rew/types";
+import type { ChercherArticles } from "../../src/lib/rew/articles";
+import {
+  articlesPourRew,
+  chercherParPhoto,
+  vecteurPropre,
+  type D1Base,
+  type Filtres,
+  type IndexVisuel,
+} from "../../src/lib/catalogue/serveur";
 
-type Env = { ANTHROPIC_API_KEY?: string };
+type Env = {
+  ANTHROPIC_API_KEY?: string;
+  CATALOGUE?: D1Base;
+  VISUEL?: IndexVisuel;
+};
 type Contexte = { request: Request; env: Env };
 
 const LIMITE_HEURE = 20;
@@ -72,7 +85,12 @@ export const onRequestPost = async ({ request, env }: Contexte) => {
   )
     return erreur(403, "invalide");
 
-  let corps: { messages?: unknown; profil?: unknown; image?: unknown };
+  let corps: {
+    messages?: unknown;
+    profil?: unknown;
+    image?: unknown;
+    vecteur?: unknown;
+  };
   try {
     corps = await request.json();
   } catch {
@@ -99,6 +117,38 @@ export const onRequestPost = async ({ request, env }: Contexte) => {
   );
   if (depasse(cle)) return erreur(429, "limite");
 
+  // Outil chercher_articles : catalogue D1, et Vectorize quand la photo arrive avec son vecteur (calculé par le navigateur)
+  const vecteur = image ? vecteurPropre(corps.vecteur) : null;
+  const db = env.CATALOGUE;
+  const chercherArticles: ChercherArticles | undefined = db
+    ? async (d) => {
+        const f: Filtres = {
+          mots: [],
+          categorie: d.categories,
+          genre: d.genre,
+          couleur: [],
+          taille: [],
+          matiere: [],
+          marque: [],
+          prixMin: d.prixMin,
+          prixMax: d.prixMax,
+          dispo: true,
+          tri: "pertinence",
+          page: 1,
+        };
+        if (d.photo && vecteur && env.VISUEL) {
+          // Par photo : la proximité visuelle remplace la couleur (déjà portée par l'image)
+          const r = await chercherParPhoto(db, env.VISUEL, vecteur, f);
+          if (r.articles.length)
+            return { articles: r.articles.slice(0, 12), parPhoto: true };
+        }
+        return {
+          articles: await articlesPourRew(db, { ...f, couleur: d.couleurs }, 12),
+          parPhoto: false,
+        };
+      }
+    : undefined;
+
   // Délais et nouvelle tentative gérés appel par appel dans repondre() : le SDK ne retente pas tout seul
   // (avant : timeout 25 s × 2 essais en silence, sans distinction des erreurs)
   const client = new Anthropic({
@@ -113,9 +163,10 @@ export const onRequestPost = async ({ request, env }: Contexte) => {
       profilPropre(corps.profil),
       debut + BUDGET_MS,
       image ?? undefined,
+      chercherArticles,
     );
     console.log(
-      `rew ok : ${Date.now() - debut} ms, message de ${messages[messages.length - 1].content.length} caractères${image ? `, photo de ${Math.round((image.data.length * 3) / 4 / 1024)} Ko` : ""}`,
+      `rew ok : ${Date.now() - debut} ms, message de ${messages[messages.length - 1].content.length} caractères${image ? `, photo de ${Math.round((image.data.length * 3) / 4 / 1024)} Ko${vecteur ? " + vecteur" : ""}` : ""}${reponse.articles?.length ? `, ${reponse.articles.length} article(s)` : ""}`,
     );
     return json(200, reponse);
   } catch (e) {

@@ -103,6 +103,26 @@ export type ProduitRew = {
   raison: string;
 };
 
+/** Une pièce en vente chez une marque de l'archive (catalogue D1, prix relevé), trouvée par l'outil chercher_articles */
+export type ArticleRew = {
+  id: string;
+  marque: string;
+  ficheMarque: string;
+  nom: string;
+  categorie: string;
+  couleurs: string[];
+  /** Prix relevé en euros (null si la marque ne vend pas en euros) */
+  prixEUR: number | null;
+  releveLe: string | null;
+  miniature: string | null;
+  image: string | null;
+  /** Fiche de la pièce dans le catalogue rework° */
+  fiche: string;
+  /** Trouvée par proximité visuelle avec la photo jointe */
+  procheDeLaPhoto?: boolean;
+  raison: string;
+};
+
 export type ReponseRew = {
   message: string;
   sections: { univers: UniversRew; cartes: CarteRew[] }[];
@@ -113,6 +133,7 @@ export type ReponseRew = {
   contraintes?: ContraintesRew;
   tenues?: TenueRew[];
   produits?: ProduitRew[];
+  articles?: ArticleRew[];
 };
 
 export type ErreurRew = {

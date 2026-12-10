@@ -19,6 +19,7 @@ import { lenis } from "../../lib/mouvement";
 import { Icone } from "../Icone";
 import { CarteRew, Orbe } from "./CarteRew";
 import { CartePiece } from "../Dressing/CartePiece";
+import { CarteArticleRew } from "./CarteArticleRew";
 import { PRODUIT_PAR_ID } from "../../data/dressing";
 
 export const ACCUEIL_REW =
@@ -158,12 +159,34 @@ function TourRew({ tour, dernier }: { tour: Tour; dernier: boolean }) {
           ))}
         </section>
       )}
+      {!!r.articles?.length && (
+        <section className="flex flex-col gap-2.5">
+          <h3 className="t-cote-s text-signal">
+            {String(
+              r.sections.length +
+                (r.tenues?.length ? 1 : 0) +
+                (r.produits?.length ? 1 : 0) +
+                1,
+            ).padStart(2, "0")}{" "}
+            — En vente chez les marques
+          </h3>
+          {r.articles.map((a) => (
+            <CarteArticleRew
+              key={a.id}
+              article={a}
+              className="rew-apparition"
+              style={{ animationDelay: `${carte++ * 80}ms` } as CSSProperties}
+            />
+          ))}
+        </section>
+      )}
       {(r.conclusion || r.question) && (
         <Bulle>{[r.conclusion, r.question].filter(Boolean).join(" ")}</Bulle>
       )}
       {(r.sections.length > 0 ||
         !!r.tenues?.length ||
-        !!r.produits?.length) && <Affiner />}
+        !!r.produits?.length ||
+        !!r.articles?.length) && <Affiner />}
     </div>
   );
 }

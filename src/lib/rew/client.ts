@@ -1,6 +1,7 @@
 // REW côté navigateur : un seul point d'entrée (rew.ouvrir) pour le menu, le bandeau, la box de l'accueil et /rew.
 // La conversation et le profil vivent dans sessionStorage : rien n'est stocké côté serveur.
 import { useSyncExternalStore } from "react";
+import { vecteurPhoto } from "../catalogue/visuel";
 import {
   ERREURS_TEMPORAIRES,
   LONGUEUR_MAX,
@@ -48,6 +49,13 @@ export type PhotoRew = { type: "image/jpeg"; data: string; apercu: string };
 export const DEMANDE_PHOTO = "Trouve-moi des pièces proches de cette photo.";
 
 const COTE_MAX = 1024;
+/** Temps laissé au calcul du vecteur de la photo à l'envoi : au-delà, REW part sans (recherche par description seule) */
+const ATTENTE_VECTEUR_MS = 8_000;
+
+// Vecteur visuel de la photo jointe (MobileCLIP dans le navigateur), commencé dès que la photo est choisie.
+// Il permet à REW de chercher les pièces visuellement proches dans le catalogue ; la photo elle-même suit le circuit habituel.
+let vecteurEnCours: Promise<number[] | null> | null = null;
+
 const POIDS_MAX = 15 * 1024 * 1024;
 
 /** Redessine l'image sur un canvas : la réduit et efface au passage toutes ses métadonnées (EXIF, position GPS) */
@@ -120,7 +128,16 @@ function resume(r: ReponseRew) {
   const choix = r.sections
     .flatMap((s) => s.cartes.map((c) => `${c.nom} (${s.univers})`))
     .join(", ");
-  return [r.message, choix && `Sélection : ${choix}.`, r.conclusion, r.question]
+  const articles = (r.articles ?? [])
+    .map((a) => `${a.marque} — ${a.nom}`)
+    .join(", ");
+  return [
+    r.message,
+    choix && `Sélection : ${choix}.`,
+    articles && `Pièces en vente : ${articles}.`,
+    r.conclusion,
+    r.question,
+  ]
     .filter(Boolean)
     .join(" ");
 }
@@ -275,12 +292,14 @@ export const rew = {
       maj({
         photo: { type: "image/jpeg", data: grande.split(",")[1], apercu },
       });
+      vecteurEnCours = vecteurPhoto(fichier).catch(() => null);
       return null;
     } catch {
       return "Impossible de lire cette photo dans ce navigateur. Essaie en JPEG ou PNG.";
     }
   },
   retirerPhoto() {
+    vecteurEnCours = null;
     maj({ photo: null });
   },
   async envoyer(texteBrut: string) {
@@ -291,6 +310,8 @@ export const rew = {
     );
     if (!texte || etat.enCours) return;
     const numero = ++demandeCourante;
+    const calcul = photo ? vecteurEnCours : null;
+    vecteurEnCours = null;
     const tours = [
       ...etat.tours.filter((t) => t.role !== "erreur"),
       {
@@ -321,11 +342,18 @@ export const rew = {
       )
       .filter((m): m is MessageRew => !!m)
       .slice(-6);
+    const vecteur = calcul
+      ? await Promise.race([
+          calcul,
+          new Promise<null>((ok) => setTimeout(() => ok(null), ATTENTE_VECTEUR_MS)),
+        ])
+      : null;
     // La photo part avec CE message seulement : ni gardée dans la session, ni renvoyée aux tours suivants
     const corps = JSON.stringify({
       messages,
       profil: etat.profil,
       ...(photo ? { image: { type: photo.type, data: photo.data } } : {}),
+      ...(vecteur ? { vecteur } : {}),
     });
 
     controleur = new AbortController();
