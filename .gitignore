@@ -27,3 +27,5 @@ data/catalogue/externe/
 data/catalogue/articles/
 data/catalogue/couleurs-images.json
 data/catalogue/rapport-normalisation.json
+# Recherche visuelle — mémo des vecteurs et fichier d'envoi (régénérés, gardés dans le cache GitHub Actions)
+data/catalogue/vecteurs/

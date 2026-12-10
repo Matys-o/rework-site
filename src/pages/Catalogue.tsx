@@ -23,7 +23,18 @@ import {
   groupesTailles,
   libelleCategorie,
 } from "../lib/catalogue/options";
-import type { ArticleListe, ReponseArticles } from "../lib/catalogue/types";
+import type {
+  ArticleListe,
+  ReponseArticles,
+  ReponseVisuel,
+} from "../lib/catalogue/types";
+import {
+  apercuPhoto,
+  chercherParVecteur,
+  prechargerVisuel,
+  RECHERCHE_PHOTO_ACTIVE,
+  vecteurPhoto,
+} from "../lib/catalogue/visuel";
 import { cn } from "../lib/cn";
 import { metaCatalogue } from "../lib/meta";
 import { defilerVers } from "../lib/mouvement";
@@ -101,6 +112,16 @@ export default function Catalogue() {
   const [chargement, setChargement] = useState(true);
   const [erreur, setErreur] = useState(false);
   const [filtresOuverts, setFiltresOuverts] = useState(false);
+  // Recherche par photo : vecteur calculé sur l'appareil, la photo elle-même n'est jamais envoyée
+  const [photo, setPhoto] = useState<{
+    apercu: string;
+    vecteur: number[];
+  } | null>(null);
+  const [etatPhoto, setEtatPhoto] = useState<"repos" | "analyse" | "erreur">(
+    "repos",
+  );
+  const [visuel, setVisuel] = useState<ReponseVisuel | null>(null);
+  const champPhotoRef = useRef<HTMLInputElement>(null);
   const rechercheRef = useRef<HTMLDivElement>(null);
   const resultatsRef = useRef<HTMLElement>(null);
 
@@ -182,6 +203,64 @@ export default function Catalogue() {
       });
     return () => ctrl.abort();
   }, [cle, page, essai]);
+
+  const choisirPhoto = async (fichier: Blob | null | undefined) => {
+    if (!RECHERCHE_PHOTO_ACTIVE || !fichier || !fichier.type.startsWith("image/"))
+      return;
+    setEtatPhoto("analyse");
+    setVisuel(null);
+    try {
+      const [apercu, vecteur] = await Promise.all([
+        apercuPhoto(fichier),
+        vecteurPhoto(fichier),
+      ]);
+      setPhoto({ apercu, vecteur });
+      setEtatPhoto("repos");
+      requestAnimationFrame(() => defilerVers(resultatsRef.current, -110));
+    } catch {
+      setPhoto(null);
+      setEtatPhoto("erreur");
+    }
+  };
+  const retirerPhoto = () => {
+    setPhoto(null);
+    setVisuel(null);
+    setEtatPhoto("repos");
+  };
+
+  // Coller une image (Ctrl+V) n'importe où sur la page lance la recherche par photo
+  useEffect(() => {
+    const coller = (e: ClipboardEvent) => {
+      const image = [...(e.clipboardData?.files ?? [])].find((x) =>
+        x.type.startsWith("image/"),
+      );
+      if (image) {
+        e.preventDefault();
+        void choisirPhoto(image);
+      }
+    };
+    window.addEventListener("paste", coller);
+    return () => window.removeEventListener("paste", coller);
+  }, []);
+
+  // Résultats visuels : relancés quand la photo ou les filtres changent
+  useEffect(() => {
+    if (!photo) return;
+    const ctrl = new AbortController();
+    const f: Record<string, string> = {};
+    for (const k of CLES)
+      if (k !== "prix" && selection[k].length) f[k] = selection[k].join(",");
+    const { prixMin, prixMax } = bornesPrix(selection.prix);
+    if (prixMin) f.prixMin = String(prixMin);
+    if (prixMax) f.prixMax = String(prixMax);
+    setVisuel(null);
+    chercherParVecteur(photo.vecteur, f, ctrl.signal)
+      .then(setVisuel)
+      .catch((e) => {
+        if (e?.name !== "AbortError") setEtatPhoto("erreur");
+      });
+    return () => ctrl.abort();
+  }, [photo, cle]);
 
   const basculer = (k: Cle, v: string) => {
     const actuel = selection[k];
@@ -296,7 +375,20 @@ export default function Catalogue() {
             ?.focus({ preventScroll: true });
         }}
       />
-      <main className="overflow-x-clip">
+      <main
+        className="overflow-x-clip"
+        // Déposer une image sur la page lance aussi la recherche par photo
+        onDragOver={(e) => {
+          if ([...e.dataTransfer.types].includes("Files")) e.preventDefault();
+        }}
+        onDrop={(e) => {
+          const image = e.dataTransfer.files?.[0];
+          if (image?.type.startsWith("image/")) {
+            e.preventDefault();
+            void choisirPhoto(image);
+          }
+        }}
+      >
         <EnTetePage
           pastille={
             donnees?.releveLe
@@ -328,6 +420,38 @@ export default function Catalogue() {
               />
             </div>
             <div className="flex items-center justify-between gap-6 lg:justify-end lg:gap-[59px]">
+              <div className="flex items-center gap-2 md:gap-3">
+              {RECHERCHE_PHOTO_ACTIVE && (<>
+              <button
+                type="button"
+                onClick={() => champPhotoRef.current?.click()}
+                onPointerEnter={prechargerVisuel}
+                onFocus={prechargerVisuel}
+                aria-busy={etatPhoto === "analyse"}
+                className={cn(
+                  "inline-flex min-h-[54px] shrink-0 cursor-pointer items-center gap-2.5 rounded-pill py-[11px] pr-[18px] pl-4 transition-colors duration-240 ease-rw md:min-h-[62px]",
+                  photo
+                    ? "bg-encre text-papier"
+                    : "verre-pill text-encre hover:bg-blanc",
+                )}
+              >
+                <Icone nom="photo" taille={20} />
+                <span className="t-cote-m">
+                  {etatPhoto === "analyse" ? "Analyse…" : "Photo"}
+                </span>
+              </button>
+              <input
+                ref={champPhotoRef}
+                type="file"
+                accept="image/*"
+                className="hidden"
+                aria-label="Chercher avec une photo"
+                onChange={(e) => {
+                  void choisirPhoto(e.target.files?.[0]);
+                  e.target.value = "";
+                }}
+              />
+              </>)}
               <button
                 type="button"
                 onClick={() => setFiltresOuverts(true)}
@@ -345,6 +469,7 @@ export default function Catalogue() {
                   <span className="t-cote-s text-signal">{nbFiltres}</span>
                 )}
               </button>
+              </div>
               <button
                 type="button"
                 onClick={() => {
@@ -497,7 +622,65 @@ export default function Catalogue() {
           className="pt-6 md:pt-10"
         >
           <Conteneur>
-            {erreur && articles.length === 0 ? (
+            {(photo || etatPhoto !== "repos") && (
+              <div className="mb-6 flex flex-wrap items-center gap-4 rounded-[22px] bg-blanc p-3 pr-5 shadow-repos md:mb-8">
+                {photo && (
+                  <img
+                    src={photo.apercu}
+                    alt="Ta photo"
+                    className="size-16 rounded-[14px] object-cover"
+                  />
+                )}
+                <div className="min-w-0 flex-1" role="status">
+                  <p className="t-cote-m">
+                    {etatPhoto === "analyse"
+                      ? "Analyse de la photo…"
+                      : etatPhoto === "erreur"
+                        ? "La photo n'a pas pu être analysée"
+                        : "Pièces proches de ta photo"}
+                  </p>
+                  <p className="mt-1 text-[13px] leading-[1.4] text-graphite">
+                    {etatPhoto === "analyse"
+                      ? "Sur ton appareil : la photo n'est envoyée nulle part. Le premier essai charge le modèle, quelques secondes."
+                      : etatPhoto === "erreur"
+                        ? "Essaie une autre image (JPEG, PNG ou WebP), ou réessaie dans un instant."
+                        : `${visuel ? visuel.articles.length : "…"} pièces, de la plus proche à la moins proche. Les filtres s'appliquent aussi ; la photo n'a pas quitté ton appareil.`}
+                  </p>
+                </div>
+                {(photo || etatPhoto === "erreur") && (
+                  <button
+                    type="button"
+                    onClick={retirerPhoto}
+                    className="t-cote-s inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-pill border border-encre px-3.5 transition-colors duration-240 ease-rw hover:bg-encre hover:text-papier"
+                  >
+                    Retirer la photo
+                    <Icone nom="fermer" taille={14} />
+                  </button>
+                )}
+              </div>
+            )}
+            {photo ? (
+              visuel && visuel.articles.length === 0 ? (
+                <p className="t-serif-m py-16">
+                  Aucune pièce proche avec ces filtres.
+                </p>
+              ) : (
+                <ul className="grid grid-cols-2 gap-x-3 gap-y-4 transition-opacity duration-240 sm:grid-cols-3 md:gap-x-5 md:gap-y-7 xl:grid-cols-4">
+                  {!visuel
+                    ? Array.from({ length: 8 }, (_, i) => (
+                        <li
+                          key={i}
+                          className="aspect-[3/4.6] animate-pulse rounded-[22px] bg-blanc/70"
+                        />
+                      ))
+                    : visuel.articles.map((a) => (
+                        <li key={a.id}>
+                          <CarteArticle article={a} onOuvrir={ouvrir} />
+                        </li>
+                      ))}
+                </ul>
+              )
+            ) : erreur && articles.length === 0 ? (
               <div className="flex flex-col items-start gap-6 py-16 md:py-24">
                 <p className="t-serif-m md:t-serif-l">
                   Le catalogue est momentanément indisponible.
@@ -547,7 +730,7 @@ export default function Catalogue() {
               </ul>
             )}
 
-            {articles.length > 0 && (
+            {!photo && articles.length > 0 && (
               <div className="mt-16 flex flex-col items-center gap-[27px] md:mt-[100px]">
                 {reste > 0 && (
                   <Bouton

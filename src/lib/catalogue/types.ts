@@ -71,3 +71,12 @@ export const TRIS_CATALOGUE = [
   "nouveau",
 ] as const;
 export type TriCatalogue = (typeof TRIS_CATALOGUE)[number];
+
+/** Recherche visuelle : vecteur MobileCLIP de la photo du visiteur, projeté dans l'espace de l'index */
+export const DIMENSIONS_VISUEL = 192;
+
+export type ReponseVisuel = {
+  /** Du plus proche au moins proche ; score = similarité cosinus (1 = identique) */
+  articles: (ArticleListe & { score: number })[];
+  releveLe: string | null;
+};
