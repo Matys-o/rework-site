@@ -6,7 +6,7 @@
 # `retire = 1` dans D1 (jamais effacé). Aucun scraping au moment où un visiteur consulte le site.
 #
 # Réglages requis (Settings → Secrets and variables → Actions) :
-#   - secret CLOUDFLARE_API_TOKEN : le jeton du déploiement, avec en plus la permission « D1 : Edit » ;
+#   - secret CLOUDFLARE_API_TOKEN : le jeton du déploiement, avec en plus les permissions « D1 : Edit » et « Vectorize : Edit » ;
 #   - variable CATALOGUE_D1_ID : identifiant de la base D1 « rework-catalogue » (wrangler d1 create rework-catalogue).
 name: Catalogue — relevé de nuit
 
@@ -56,6 +56,7 @@ jobs:
           path: |
             data/catalogue/brut
             data/catalogue/couleurs-images.json
+            data/catalogue/vecteurs/mobileclip-s0-512.ndjson
           key: catalogue-${{ github.run_id }}
           restore-keys: catalogue-
 
@@ -65,6 +66,10 @@ jobs:
       - name: Normalisation
         run: node scripts/catalogue/normaliser.mjs --images=1500 $MARQUE
 
+      # Recherche visuelle : vecteurs MobileCLIP des nouvelles photos (1 requête/s par domaine, reprise la nuit suivante)
+      - name: Vecteurs des photos
+        run: node scripts/catalogue/vecteurs.mjs --max=4000
+
       # Sauvegardé même si l'import échoue : le relevé de la nuit n'est pas perdu
       - name: Sauvegarder l'état du catalogue
         if: always()
@@ -73,6 +78,7 @@ jobs:
           path: |
             data/catalogue/brut
             data/catalogue/couleurs-images.json
+            data/catalogue/vecteurs/mobileclip-s0-512.ndjson
           key: catalogue-${{ github.run_id }}
 
       - name: Import dans D1
@@ -82,6 +88,13 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: 6df853fdd35a832bbbbd4d99464a6f14
           CATALOGUE_D1_ID: ${{ vars.CATALOGUE_D1_ID }}
         run: node scripts/catalogue/import-d1.mjs --remote $MARQUE
+
+      - name: Envoi des vecteurs dans Vectorize
+        if: vars.CATALOGUE_D1_ID != '' && (github.event_name == 'schedule' || inputs.import)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 6df853fdd35a832bbbbd4d99464a6f14
+        run: node scripts/catalogue/vecteurs.mjs --envoyer
 
       - name: Résumé
         if: always()

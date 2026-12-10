@@ -12,6 +12,7 @@ import {
   type Facettes,
   type ReponseArticles,
   type ReponseFacettes,
+  type ReponseVisuel,
   type TriCatalogue,
 } from "./types";
 
@@ -405,5 +406,34 @@ export async function ficheArticle(
     matieres: (matieres.results as { matiere: string }[]).map((m) => m.matiere),
     retire: l.retire === 1,
     ajouteLe: l.ajoute_le,
+  };
+}
+
+/**
+ * Recherche visuelle : articles des ids renvoyés par Vectorize (du plus proche au moins proche), restreints aux
+ * articles encore en ligne et aux filtres demandés (catégorie, genre, prix…). L'ordre de Vectorize est conservé.
+ */
+export async function articlesParProximite(
+  db: D1Base,
+  proches: { id: string; score: number }[],
+  f: Filtres,
+): Promise<ReponseVisuel> {
+  const ids = [...new Set(proches.map((p) => p.id))].slice(0, VALEURS_MAX * 5);
+  const releveLe = await dernierReleve(db);
+  if (!ids.length) return { articles: [], releveLe };
+  const { where, valeurs } = conditions(f);
+  const [r] = await db.batch<LigneArticle>([
+    db
+      .prepare(`SELECT ${COLONNES_LISTE} FROM articles a WHERE ${where} AND a.id IN (${marques(ids.length)})`)
+      .bind(...valeurs, ...ids),
+  ]);
+  const parId = new Map((r.results ?? []).map((l) => [l.id, versListe(l)]));
+  const score = new Map(proches.map((p) => [p.id, p.score]));
+  return {
+    articles: ids.flatMap((id) => {
+      const a = parId.get(id);
+      return a ? [{ ...a, score: Math.round((score.get(id) ?? 0) * 1000) / 1000 }] : [];
+    }),
+    releveLe,
   };
 }

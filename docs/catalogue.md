@@ -93,9 +93,25 @@ Toutes les valeurs réellement présentes (couleurs, tailles, catégories, mati�
 
 Fiche complète : photos (URL d'origine), description, couleurs, tailles disponibles ou non, matières, `releveLe`, `retire`.
 
+## Recherche par photo (phase 5)
+
+Sur `/catalogue`, bouton **Photo** (ou coller / déposer une image sur la page) : les pièces visuellement proches, filtres compris.
+
+- **La photo ne quitte jamais l'appareil.** Le navigateur l'analyse avec MobileCLIP S0 (transformers.js, modèle compressé de 11,8 Mo servi par le site depuis `public/catalogue/modele/`, chargé au premier usage), réduit le résultat à 192 nombres et n'envoie que ces nombres à `POST /api/articles/visuel`. Rien n'est journalisé.
+- **Index** : Cloudflare Vectorize `rework-catalogue-visuel` (192 dimensions, cosinus), binding **`VISUEL`** du projet Pages. Un vecteur par article (première photo) ; l'id complet de l'article est dans les métadonnées. 50 résultats au plus, puis D1 écarte les articles retirés et applique les filtres.
+- **Pourquoi 192 dimensions** : MobileCLIP donne 512 nombres ; 24 000 × 512 = 12,3 millions de dimensions, plus que les 5 millions du plan gratuit de Vectorize. Une ACP calculée sur le catalogue (`public/catalogue/projection-clip.bin`) ramène à 192 (4,6 millions). Cette projection est **figée** : la recalculer (`--projection`) oblige à renvoyer tous les vecteurs et à redéployer le site en même temps.
+- **Calcul** : `scripts/catalogue/vecteurs.mjs`. Images téléchargées comme le reste du relevé (1 requête/s par domaine, robots.txt, User-Agent reworkbot, version ~400 px quand le CDN le permet), gardées dans le cache local ; mémo des vecteurs par URL d'image dans `data/catalogue/vecteurs/` (cache GitHub Actions). Premier passage : environ 6 h, limité par le CDN Shopify ; ensuite seules les nouvelles photos sont traitées, 4 000 par nuit au plus.
+- Le moteur d'exécution ONNX (WebAssembly, ~28 Mo, trop gros pour Pages) est chargé depuis le CDN jsDelivr par transformers.js ; aucune donnée du visiteur n'y transite.
+
+```bash
+node scripts/catalogue/vecteurs.mjs              # vecteurs manquants (reprise automatique)
+node scripts/catalogue/vecteurs.mjs --projection # une fois : ACP 512 → 192, figée dans public/
+node scripts/catalogue/vecteurs.mjs --envoyer    # NDJSON + wrangler vectorize upsert
+```
+
 ## Mise à jour de nuit
 
-`.github/workflows/catalogue-daily.yml`, chaque nuit à 03:30 UTC : extraction → normalisation → import D1. Les relevés bruts et les couleurs déduites des images sont gardés d'une nuit à l'autre dans le cache GitHub Actions ; les sites à plusieurs milliers de pages (Loewe, Barbour, Nike ACG…) sont complétés au fil des nuits. Lancement manuel possible pour une ou plusieurs marques.
+`.github/workflows/catalogue-daily.yml`, chaque nuit à 03:30 UTC : extraction → normalisation → vecteurs des nouvelles photos → import D1 → envoi Vectorize. Le jeton `CLOUDFLARE_API_TOKEN` doit avoir les permissions « D1 : Edit » et « Vectorize : Edit ». Les relevés bruts et les couleurs déduites des images sont gardés d'une nuit à l'autre dans le cache GitHub Actions ; les sites à plusieurs milliers de pages (Loewe, Barbour, Nike ACG…) sont complétés au fil des nuits. Lancement manuel possible pour une ou plusieurs marques.
 
 ## Couverture et limites connues (9 décembre 2026)
 
