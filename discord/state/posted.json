@@ -1,6 +1,6 @@
 {
   "marque": {
-    "total": 36,
+    "total": 37,
     "cycle": 1,
     "publiees": [
       {
@@ -254,6 +254,13 @@
         "nom": "Teenage Engineering",
         "date": "2026-12-09",
         "message": "1580341733357654207"
+      },
+      {
+        "id": 403,
+        "slug": "braun",
+        "nom": "Braun",
+        "date": "2026-12-12",
+        "message": "1581443177087504486"
       }
     ],
     "ignorees": [
@@ -279,7 +286,7 @@
     "cycleDebut": "2026-11-02"
   },
   "film": {
-    "total": 36,
+    "total": 37,
     "cycle": 1,
     "publiees": [
       {
@@ -533,6 +540,13 @@
         "nom": "Incendies",
         "date": "2026-12-09",
         "message": "1580341749094813827"
+      },
+      {
+        "id": 297,
+        "slug": "la-liste-de-schindler",
+        "nom": "La Liste de Schindler",
+        "date": "2026-12-12",
+        "message": "1581443197769359385"
       }
     ],
     "ignorees": [],
