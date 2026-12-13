@@ -1,6 +1,6 @@
 {
   "marque": {
-    "total": 37,
+    "total": 38,
     "cycle": 1,
     "publiees": [
       {
@@ -261,6 +261,13 @@
         "nom": "Braun",
         "date": "2026-12-12",
         "message": "1581443177087504486"
+      },
+      {
+        "id": 402,
+        "slug": "ethnicraft",
+        "nom": "Ethnicraft",
+        "date": "2026-12-13",
+        "message": "1581799286591721665"
       }
     ],
     "ignorees": [
@@ -286,7 +293,7 @@
     "cycleDebut": "2026-11-02"
   },
   "film": {
-    "total": 37,
+    "total": 38,
     "cycle": 1,
     "publiees": [
       {
@@ -547,6 +554,13 @@
         "nom": "La Liste de Schindler",
         "date": "2026-12-12",
         "message": "1581443197769359385"
+      },
+      {
+        "id": 291,
+        "slug": "les-sept-samourais",
+        "nom": "Les Sept Samouraïs",
+        "date": "2026-12-13",
+        "message": "1581799303087788153"
       }
     ],
     "ignorees": [],
