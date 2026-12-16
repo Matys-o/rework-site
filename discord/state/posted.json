@@ -1,6 +1,6 @@
 {
   "marque": {
-    "total": 38,
+    "total": 39,
     "cycle": 1,
     "publiees": [
       {
@@ -268,6 +268,13 @@
         "nom": "Ethnicraft",
         "date": "2026-12-13",
         "message": "1581799286591721665"
+      },
+      {
+        "id": 401,
+        "slug": "astep",
+        "nom": "Astep",
+        "date": "2026-12-16",
+        "message": "1582814757457494038"
       }
     ],
     "ignorees": [
@@ -293,7 +300,7 @@
     "cycleDebut": "2026-11-02"
   },
   "film": {
-    "total": 38,
+    "total": 39,
     "cycle": 1,
     "publiees": [
       {
@@ -561,6 +568,13 @@
         "nom": "Les Sept Samouraïs",
         "date": "2026-12-13",
         "message": "1581799303087788153"
+      },
+      {
+        "id": 332,
+        "slug": "voyage-a-tokyo",
+        "nom": "Voyage à Tokyo",
+        "date": "2026-12-16",
+        "message": "1582814775849656546"
       }
     ],
     "ignorees": [],
