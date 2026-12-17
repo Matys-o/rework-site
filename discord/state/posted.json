@@ -1,6 +1,6 @@
 {
   "marque": {
-    "total": 39,
+    "total": 40,
     "cycle": 1,
     "publiees": [
       {
@@ -275,6 +275,13 @@
         "nom": "Astep",
         "date": "2026-12-16",
         "message": "1582814757457494038"
+      },
+      {
+        "id": 400,
+        "slug": "sancal",
+        "nom": "Sancal",
+        "date": "2026-12-17",
+        "message": "1583120023306903683"
       }
     ],
     "ignorees": [
@@ -300,7 +307,7 @@
     "cycleDebut": "2026-11-02"
   },
   "film": {
-    "total": 39,
+    "total": 40,
     "cycle": 1,
     "publiees": [
       {
@@ -575,6 +582,13 @@
         "nom": "Voyage à Tokyo",
         "date": "2026-12-16",
         "message": "1582814775849656546"
+      },
+      {
+        "id": 320,
+        "slug": "wildwood",
+        "nom": "Wildwood",
+        "date": "2026-12-17",
+        "message": "1583120043535896788"
       }
     ],
     "ignorees": [],
