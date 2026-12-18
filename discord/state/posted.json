@@ -1,6 +1,6 @@
 {
   "marque": {
-    "total": 40,
+    "total": 41,
     "cycle": 1,
     "publiees": [
       {
@@ -282,6 +282,13 @@
         "nom": "Sancal",
         "date": "2026-12-17",
         "message": "1583120023306903683"
+      },
+      {
+        "id": 399,
+        "slug": "muji",
+        "nom": "Muji",
+        "date": "2026-12-18",
+        "message": "1583476325551964371"
       }
     ],
     "ignorees": [
@@ -307,7 +314,7 @@
     "cycleDebut": "2026-11-02"
   },
   "film": {
-    "total": 40,
+    "total": 41,
     "cycle": 1,
     "publiees": [
       {
@@ -589,6 +596,13 @@
         "nom": "Wildwood",
         "date": "2026-12-17",
         "message": "1583120043535896788"
+      },
+      {
+        "id": 301,
+        "slug": "le-bon-la-brute-et-le-truand",
+        "nom": "Le Bon, la Brute et le Truand",
+        "date": "2026-12-18",
+        "message": "1583476339640373430"
       }
     ],
     "ignorees": [],
