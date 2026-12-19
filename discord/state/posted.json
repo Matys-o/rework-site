@@ -1,6 +1,6 @@
 {
   "marque": {
-    "total": 41,
+    "total": 42,
     "cycle": 1,
     "publiees": [
       {
@@ -289,6 +289,13 @@
         "nom": "Muji",
         "date": "2026-12-18",
         "message": "1583476325551964371"
+      },
+      {
+        "id": 398,
+        "slug": "kvadrat",
+        "nom": "Kvadrat",
+        "date": "2026-12-19",
+        "message": "1583829334710554719"
       }
     ],
     "ignorees": [
@@ -314,7 +321,7 @@
     "cycleDebut": "2026-11-02"
   },
   "film": {
-    "total": 41,
+    "total": 42,
     "cycle": 1,
     "publiees": [
       {
@@ -603,6 +610,13 @@
         "nom": "Le Bon, la Brute et le Truand",
         "date": "2026-12-18",
         "message": "1583476339640373430"
+      },
+      {
+        "id": 295,
+        "slug": "la-cite-de-dieu",
+        "nom": "La Cité de Dieu",
+        "date": "2026-12-19",
+        "message": "1583829354885030061"
       }
     ],
     "ignorees": [],
