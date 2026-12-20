@@ -1,6 +1,6 @@
 {
   "marque": {
-    "total": 42,
+    "total": 43,
     "cycle": 1,
     "publiees": [
       {
@@ -296,6 +296,13 @@
         "nom": "Kvadrat",
         "date": "2026-12-19",
         "message": "1583829334710554719"
+      },
+      {
+        "id": 397,
+        "slug": "gufram",
+        "nom": "Gufram",
+        "date": "2026-12-20",
+        "message": "1584193004208398390"
       }
     ],
     "ignorees": [
@@ -321,7 +328,7 @@
     "cycleDebut": "2026-11-02"
   },
   "film": {
-    "total": 42,
+    "total": 43,
     "cycle": 1,
     "publiees": [
       {
@@ -617,6 +624,13 @@
         "nom": "La Cité de Dieu",
         "date": "2026-12-19",
         "message": "1583829354885030061"
+      },
+      {
+        "id": 288,
+        "slug": "douze-hommes-en-colere",
+        "nom": "Douze Hommes en colère",
+        "date": "2026-12-20",
+        "message": "1584193028585816106"
       }
     ],
     "ignorees": [],
