@@ -1,6 +1,6 @@
 {
   "marque": {
-    "total": 43,
+    "total": 44,
     "cycle": 1,
     "publiees": [
       {
@@ -303,6 +303,13 @@
         "nom": "Gufram",
         "date": "2026-12-20",
         "message": "1584193004208398390"
+      },
+      {
+        "id": 396,
+        "slug": "valerie-objects",
+        "nom": "Valerie Objects",
+        "date": "2026-12-21",
+        "message": "1584608196822171731"
       }
     ],
     "ignorees": [
@@ -328,7 +335,7 @@
     "cycleDebut": "2026-11-02"
   },
   "film": {
-    "total": 43,
+    "total": 44,
     "cycle": 1,
     "publiees": [
       {
@@ -631,6 +638,13 @@
         "nom": "Douze Hommes en colère",
         "date": "2026-12-20",
         "message": "1584193028585816106"
+      },
+      {
+        "id": 309,
+        "slug": "a-brighter-summer-day",
+        "nom": "A Brighter Summer Day",
+        "date": "2026-12-21",
+        "message": "1584608212869718109"
       }
     ],
     "ignorees": [],
