@@ -1,6 +1,6 @@
 {
   "marque": {
-    "total": 44,
+    "total": 45,
     "cycle": 1,
     "publiees": [
       {
@@ -310,6 +310,13 @@
         "nom": "Valerie Objects",
         "date": "2026-12-21",
         "message": "1584608196822171731"
+      },
+      {
+        "id": 395,
+        "slug": "serax",
+        "nom": "Serax",
+        "date": "2026-12-22",
+        "message": "1584944242961158205"
       }
     ],
     "ignorees": [
@@ -335,7 +342,7 @@
     "cycleDebut": "2026-11-02"
   },
   "film": {
-    "total": 44,
+    "total": 45,
     "cycle": 1,
     "publiees": [
       {
@@ -645,6 +652,13 @@
         "nom": "A Brighter Summer Day",
         "date": "2026-12-21",
         "message": "1584608212869718109"
+      },
+      {
+        "id": 328,
+        "slug": "l-ascension",
+        "nom": "L'Ascension",
+        "date": "2026-12-22",
+        "message": "1584944261688987679"
       }
     ],
     "ignorees": [],
