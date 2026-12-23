@@ -1,6 +1,6 @@
 {
   "marque": {
-    "total": 45,
+    "total": 46,
     "cycle": 1,
     "publiees": [
       {
@@ -317,6 +317,13 @@
         "nom": "Serax",
         "date": "2026-12-22",
         "message": "1584944242961158205"
+      },
+      {
+        "id": 394,
+        "slug": "petite-friture",
+        "nom": "Petite Friture",
+        "date": "2026-12-23",
+        "message": "1585303645522628880"
       }
     ],
     "ignorees": [
@@ -342,7 +349,7 @@
     "cycleDebut": "2026-11-02"
   },
   "film": {
-    "total": 45,
+    "total": 46,
     "cycle": 1,
     "publiees": [
       {
@@ -659,6 +666,13 @@
         "nom": "L'Ascension",
         "date": "2026-12-22",
         "message": "1584944261688987679"
+      },
+      {
+        "id": 326,
+        "slug": "boulevard-du-crepuscule",
+        "nom": "Boulevard du crépuscule",
+        "date": "2026-12-23",
+        "message": "1585303666531893391"
       }
     ],
     "ignorees": [],
