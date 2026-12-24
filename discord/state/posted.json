@@ -1,6 +1,6 @@
 {
   "marque": {
-    "total": 46,
+    "total": 47,
     "cycle": 1,
     "publiees": [
       {
@@ -324,6 +324,13 @@
         "nom": "Petite Friture",
         "date": "2026-12-23",
         "message": "1585303645522628880"
+      },
+      {
+        "id": 393,
+        "slug": "fermob",
+        "nom": "Fermob",
+        "date": "2026-12-24",
+        "message": "1585666118087868559"
       }
     ],
     "ignorees": [
@@ -349,7 +356,7 @@
     "cycleDebut": "2026-11-02"
   },
   "film": {
-    "total": 46,
+    "total": 47,
     "cycle": 1,
     "publiees": [
       {
@@ -673,6 +680,13 @@
         "nom": "Boulevard du crépuscule",
         "date": "2026-12-23",
         "message": "1585303666531893391"
+      },
+      {
+        "id": 293,
+        "slug": "le-parrain-2e-partie",
+        "nom": "Le Parrain, 2e partie",
+        "date": "2026-12-24",
+        "message": "1585666134659567650"
       }
     ],
     "ignorees": [],
