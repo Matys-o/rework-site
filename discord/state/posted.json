@@ -1,6 +1,6 @@
 {
   "marque": {
-    "total": 47,
+    "total": 48,
     "cycle": 1,
     "publiees": [
       {
@@ -331,6 +331,13 @@
         "nom": "Fermob",
         "date": "2026-12-24",
         "message": "1585666118087868559"
+      },
+      {
+        "id": 392,
+        "slug": "tolix",
+        "nom": "Tolix",
+        "date": "2026-12-25",
+        "message": "1586026935920885832"
       }
     ],
     "ignorees": [
@@ -356,7 +363,7 @@
     "cycleDebut": "2026-11-02"
   },
   "film": {
-    "total": 47,
+    "total": 48,
     "cycle": 1,
     "publiees": [
       {
@@ -687,6 +694,13 @@
         "nom": "Le Parrain, 2e partie",
         "date": "2026-12-24",
         "message": "1585666134659567650"
+      },
+      {
+        "id": 316,
+        "slug": "les-affranchis",
+        "nom": "Les Affranchis",
+        "date": "2026-12-25",
+        "message": "1586026952341586092"
       }
     ],
     "ignorees": [],
