@@ -1,6 +1,6 @@
 {
   "marque": {
-    "total": 48,
+    "total": 49,
     "cycle": 1,
     "publiees": [
       {
@@ -338,6 +338,13 @@
         "nom": "Tolix",
         "date": "2026-12-25",
         "message": "1586026935920885832"
+      },
+      {
+        "id": 391,
+        "slug": "ercol",
+        "nom": "Ercol",
+        "date": "2026-12-26",
+        "message": "1586381453854515211"
       }
     ],
     "ignorees": [
@@ -363,7 +370,7 @@
     "cycleDebut": "2026-11-02"
   },
   "film": {
-    "total": 48,
+    "total": 49,
     "cycle": 1,
     "publiees": [
       {
@@ -701,6 +708,13 @@
         "nom": "Les Affranchis",
         "date": "2026-12-25",
         "message": "1586026952341586092"
+      },
+      {
+        "id": 294,
+        "slug": "la-condition-de-l-homme-i-il-n-y-a-pas-de-plus-grand-amour",
+        "nom": "La Condition de l'homme I : Il n'y a pas de plus grand amour",
+        "date": "2026-12-26",
+        "message": "1586381472070246431"
       }
     ],
     "ignorees": [],
