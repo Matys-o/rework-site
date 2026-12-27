@@ -1,6 +1,6 @@
 {
   "marque": {
-    "total": 49,
+    "total": 50,
     "cycle": 1,
     "publiees": [
       {
@@ -345,6 +345,13 @@
         "nom": "Ercol",
         "date": "2026-12-26",
         "message": "1586381453854515211"
+      },
+      {
+        "id": 390,
+        "slug": "avnier",
+        "nom": "Avnier",
+        "date": "2026-12-27",
+        "message": "1586747167404466258"
       }
     ],
     "ignorees": [
@@ -370,7 +377,7 @@
     "cycleDebut": "2026-11-02"
   },
   "film": {
-    "total": 49,
+    "total": 50,
     "cycle": 1,
     "publiees": [
       {
@@ -715,6 +722,13 @@
         "nom": "La Condition de l'homme I : Il n'y a pas de plus grand amour",
         "date": "2026-12-26",
         "message": "1586381472070246431"
+      },
+      {
+        "id": 304,
+        "slug": "ran",
+        "nom": "Ran",
+        "date": "2026-12-27",
+        "message": "1586747183812583445"
       }
     ],
     "ignorees": [],
