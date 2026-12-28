@@ -1,6 +1,6 @@
 {
   "marque": {
-    "total": 50,
+    "total": 51,
     "cycle": 1,
     "publiees": [
       {
@@ -352,6 +352,13 @@
         "nom": "Avnier",
         "date": "2026-12-27",
         "message": "1586747167404466258"
+      },
+      {
+        "id": 389,
+        "slug": "pigalle",
+        "nom": "Pigalle",
+        "date": "2026-12-28",
+        "message": "1587158924241535126"
       }
     ],
     "ignorees": [
@@ -377,7 +384,7 @@
     "cycleDebut": "2026-11-02"
   },
   "film": {
-    "total": 50,
+    "total": 51,
     "cycle": 1,
     "publiees": [
       {
@@ -729,6 +736,13 @@
         "nom": "Ran",
         "date": "2026-12-27",
         "message": "1586747183812583445"
+      },
+      {
+        "id": 312,
+        "slug": "neon-genesis-evangelion-the-end-of-evangelion",
+        "nom": "Neon Genesis Evangelion : The End of Evangelion",
+        "date": "2026-12-28",
+        "message": "1587158945363923030"
       }
     ],
     "ignorees": [],
