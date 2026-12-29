@@ -1,6 +1,6 @@
 {
   "marque": {
-    "total": 51,
+    "total": 52,
     "cycle": 1,
     "publiees": [
       {
@@ -359,6 +359,13 @@
         "nom": "Pigalle",
         "date": "2026-12-28",
         "message": "1587158924241535126"
+      },
+      {
+        "id": 388,
+        "slug": "chanel",
+        "nom": "Chanel",
+        "date": "2026-12-29",
+        "message": "1587493276905246742"
       }
     ],
     "ignorees": [
@@ -384,7 +391,7 @@
     "cycleDebut": "2026-11-02"
   },
   "film": {
-    "total": 51,
+    "total": 52,
     "cycle": 1,
     "publiees": [
       {
@@ -743,9 +750,23 @@
         "nom": "Neon Genesis Evangelion : The End of Evangelion",
         "date": "2026-12-28",
         "message": "1587158945363923030"
+      },
+      {
+        "id": 289,
+        "slug": "requiem-pour-un-massacre",
+        "nom": "Requiem pour un massacre",
+        "date": "2026-12-29",
+        "message": "1587493295611715629"
       }
     ],
-    "ignorees": [],
+    "ignorees": [
+      {
+        "id": 310,
+        "slug": "la-condition-de-l-homme-ii-le-chemin-de-l-eternite",
+        "date": "2026-12-29",
+        "raison": "pas d'image en HTTPS"
+      }
+    ],
     "cycleDebut": "2026-11-02"
   },
   "trio": {
