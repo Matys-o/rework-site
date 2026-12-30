@@ -1,6 +1,6 @@
 {
   "marque": {
-    "total": 52,
+    "total": 53,
     "cycle": 1,
     "publiees": [
       {
@@ -366,6 +366,13 @@
         "nom": "Chanel",
         "date": "2026-12-29",
         "message": "1587493276905246742"
+      },
+      {
+        "id": 387,
+        "slug": "hermes",
+        "nom": "Hermès",
+        "date": "2026-12-30",
+        "message": "1587844608547618867"
       }
     ],
     "ignorees": [
@@ -391,7 +398,7 @@
     "cycleDebut": "2026-11-02"
   },
   "film": {
-    "total": 52,
+    "total": 53,
     "cycle": 1,
     "publiees": [
       {
@@ -757,6 +764,13 @@
         "nom": "Requiem pour un massacre",
         "date": "2026-12-29",
         "message": "1587493295611715629"
+      },
+      {
+        "id": 330,
+        "slug": "la-bola-negra",
+        "nom": "La Bola Negra",
+        "date": "2026-12-30",
+        "message": "1587844631058587669"
       }
     ],
     "ignorees": [
