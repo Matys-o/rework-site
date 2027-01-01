@@ -1,6 +1,6 @@
 {
   "marque": {
-    "total": 54,
+    "total": 55,
     "cycle": 1,
     "publiees": [
       {
@@ -380,6 +380,13 @@
         "nom": "Mugler",
         "date": "2026-12-31",
         "message": "1588209775483551876"
+      },
+      {
+        "id": 385,
+        "slug": "jean-paul-gaultier",
+        "nom": "Jean Paul Gaultier",
+        "date": "2027-01-01",
+        "message": "1588579714174423101"
       }
     ],
     "ignorees": [
@@ -405,7 +412,7 @@
     "cycleDebut": "2026-11-02"
   },
   "film": {
-    "total": 54,
+    "total": 55,
     "cycle": 1,
     "publiees": [
       {
@@ -785,6 +792,13 @@
         "nom": "La Bataille d'Alger",
         "date": "2026-12-31",
         "message": "1588209799068127243"
+      },
+      {
+        "id": 296,
+        "slug": "le-seigneur-des-anneaux-le-retour-du-roi",
+        "nom": "Le Seigneur des anneaux : Le Retour du roi",
+        "date": "2027-01-01",
+        "message": "1588579732956512339"
       }
     ],
     "ignorees": [
