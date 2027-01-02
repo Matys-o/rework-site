@@ -1,6 +1,6 @@
 {
   "marque": {
-    "total": 55,
+    "total": 56,
     "cycle": 1,
     "publiees": [
       {
@@ -387,6 +387,13 @@
         "nom": "Jean Paul Gaultier",
         "date": "2027-01-01",
         "message": "1588579714174423101"
+      },
+      {
+        "id": 384,
+        "slug": "eckhaus-latta",
+        "nom": "Eckhaus Latta",
+        "date": "2027-01-02",
+        "message": "1588922489445286151"
       }
     ],
     "ignorees": [
@@ -412,7 +419,7 @@
     "cycleDebut": "2026-11-02"
   },
   "film": {
-    "total": 55,
+    "total": 56,
     "cycle": 1,
     "publiees": [
       {
@@ -799,6 +806,13 @@
         "nom": "Le Seigneur des anneaux : Le Retour du roi",
         "date": "2027-01-01",
         "message": "1588579732956512339"
+      },
+      {
+        "id": 286,
+        "slug": "hara-kiri",
+        "nom": "Hara-kiri",
+        "date": "2027-01-02",
+        "message": "1588922507098980407"
       }
     ],
     "ignorees": [
